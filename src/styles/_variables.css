@@ -55,7 +55,7 @@
     --h-menu-bar-scrolled: 4.063rem;
 
     /* Colors */
-    --color-primary: #010101;
+    /* --color-primary: #010101;
     --color-secondary: #333;
     --color-background: #f1f1f1;
     --color-white: #fff;
@@ -66,7 +66,21 @@
     --color-border-hover: rgba(0, 0, 0, 0.38);
     --color-border-focus: rgba(0, 0, 0, 0.7);
     --color-overlay: rgba(0, 0, 0, 0.5);
-    --color-focus: #ff6b35;
+    --color-focus: #ff6b35; */
+
+    /* Colors modified to match Concept Photography logo.png */
+    --color-primary: #F2E307;          /* Electric Yellow-Gold for highlights/accents */
+    --color-secondary: #C1B106;        /* Muted Metallic Gold for hover states */
+    --color-background: #000000;       /* Rich Jet Black showroom background */
+    --color-white: #0c0c0c;            /* Repurposed to a clean dark-grey for cards/containers */
+    --color-text-primary: #F2E307;     /* Stark White body text for absolute legibility */
+    --color-text-secondary: #C1B106;   /* Cool Silver-Grey for captions and subtitles */
+    --color-text-dark: #E0E0E0;        /* Brightened light-grey for elements requiring contrast */
+    --color-border: rgba(242, 227, 7, 0.15);       /* Subtle gold tint for structural borders */
+    --color-border-hover: rgba(242, 227, 7, 0.4); /* Pronounced gold tint on hover */
+    --color-border-focus: #F2E307;                  /* Sharp gold focus outline */
+    --color-overlay: rgba(0, 0, 0, 0.85);          /* Deep black overlay for cinematic popups */
+    --color-focus: #F2E307;                         /* Electric Gold focus color */
 
     /* Transitions */
     --ease-default: cubic-bezier(0, 0, 0.58, 1);
@@ -77,13 +91,21 @@
     --transition-long: 0.3s var(--ease-default);
 
     /* Shadows */
-    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /* --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
     --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
     --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.1);
     --shadow-header:
         0px 0px 10px 0px rgba(0, 0, 0, 0.025),
         0px 1px 1px 0px rgba(0, 0, 0, 0.01),
-        0px 0px 50px 0px rgba(0, 0, 0, 0.07);
+        0px 0px 50px 0px rgba(0, 0, 0, 0.07); */
+
+    /* Shadows modified for premium deep-contrast dark mode */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.8);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.9);
+    --shadow-lg: 0 8px 24px rgba(242, 227, 7, 0.05); /* Gorgeous subtle gold glow for large blocks */
+    --shadow-header:
+        0px 0px 15px 0px rgba(0, 0, 0, 0.9),
+        0px 1px 3px 0px rgba(242, 227, 7, 0.1);
 
     /* Border Radius */
     --radius-sm: 4px;

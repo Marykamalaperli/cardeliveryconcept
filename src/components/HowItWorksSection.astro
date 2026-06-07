@@ -1,38 +1,33 @@
 ---
-import { Image } from "astro:assets";
-import consultationImage from "/src/assets/images/consultation.jpg";
-import designImage from "/src/assets/images/design.jpg";
-import transformImage from "/src/assets/images/transform.jpg";
-
 const processSteps = [
     {
         id: 1,
-        title: "Connect",
+        title: "Book & Concept",
         description:
-            "Begin with a consultation where you share your style, needs, and vision. We listen, ask the right questions, and get to know what truly makes a space feel like home for you.",
+            "Lock in your delivery date and select your visual theme. Whether you want a cinematic aesthetic, a viral transition reel, or a sleek look, we map out the perfect storyboard tailored to you or your brand.",
         image: {
-            src: consultationImage,
-            alt: "People talking about an interior design project",
+            src: "https://placehold.co/1272x660/1a1a1a/ffffff?text=Step+1:+Planning+%26+Storyboarding",
+            alt: "A planner designing a custom YouTube thumbnail and video storyboard layout for an upcoming family car delivery vlog",
         },
     },
     {
         id: 2,
-        title: "Design",
+        title: "Direct & Shoot",
         description:
-            "Using your input, we make a personalized design plan with mood boards, 3D renderings, and detailed layouts — so you can visualize your space before the transformation begins.",
+            "On delivery day, our crew handles everything. We direct the lighting, angles, and the big \"reveal\" moment. For influencers, we optimize hooks and framing; for buyers, we capture the raw, unscripted emotion of getting your keys.",
         image: {
-            src: designImage,
-            alt: "Detailed layouts of entry and bath",
+            src: "https://placehold.co/1272x660/2a2a2a/ffffff?text=Step+2:+The+Indian+Showroom+Handover",
+            alt: "An Indian family and a vlogger posing next to a new mid-size SUV decorated with traditional flower garlands and a giant delivery key inside the dealership",
         },
     },
     {
         id: 3,
-        title: "Transform",
+        title: "Edit & Deliver",
         description:
-            "Watch your space come to life as our team brings the design to reality with expert craftsmanship, thoughtful execution, and a keen eye for detail.",
+            "Our post-production team edits your footage into high-impact, sound-designed, color-graded masterpieces. You receive ready-to-post vertical reels, 4K YouTube edits, or a timeless digital photo album within hours.",
         image: {
-            src: transformImage,
-            alt: "Expert measuring distance",
+            src: "https://placehold.co/1272x660/1a1a1a/ffffff?text=Step+3:+Editing+YouTube+Thumbnails+%26+Reels",
+            alt: "A content creator designing high-click-through-rate YouTube thumbnails and editing vertical Instagram Reels of the vehicle delivery",
         },
     },
 ];
@@ -42,10 +37,10 @@ const processSteps = [
     <div class="section-container">
         <div class="process-content">
             <span class="section-tag">HOW IT WORKS</span>
-            <h2 class="section-title">How we bring your space to life.</h2>
+            <h2 class="section-title">Your delivery, made cinematic.</h2>
             <div class="process-steps">
                 {
-                    processSteps.map((step) => (
+                    processSteps.map((step, index) => (
                         <div class="process-step">
                             <div class="process-step-content">
                                 <h3 class="section-subtitle process-step-title">
@@ -56,12 +51,14 @@ const processSteps = [
                                 </p>
                             </div>
                             <div class="process-step-image-wrapper">
-                                <Image
+                                <img
                                     src={step.image.src}
                                     alt={step.image.alt}
-                                    width={1272}
-                                    height={660}
+                                    width="1272"
+                                    height="660"
                                     class="media"
+                                    loading={index === 0 ? "eager" : "lazy"}
+                                    decoding={index === 0 ? "sync" : "async"}
                                 />
                             </div>
                         </div>
@@ -107,6 +104,12 @@ const processSteps = [
         height: 100%;
         max-height: 20.625rem;
         overflow: hidden;
+    }
+
+    .media {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
     }
 
     @media screen and (max-width: 64rem) {

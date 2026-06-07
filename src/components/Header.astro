@@ -1,3 +1,9 @@
+---
+import { Image } from "astro:assets";
+// Import the transparent asset
+import logoAsset from "/src/assets/images/conceptlogo.png";
+---
+
 <header id="header" class="header">
     <div class="mobile-overlay"></div>
     <nav
@@ -5,33 +11,53 @@
         role="navigation"
         aria-label="Main navigation"
     >
+        <!-- <div class="logo-container">
+            <a href="/" class="logo" aria-label="Concept Photography">
+                Concept Photography
+            </a>
+        </div> -->
+
         <div class="logo-container">
-            <a href="/" class="logo" aria-label="One Space Away home">
-                One Space Away
+            <a href="/" class="logo-wrapper" aria-label="Concept Photography Home">
+                <Image 
+                    src={logoAsset} 
+                    alt="Concept Photography Logo" 
+                    class="logo-graphic"
+                    width={48}
+                    height={48}
+                    loading="eager"
+                />
+                <div class="logo-text">
+                    <span class="brand-title">Concept</span>
+                    <span class="brand-subtitle">Photography</span>
+                </div>
             </a>
         </div>
 
         <div class="nav-content">
             <ul class="nav-menu">
-                <li class="nav-item">
+                <!-- <li class="nav-item">
                     <a href="/" class="nav-link">Home</a>
+                </li> -->
+                <li class="nav-item">
+                    <a href="/#portfolio" class="nav-link">Portfolio</a>
                 </li>
                 <li class="nav-item">
-                    <a href="#portfolio" class="nav-link">Portfolio</a>
+                    <a href="/#how-it-works" class="nav-link">How it Works</a>
                 </li>
                 <li class="nav-item">
-                    <a href="#how-it-works" class="nav-link">How it Works</a>
+                    <a href="/blog" class="nav-link">Blog</a>
                 </li>
-                <li class="nav-item">
+                <!-- <li class="nav-item">
                     <a href="#about" class="nav-link">About</a>
-                </li>
+                </li> -->
 
-                <li class="nav-item">
+                <!-- <li class="nav-item">
                     <a href="#contact" class="nav-link">Contact</a>
-                </li>
+                </li> -->
             </ul>
 
-            <a href="#contact" class="nav-link btns--secondary mobile-cta">
+            <a href="/#contact" class="nav-link btns--secondary mobile-cta">
                 <span class="btn--secondary btn--secondary-unhovered"
                     >Let's work together</span
                 >
@@ -45,7 +71,7 @@
         </div>
 
         <!-- Desktop CTA -->
-        <a href="#contact" class="btns--secondary desktop-cta">
+        <a href="/#contact" class="btns--secondary desktop-cta">
             <span class="btn--secondary btn--secondary-unhovered"
                 >Let's work together</span
             >
@@ -82,6 +108,62 @@
         padding-inline: var(--px-32);
         z-index: var(--z-max);
         transition: all var(--transition-short);
+    }
+
+    /* Brand Logo Flexbox Grid Layout */
+    .logo-wrapper {
+        display: flex;
+        align-items: center;
+        gap: var(--px-12, 12px);
+        text-decoration: none;
+    }
+
+    .logo-graphic {
+        object-fit: contain;
+        height: 50px;
+        width: auto;
+        transition: filter var(--transition-short);
+    }
+
+    .header.scrolled .logo-graphic {
+    filter: invert(0.9) hue-rotate(180deg);
+}
+
+    .logo-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+    }
+
+    .brand-title {
+        color: #f7e315; /* Custom matching luxury automotive yellow from the asset */
+        font-weight: 700;
+        font-size: var(--text-lg, 1.125rem);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .brand-subtitle {
+        /* color: #ffffff; Defaults to clean white on transparent background hero overlays */
+        font-weight: 400;
+        font-size: var(--text-xs, 0.75rem);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        transition: color var(--transition-short);
+    }
+
+    /* SCROLLED ENGINE STATE CHANGES */
+    .header.scrolled {
+        height: var(--h-menu-bar-scrolled) !important;
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: var(--shadow-header);
+    }
+
+    /* Structural adjustments for text visibility on dark-to-light scrolling themes */
+    .header.scrolled .brand-subtitle {
+        color: #111111; /* Flips subtitle text safely to dark gray when background transitions to white */
     }
 
     .nav-container {

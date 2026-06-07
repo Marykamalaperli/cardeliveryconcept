@@ -1,0 +1,190 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getAllBlogPosts } from "../../lib/cms";
+
+const posts = await getAllBlogPosts();
+---
+
+<BaseLayout title="Recent Showcases & Insights | Concept Photography">
+  <section id="blog-portfolio" class="portfolio">
+    <div class="section-container">
+      
+      <!-- Matching Template Header Architecture -->
+      <span class="section-tag">INSIGHTS & CASE STUDIES</span>
+      <h2 class="section-title">Automotive Showcases.</h2>
+      
+      <!-- Template-compliant Custom Grid Structure -->
+      <div class="blog-grid">
+        {
+          posts.map((post) => (
+            <a href={`/blog/${post.slug}`} class="blog-card">
+              <!-- Grid Media Wrapper matching .project-image aspect rules -->
+              <div class="blog-card-image">
+                <img 
+                  src={post.thumbnail} 
+                  alt={post.title}
+                  class="image active"
+                  loading="lazy"
+                />
+              </div>
+
+              <!-- Grid Content Section matching template typography hierarchy -->
+              <div class="blog-card-info">
+                <div class="blog-card-meta">
+                  <span class="meta-tag">{post.meta.audience}</span>
+                  <span class="meta-brand">{post.meta.brand}</span>
+                </div>
+
+                <h3 class="section-subtitle blog-card-title">
+                  {post.title}
+                </h3>
+
+                <p class="info-text line-clamp">
+                  {post.description}
+                </p>
+
+                <!-- Inheriting Template Inline Call-to-Action Buttons -->
+                <div class="view-details">
+                  <span class="btn--secondary">Read Case Study</span>
+                </div>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Base Grid Setup utilizing One Space Away layout tokens */
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--px-64) var(--px-48);
+    margin-top: var(--px-64);
+  }
+
+  .blog-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--px-24);
+    text-decoration: none;
+    color: inherit;
+    transition: transform var(--transition-long, 0.5s ease);
+  }
+
+  .blog-card:hover {
+    transform: translateY(-4px);
+  }
+
+  /* Image block container layout mirroring your Swiper layouts */
+  .blog-card-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: var(--border-radius-md, 8px);
+    background-color: #111113;
+  }
+
+  .image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: transform var(--transition-long, 0.5s ease), opacity var(--transition-fast, 0.2s);
+  }
+
+  .blog-card:hover .image {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+
+  /* Info container mapping */
+  .blog-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--px-16);
+    flex-grow: 1;
+  }
+
+  /* Meta segment stylings matching template criteria */
+  .blog-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--px-16);
+  }
+
+  .meta-tag {
+    font-size: var(--font-size-xs, 0.75rem);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #f97316;
+  }
+
+  .meta-brand {
+    font-size: var(--font-size-xs, 0.75rem);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--zinc-500, #71717a);
+  }
+
+  .blog-card-title {
+    margin-bottom: 0;
+    font-size: var(--font-size-lg, 1.25rem);
+    line-height: 1.4;
+  }
+
+  /* Clean text layout line limits */
+  .line-clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: var(--zinc-400, #a1a1aa);
+  }
+
+  /* Reusing target inline details selectors from portfolio sliders */
+  .view-details {
+    display: inline-flex;
+    font-weight: 600;
+    font-size: var(--font-size-xs, 0.75rem);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: auto;
+  }
+
+  .btn--secondary {
+    border-bottom: 2px solid currentColor;
+    padding-bottom: 4px;
+    transition: color var(--transition-fast, 0.2s), border-color var(--transition-fast, 0.2s);
+  }
+
+  .blog-card:hover .btn--secondary {
+    color: #f97316;
+    border-color: #f97316;
+  }
+
+  /* Strict Template Query Adjustments */
+  @media screen and (max-width: 64rem) {
+    .blog-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--px-48) var(--px-32);
+    }
+  }
+
+  @media screen and (max-width: 40rem) {
+    .blog-grid {
+      grid-template-columns: 1fr;
+      gap: var(--px-48);
+    }
+  }
+</style>

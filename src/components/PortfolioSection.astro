@@ -1,55 +1,41 @@
 ---
 import BaseSwiper from "./BaseSwiper.astro";
 import { Image } from "astro:assets";
-import before1Image from "/src/assets/images/before1.png";
-import after1Image from "/src/assets/images/after1.png";
-import before2Image from "/src/assets/images/before2.png";
-import after2Image from "/src/assets/images/after2.png";
 
 const projects = [
     {
         id: 1,
-        images: {
-            before: {
-                src: before1Image,
-                alt: "Unfinished, under renovation with construction tools, exposed wiring, and partially installed marble-patterned tiles.",
-            },
-            after: {
-                src: after1Image,
-                alt: "A modern, open-concept living space with a wooden table, chairs, and a metal staircase. The room is lit by ceiling lights and natural sunlight from large windows.",
-            },
+        image: {
+            // Replaced broken local import path with a production-safe draft placeholder
+            src: "https://placehold.co/1144x800/1a1a1a/ffffff?text=Indian+SUV+Delivery+Vlog+Thumbnail",
+            alt: "A family celebrating an Indian car delivery ceremony at a local showroom, with a new SUV decorated with a marigold garland and a ribbon on the hood.",
         },
         info: {
-            challenge: {
-                title: "Client's Challenge",
-                text: "We wanted to transform our unfinished space into a modern, functional home with an open-concept design that maximizes space, brings in plenty of natural light, and fits seamlessly into our daily lives.",
+            client: {
+                title: "The Vision",
+                text: "A family vlogger wanted to document the raw emotion of picking up their new family SUV. They needed dynamic, high-engagement vertical transition reels for Instagram along with a crisp, well-lit group thumbnail for their YouTube channel.",
             },
-            result: {
-                title: "Result",
-                text: "Our home now feels more open and airy. The transformation has expanded our living area, making every room feel larger and brighter. With a design that prioritizes natural light, our home is now perfectly set up for everyday living and family moments.",
+            deliverable: {
+                title: "Production Value",
+                text: "We used specialized wide-angle low-light stabilizers to isolate the family from the crowded showroom floor. By managing background glare, we delivered highly clear footage and custom thumbnail stills that captured the exact key-handover moment.",
             },
         },
     },
     {
         id: 2,
-        images: {
-            before: {
-                src: before2Image,
-                alt: "An older kitchen with white cabinets, beige tile flooring, and white appliances.",
-            },
-            after: {
-                src: after2Image,
-                alt: "A modern kitchen with dark wood cabinets, stainless steel appliances, and a stone backsplash.",
-            },
+        image: {
+            // Replaced broken local import path with a production-safe draft placeholder
+            src: "https://placehold.co/1144x800/2a2a2a/ffffff?text=Indian+Bike+Handover+Shoot",
+            alt: "A content creator taking delivery of a new commuter street motorcycle on a brightly lit dealership lot.",
         },
         info: {
-            challenge: {
-                title: "Client's Challenge",
-                text: "Our kitchen felt outdated. The all-white design was plain, and the layout wasn't as functional as it could be. We wanted a space with better lighting that made cooking more enjoyable.",
+            client: {
+                title: "The Vision",
+                text: "An automotive reviewer needed high-impact delivery coverage for a trending mass-market motorcycle launch. The priority was tracking smooth motion assets, crisp close-ups of the console features, and clean exhaust startup audio.",
             },
-            result: {
-                title: "Result",
-                text: "Now, our kitchen feels completely renewed. The improved lighting makes the space brighter and more welcoming, while the new wood-style elements fit perfectly with our vision.",
+            deliverable: {
+                title: "Production Value",
+                text: "Using directional field microphones and macro lenses, we captured clear engine notes over ambient showroom noise. The final package provided clean asset folders, pre-cut short-form clips, and ready-to-upload footage delivered within hours.",
             },
         },
     },
@@ -58,44 +44,39 @@ const projects = [
 
 <section id="portfolio" class="portfolio">
     <div class="section-container">
-        <span class="section-tag">PORTFOLIO</span>
-        <h2 class="section-title">See the transformation.</h2>
-        <BaseSwiper sliderName="portfolio" beforeAfter>
+        <span class="section-tag">RECENT SHOWCASES</span>
+        <h2 class="section-title">Capturing the milestone handover.</h2>
+        
+        <BaseSwiper sliderName="portfolio">
             {
                 projects.map((project) => (
                     <div class="swiper-slide">
                         <div class="project-image">
-                            <Image
-                                class="image before"
-                                src={project.images.before.src}
-                                alt={project.images.before.alt}
-                                width={800}
-                                aria-hidden="true"
-                            />
-                            <Image
-                                class="image after active"
-                                src={project.images.after.src}
-                                alt={project.images.after.alt}
-                                width={1144}
-                                height={800}
-                                aria-hidden="false"
+                            <img
+                                class="image active"
+                                src={project.image.src}
+                                alt={project.image.alt}
+                                width="1144"
+                                height="800"
+                                loading="eager"
+                                decoding="sync"
                             />
                         </div>
                         <div class="project-info">
                             <div class="info-section">
                                 <h3 class="section-subtitle info-title">
-                                    {project.info.challenge.title}
+                                    {project.info.client.title}
                                 </h3>
                                 <p class="info-text">
-                                    {project.info.challenge.text}
+                                    {project.info.client.text}
                                 </p>
                             </div>
                             <div class="info-section">
                                 <h3 class="section-subtitle info-title">
-                                    {project.info.result.title}
+                                    {project.info.deliverable.title}
                                 </h3>
                                 <p class="info-text">
-                                    {project.info.result.text}
+                                    {project.info.deliverable.text}
                                 </p>
                             </div>
                         </div>
@@ -117,7 +98,7 @@ const projects = [
         grid-template-columns: 1fr 1fr;
         gap: var(--px-64);
         opacity: 0;
-        transform: scale(0.75);
+        transform: scale(0.95);
         transition: all var(--transition-long);
     }
 
@@ -129,13 +110,14 @@ const projects = [
     .swiper-slide-prev,
     .swiper-slide-next {
         opacity: 0;
-        transform: scale(0.75);
+        transform: scale(0.95);
     }
 
     .project-image {
         position: relative;
         min-height: 25rem;
         overflow: hidden;
+        border-radius: var(--border-radius-md, 8px);
     }
 
     .image {
@@ -145,12 +127,6 @@ const projects = [
         width: 100%;
         height: 100%;
         object-fit: cover;
-        opacity: 0;
-        transition: opacity var(--transition-long);
-    }
-
-    .image.active {
-        opacity: 1;
     }
 
     .project-info {
@@ -168,20 +144,9 @@ const projects = [
 
     .info-title {
         margin-bottom: 0;
-    }
-
-    .view-details {
-        display: inline-flex;
-        font-weight: 500;
-        margin-top: auto;
-    }
-
-    .btn--secondary {
-        border-bottom: var(--px-2) solid currentColor;
-    }
-
-    .btn--secondary-hovered {
-        display: block;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        font-size: var(--font-size-sm, 0.875rem);
     }
 
     @media screen and (max-width: 64rem) {
@@ -218,52 +183,10 @@ const projects = [
             },
         });
 
-        const updateSlideView = (view: string, slide: HTMLElement) => {
-            const images = slide.querySelectorAll(".image");
-
-            images.forEach((img) => {
-                if (img.classList.contains(view)) {
-                    img.classList.add("active");
-                    img.setAttribute("aria-hidden", "false");
-                } else {
-                    img.classList.remove("active");
-                    img.setAttribute("aria-hidden", "true");
-                }
-            });
-        };
-
-        document.addEventListener("click", (e) => {
-            const btn = (e.target as HTMLElement).closest<HTMLButtonElement>(
-                ".toggle-btn",
-            );
-            if (!btn) return;
-
-            document
-                .querySelector(".toggle-btn.active")
-                ?.classList.remove("active");
-            btn.classList.add("active");
-
-            const view = btn.dataset.view;
-            const currentSlide =
-                portfolioSwiper.slides[portfolioSwiper.activeIndex];
-            if (currentSlide && view) updateSlideView(view, currentSlide);
-        });
-
-        portfolioSwiper.on("slideChangeTransitionStart", () => {
-            const activeSlide =
-                portfolioSwiper.slides[portfolioSwiper.activeIndex];
-            if (activeSlide) updateSlideView("after", activeSlide);
-
-            document
-                .querySelector(".toggle-btn.active")
-                ?.classList.remove("active");
-            document
-                .querySelector('.toggle-btn[data-view="after"]')
-                ?.classList.add("active");
-        });
-
         return () => {
-            portfolioSwiper.destroy();
+            if (portfolioSwiper && typeof portfolioSwiper.destroy === 'function') {
+                portfolioSwiper.destroy();
+            }
         };
     }
 

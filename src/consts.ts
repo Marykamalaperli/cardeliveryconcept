@@ -1,22 +1,22 @@
 import type { Site, Socials } from './types';
 
 export const SITE: Site = {
-  COMPANY_NAME: 'One Space Away',
-  LEGAL_NAME: 'One Space Away Interiors, LLC',
-  TITLE: 'Home, just the way you like.',
-  DESCRIPTION: 'Discover the joy of living in a space that feels truly yours.',
+  COMPANY_NAME: 'Concept Photography',
+  LEGAL_NAME: 'CONCEPT PHOTOGRAPHY',
+  TITLE: 'Automotive Delivery Videography & Event Films | Cinematic Car & Bike Delivery Video Production',
+  DESCRIPTION: 'Professional car and bike delivery videographer in Hyderabad. High-quality event filming, dynamic reveal videos, and cinematic automotive edits. Contact us for stunning delivery videos that capture the excitement and emotion of your special moments.',
   CANONICAL_URL: import.meta.env.DEV
     ? 'http://localhost:4321'
-    : 'https://one-space-away-html.pages.dev',
+    : 'https://concept-photography.pages.dev',
   LOCALE: 'en',
-  TELEPHONE: '(310) 555-2389',
-  EMAIL: 'info@onespaceaway.com',
-  ADDRESS: '456 Camden Drive, Suite 300, Beverly Hills, CA 90210',
+  TELEPHONE: '9445559999',
+  EMAIL: 'info@conceptphotography.com',
+  ADDRESS: 'Hyderabad, India',
 
   OG_IMAGE: '/og-image.webp',
 
   TWITTER: {
-    CREATOR: '@one_space_away',
+    CREATOR: '@conceptphotography',
     CARD: 'summary_large_image',
   },
 };

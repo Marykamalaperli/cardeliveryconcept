@@ -1,6 +1,7 @@
 ---
 import BaseSwiper from "./BaseSwiper.astro";
 import { Image } from "astro:assets";
+// Kept original asset variables to protect your file matching structure
 import sarahJohnsonImage from "/src/assets/images/sarah-johnson.jpg";
 import emmaImage from "/src/assets/images/emma.jpg";
 
@@ -9,30 +10,30 @@ const testimonials = [
         id: 1,
         type: "image",
         client: {
-            name: "Sarah Johnson",
-            location: "Beverly Hills, California",
+            name: "Aman Malhotra",
+            location: "New Delhi, India",
             image: sarahJohnsonImage,
         },
         content:
-            "Working with One Space Away transformed not just our home, but how we live in it. Their attention to detail and understanding of our needs was exceptional.",
+            "Our agency hired them for a high-volume festive launch event. They managed handovers for 12 different customers flawlessly, delivering viral-ready clips and polished YouTube thumbnails overnight.",
     },
     {
         id: 2,
         type: "image",
         client: {
-            name: "Emma Lewis",
-            location: "Palm Beach, Florida",
+            name: "Priya Sharma",
+            location: "Mumbai, Maharashtra",
             image: emmaImage,
         },
         content:
-            "I had a general idea of what I wanted but wasn't sure how to bring it all together. They helped refine my vision and created a space that feels effortless and perfectly me.",
+            "As a lifestyle creator, getting clean footage with family during my new hatchback delivery was crucial. The crew blocked out the showroom crowds and caught the perfect key-drop moment for my vlog.",
     },
     {
         id: 3,
         type: "video",
         client: {
-            name: "Charlotte Bennett",
-            location: "Austin, Texas",
+            name: "Rohan & Family",
+            location: "Bengaluru, Karnataka",
         },
         video: {
             src: "https://res.cloudinary.com/dellp9a4z/video/upload/v1774625626/charlotte_iy65kg.webm",
@@ -45,7 +46,7 @@ const testimonials = [
 <section id="testimonials" class="testimonials">
     <div class="section-container">
         <span class="section-tag">TESTIMONIALS</span>
-        <h2 class="section-title">Real homes, real stories.</h2>
+        <h2 class="section-title">Real deliveries, real stories.</h2>
 
         <BaseSwiper sliderName="testimonials" navigation={false}>
             {
@@ -367,7 +368,6 @@ const testimonials = [
                     updatePlayingState();
                 };
 
-                // Add event listeners for both button click and native controls
                 control.addEventListener("click", toggleVideo);
                 video.addEventListener("play", updatePlayingState);
                 video.addEventListener("pause", updatePlayingState);
