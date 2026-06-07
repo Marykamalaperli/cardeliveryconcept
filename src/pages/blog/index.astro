@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getAllBlogPosts } from "../../lib/cms";
 
@@ -9,26 +10,26 @@ const posts = await getAllBlogPosts();
   <section id="blog-portfolio" class="portfolio">
     <div class="section-container">
       
-      <!-- Matching Template Header Architecture -->
       <span class="section-tag">INSIGHTS & CASE STUDIES</span>
       <h2 class="section-title">Automotive Showcases.</h2>
       
-      <!-- Template-compliant Custom Grid Structure -->
       <div class="blog-grid">
         {
           posts.map((post) => (
             <a href={`/blog/${post.slug}`} class="blog-card">
-              <!-- Grid Media Wrapper matching .project-image aspect rules -->
               <div class="blog-card-image">
-                <img 
+                <Image 
                   src={post.thumbnail} 
                   alt={post.title}
+                  width={600}
+                  height={375}
+                  format="webp"
+                  quality="high"
                   class="image active"
                   loading="lazy"
                 />
               </div>
 
-              <!-- Grid Content Section matching template typography hierarchy -->
               <div class="blog-card-info">
                 <div class="blog-card-meta">
                   <span class="meta-tag">{post.meta.audience}</span>
@@ -43,7 +44,6 @@ const posts = await getAllBlogPosts();
                   {post.description}
                 </p>
 
-                <!-- Inheriting Template Inline Call-to-Action Buttons -->
                 <div class="view-details">
                   <span class="btn--secondary">Read Case Study</span>
                 </div>
@@ -186,5 +186,3 @@ const posts = await getAllBlogPosts();
       grid-template-columns: 1fr;
       gap: var(--px-48);
     }
-  }
-</style>
