@@ -14,6 +14,16 @@ export default defineConfig({
     inlineStylesheets: "always",
   },
 
+  // Fix 1: Whitelist Unsplash for Astro's High-Performance <Image /> Optimization Engine
+  image: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+      },
+    ],
+  },
+
   fonts: [
     {
       provider: fontProviders.local(),
@@ -26,6 +36,7 @@ export default defineConfig({
             weight: "normal",
             style: "normal",
             display: "swap",
+            onNoMatch: "error", // Prevents silent font loading drops
           },
         ],
       },
@@ -41,7 +52,8 @@ export default defineConfig({
         "object-src 'self'",
         "connect-src 'self'",
         "base-uri 'self'",
-        "img-src 'self' https://res.cloudinary.com/dellp9a4z/ data:",
+        // Fix 2: Added Unsplash into the browser Content Security Policy rules
+        "img-src 'self' https://res.cloudinary.com/dellp9a4z/ https://images.unsplash.com data:",
         "media-src 'self' https://res.cloudinary.com/dellp9a4z/",
         "font-src 'self' data:",
         "frame-src 'self' https://www.google.com/",
