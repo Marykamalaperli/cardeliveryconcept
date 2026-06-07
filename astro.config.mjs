@@ -10,10 +10,11 @@ export default defineConfig({
   output: "static",
 
   build: {
-    inlineStylesheets: "always",
+    // 1. Outputs standard external CSS files. Bypasses buggy inline style browser restrictions 
+    // and maximizes caching on Cloudflare edge nodes for sub-second page loads.
+    inlineStylesheets: "never",
   },
 
-  // 1. Astro Image Whitelist for placeholder services
   image: {
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },
@@ -49,7 +50,6 @@ export default defineConfig({
         "object-src 'self'",
         "connect-src 'self'",
         "base-uri 'self'",
-        // 2. CSP Whitelist: Added the placeholder domains directly here
         "img-src 'self' https://res.cloudinary.com/dellp9a4z/ https://images.unsplash.com https://placehold.co https://dummyimage.com data:",
         "media-src 'self' https://res.cloudinary.com/dellp9a4z/",
         "font-src 'self' data:",
@@ -58,15 +58,14 @@ export default defineConfig({
         "manifest-src 'none'",
         "form-action 'self'",
       ],
+      // 2. Strict, fully standards-compliant styling policy without brittle sha-256 hashes.
+      // Trusts styles loaded from your own server/build bundle seamlessly across client routes.
       styleDirective: {
-        resources: ["'self'", "'unsafe-inline'", "'unsafe-hashes'"],
-        hashes: [
-          "sha256-WUDfWmQP7MHmJVPG87eP2N5ZE7RjDV9+6B/uKHMlSAE=",
-          "sha256-P+wlFJoxzaX+ilJ24YqyBBK/sG4spb5yZWdYMQspG1I=",
-          "sha256-UI6m4fBliGqfCKOZ9qe8Jk7vapco4kY9asvtzmDNHtI=",
-          "sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
-          "sha256-kdaXPEOwTw3zyiuCzGv1vpohcW9SqOWq8k6gy2OWgtI=",
-        ],
+        resources: ["'self'"],
+      },
+      // 3. Allows Astro's lightweight router scripts to run your animations and transitions natively.
+      scriptDirective: {
+        resources: ["'self'", "'unsafe-inline'"],
       },
     },
   },
