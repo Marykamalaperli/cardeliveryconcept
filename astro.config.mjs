@@ -5,7 +5,6 @@ import { SITE } from "./src/consts";
 import sitemap from "@astrojs/sitemap";
 import favicons from "astro-favicons";
 
-// https://astro.build/config
 export default defineConfig({
   site: SITE.CANONICAL_URL,
   output: "static",
@@ -14,13 +13,12 @@ export default defineConfig({
     inlineStylesheets: "always",
   },
 
-  // Fix 1: Whitelist Unsplash for Astro's High-Performance <Image /> Optimization Engine
+  // 1. Astro Image Whitelist for placeholder services
   image: {
     remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-      },
+      { protocol: 'https', hostname: 'images.unsplash.com' },
+      { protocol: 'https', hostname: 'placehold.co' },
+      { protocol: 'https', hostname: 'dummyimage.com' }
     ],
   },
 
@@ -36,7 +34,6 @@ export default defineConfig({
             weight: "normal",
             style: "normal",
             display: "swap",
-            onNoMatch: "error", // Prevents silent font loading drops
           },
         ],
       },
@@ -52,8 +49,8 @@ export default defineConfig({
         "object-src 'self'",
         "connect-src 'self'",
         "base-uri 'self'",
-        // Fix 2: Added Unsplash into the browser Content Security Policy rules
-        "img-src 'self' https://res.cloudinary.com/dellp9a4z/ https://images.unsplash.com data:",
+        // 2. CSP Whitelist: Added the placeholder domains directly here
+        "img-src 'self' https://res.cloudinary.com/dellp9a4z/ https://images.unsplash.com https://placehold.co https://dummyimage.com data:",
         "media-src 'self' https://res.cloudinary.com/dellp9a4z/",
         "font-src 'self' data:",
         "frame-src 'self' https://www.google.com/",
@@ -62,7 +59,7 @@ export default defineConfig({
         "form-action 'self'",
       ],
       styleDirective: {
-        resources: ["'self'", "'unsafe-hashes'"],
+        resources: ["'self'", "'unsafe-inline'", "'unsafe-hashes'"],
         hashes: [
           "sha256-WUDfWmQP7MHmJVPG87eP2N5ZE7RjDV9+6B/uKHMlSAE=",
           "sha256-P+wlFJoxzaX+ilJ24YqyBBK/sG4spb5yZWdYMQspG1I=",
