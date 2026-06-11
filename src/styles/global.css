@@ -10,10 +10,25 @@ html {
 
 body {
   font-size: var(--text-base);
+
+  background: var(--color-background);
+  color: var(--color-text-primary);
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
+/* html, body {
+  margin: 0;
+  padding: 0;
+} */
+
 section {
-  padding: var(--px-96) var(--px-64);
+  /* padding: var(--px-96) var(--px-64); */
+  padding: var(--px-48) var(--px-64);
+  background: var(--color-background);
+  color: var(--color-text-primary);
 }
 
 p {
@@ -29,19 +44,19 @@ p {
 
 .section-tag {
   display: inline-block;
-  margin-bottom: var(--px-24);
   font-size: var(--text-sm);
-  color: var(--color-text-secondary);
+  color: var(--heading-secondary);
   font-weight: 500;
   letter-spacing: 0.075em;
 }
 
 .section-title {
-  margin-bottom: var(--px-64);
+  margin-bottom: var(--px-44);
   font-size: clamp(1.75rem, 2.5vw + var(--text-lg), 3.25rem);
   font-weight: 500;
   line-height: 1.2;
-  color: var(--color-text-primary);
+  /* color: var(--color-text-primary); */
+  color: var(--heading-primary);
 }
 
 .section-subtitle {
@@ -64,8 +79,12 @@ p {
 }
 
 .btn--primary {
-  background-color: var(--color-primary);
-  color: var(--color-white);
+  /* background-color: var(--color-primary);
+  color: var(--color-white); */
+  /* background-color: var(--color-primary); */
+  /* color: var(--color-background); */
+  background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
   border-radius: var(--px-4);
   font-size: var(--text-xs);
   letter-spacing: 0.085em;
@@ -85,7 +104,7 @@ p {
   top: 0;
   left: 0;
   transform: scale(0.7) translateY(55%);
-  background: var(--color-secondary);
+  background: var(--btn-secondary-bg);
   border-radius: 100%;
   transition: all var(--transition-medium);
   z-index: -1;
@@ -209,7 +228,7 @@ p {
   }
 
   .section-tag {
-    margin-bottom: var(--px-16);
+    /* margin-bottom: var(--px-16); */
   }
 
   .section-title {

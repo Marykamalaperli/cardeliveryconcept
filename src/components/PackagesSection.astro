@@ -1,0 +1,530 @@
+---
+// Packages data — structured for future API replacement
+const packages = [
+  {
+    id: 1,
+    number: "01",
+    category: "Car Delivery",
+    title: "Photo + Video",
+    price: "₹6,000",
+    image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80",
+    imageAlt: "Luxury car at showroom delivery",
+    features: [
+      { icon: "camera", label: "Photography" },
+      { icon: "video", label: "Videography" },
+      { icon: "film", label: "Video Editing" },
+      { icon: "play", label: "Edited Video — 1 Min to 1 Min 30 Sec" },
+      { icon: "image", label: "All RAW Photos" },
+    ],
+  },
+  {
+    id: 2,
+    number: "02",
+    category: "Car Delivery",
+    title: "Video Only",
+    price: "₹5,000",
+    image: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=800&q=80",
+    imageAlt: "Car delivery cinematic video shoot",
+    features: [
+      { icon: "video", label: "Videography" },
+      { icon: "film", label: "Video Editing" },
+      { icon: "play", label: "Edited Video — 1 Min to 1 Min 30 Sec" },
+    ],
+  },
+  {
+    id: 3,
+    number: "03",
+    category: "Bike Delivery",
+    title: "Photo + Video",
+    price: "₹5,000",
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+    imageAlt: "Bike delivery photography shoot",
+    features: [
+      { icon: "camera", label: "Photography" },
+      { icon: "video", label: "Videography" },
+      { icon: "film", label: "Video Editing" },
+      { icon: "play", label: "Edited Video — 1 Min to 1 Min 30 Sec" },
+      { icon: "image", label: "All RAW Photos" },
+    ],
+  },
+];
+
+const iconPaths: Record<string, string> = {
+  camera: "M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
+  video: "M23 7l-7 5 7 5V7z M1 5h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H1a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z",
+  film: "M2 8h20M2 16h20M6 2v20M18 2v20M2 2h20a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z",
+  play: "M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z M9.75 15.02l5.75-3.02-5.75-3.02v6.04z",
+  image: "M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z",
+};
+---
+
+<section id="packages" class="packages">
+  <div class="section-container packages-container">
+
+    <div class="packages-header">
+      <span class="section-tag">Our Packages</span>
+      <h2 class="section-title">Capturing moments, delivering memories.</h2>
+      <!-- <p class="packages-subtext">
+        Professional delivery photography packages for every milestone.
+        Choose what fits your moment.
+      </p> -->
+    </div>
+
+    <div class="packages-grid">
+      {packages.map((pkg) => (
+        <div class="package-card">
+
+          <!-- Number badge -->
+          <div class="card-number">{pkg.number}</div>
+
+          <!-- Background image -->
+          <div class="card-image">
+            <img
+              src={pkg.image}
+              alt={pkg.imageAlt}
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="card-image-overlay"></div>
+          </div>
+
+          <!-- Header -->
+          <div class="card-header">
+            <span class="card-category">{pkg.category}</span>
+            <h3 class="card-title">{pkg.title}</h3>
+          </div>
+
+          <!-- Divider -->
+          <div class="card-divider"></div>
+
+          <!-- Features -->
+          <ul class="card-features">
+            {pkg.features.map((feature) => (
+              <li class="feature-item">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d={iconPaths[feature.icon]} />
+                  </svg>
+                </span>
+                <span class="feature-label">{feature.label}</span>
+              </li>
+            ))}
+          </ul>
+
+          <!-- Footer -->
+          <div class="card-footer">
+            <div class="card-price">{pkg.price}</div>
+            <a href="/#contact" class="card-cta">Book Now</a>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+    <!-- <p class="packages-tagline">
+      We don't just deliver cars, we <strong>deliver memories.</strong>
+    </p> -->
+
+  </div>
+</section>
+
+<style>
+  /* ─── SECTION ──────────────────────────────────────────── */
+  .packages {
+    background: var(--color-background);
+  }
+
+  .packages-container {
+    display: flex;
+    flex-direction: column;
+    /* gap: var(--px-64); */
+  }
+
+  /* ─── HEADER ───────────────────────────────────────────── */
+  /* .packages-header {
+    max-width: 36rem;
+  } */
+
+  .packages-subtext {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin-top: calc(var(--px-64) * -1 + var(--px-16));
+    opacity: 0.8;
+  }
+
+  html[data-theme="light"] .packages-subtext {
+    color: #555555;
+  }
+
+  /* ─── GRID ─────────────────────────────────────────────── */
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--px-24);
+    align-items: stretch;
+  }
+
+  /* ─── CARD ─────────────────────────────────────────────── */
+  .package-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--px-20);
+    padding: var(--px-32);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background: var(--color-white);
+    overflow: hidden;
+    transition:
+      transform var(--transition-medium),
+      border-color var(--transition-medium),
+      box-shadow var(--transition-medium);
+  }
+
+  /* Dark mode hover */
+  .package-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(242, 227, 7, 0.5);
+    box-shadow: 0 8px 32px rgba(242, 227, 7, 0.08);
+  }
+
+  /* Light mode base */
+  html[data-theme="light"] .package-card {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Light mode hover */
+  html[data-theme="light"] .package-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 0, 0, 0.22);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  }
+
+  /* ─── CARD IMAGE ───────────────────────────────────────── */
+  .card-image {
+    position: relative;
+    width: calc(100% + var(--px-64));
+    margin: calc(var(--px-32) * -1) calc(var(--px-32) * -1) 0;
+    height: 160px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    opacity: 0.75;
+  }
+
+  .package-card:hover .card-image img {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+
+  /* Gradient overlay fading image into card bg */
+  .card-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 30%,
+      var(--color-white) 100%
+    );
+  }
+
+  html[data-theme="light"] .card-image-overlay {
+    background: linear-gradient(
+      to bottom,
+      transparent 30%,
+      #ffffff 100%
+    );
+  }
+
+  /* ─── NUMBER BADGE ─────────────────────────────────────── */
+  .card-number {
+    position: absolute;
+    top: var(--px-16);
+    right: var(--px-20);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    z-index: 1;
+    user-select: none;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    transition: color var(--transition-medium);
+  }
+
+  .package-card:hover .card-number {
+    color: #f7e315;
+  }
+
+  html[data-theme="light"] .card-number {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  html[data-theme="light"] .package-card:hover .card-number {
+    color: #f7e315;
+  }
+
+  /* ─── CARD HEADER ──────────────────────────────────────── */
+  .card-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--px-4);
+    margin-top: var(--px-8);
+  }
+
+  .card-category {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    transition: color var(--transition-short);
+  }
+
+  .package-card:hover .card-category {
+    color: rgba(242, 227, 7, 0.7);
+  }
+
+  html[data-theme="light"] .card-category {
+    color: #777777;
+  }
+
+  html[data-theme="light"] .package-card:hover .card-category {
+    color: #8a7e00;
+  }
+
+  .card-title {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--color-text-primary);
+    line-height: 1.2;
+  }
+
+  html[data-theme="light"] .card-title {
+    color: #111111;
+  }
+
+  /* ─── DIVIDER ──────────────────────────────────────────── */
+  .card-divider {
+    height: 1px;
+    background: var(--color-border);
+    transition: background var(--transition-medium);
+  }
+
+  .package-card:hover .card-divider {
+    background: rgba(242, 227, 7, 0.2);
+  }
+
+  html[data-theme="light"] .card-divider {
+    background: rgba(0, 0, 0, 0.08);
+  }
+
+  html[data-theme="light"] .package-card:hover .card-divider {
+    background: rgba(193, 177, 6, 0.25);
+  }
+
+  /* ─── FEATURES ─────────────────────────────────────────── */
+  .card-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--px-12);
+    flex-grow: 1;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: var(--px-12);
+  }
+
+  .feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-sm);
+    background: var(--color-border);
+    color: var(--color-text-secondary);
+    flex-shrink: 0;
+    transition: background var(--transition-medium), color var(--transition-medium);
+  }
+
+  .feature-icon svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .package-card:hover .feature-icon {
+    background: rgba(242, 227, 7, 0.1);
+    color: #f7e315;
+  }
+
+  html[data-theme="light"] .feature-icon {
+    background: rgba(0, 0, 0, 0.05);
+    color: #666666;
+  }
+
+  html[data-theme="light"] .package-card:hover .feature-icon {
+    background: rgba(193, 177, 6, 0.1);
+    color: #8a7e00;
+  }
+
+  .feature-label {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+  }
+
+  html[data-theme="light"] .feature-label {
+    color: #555555;
+  }
+
+  /* ─── FOOTER ───────────────────────────────────────────── */
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--px-16);
+    padding-top: var(--px-20);
+    border-top: 1px solid var(--color-border);
+    margin-top: auto;
+  }
+
+  html[data-theme="light"] .card-footer {
+    border-top-color: rgba(0, 0, 0, 0.08);
+  }
+
+  .card-price {
+    font-size: var(--text-4xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+    line-height: 1;
+    transition: color var(--transition-short);
+  }
+
+  .package-card:hover .card-price {
+    color: #f7e315;
+  }
+
+  html[data-theme="light"] .card-price {
+    color: #111111;
+  }
+
+  html[data-theme="light"] .package-card:hover .card-price {
+    color: #8a7e00;
+  }
+
+  /* ─── CTA BUTTON — consistent across all cards ─────────── */
+  .card-cta {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--px-10) var(--px-20);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    /* Dark mode default */
+    background: transparent;
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+    transition:
+      background var(--transition-short),
+      color var(--transition-short),
+      border-color var(--transition-short);
+  }
+
+  /* Dark mode hover — same for ALL cards */
+  .package-card:hover .card-cta {
+    background: #f7e315;
+    color: #000000;
+    border-color: #f7e315;
+  }
+
+  /* Light mode default */
+  html[data-theme="light"] .card-cta {
+    background: transparent;
+    color: #111111;
+    border-color: rgba(0, 0, 0, 0.15);
+  }
+
+  /* Light mode hover — same for ALL cards */
+  html[data-theme="light"] .package-card:hover .card-cta {
+    background: #111111;
+    color: #ffffff;
+    border-color: #111111;
+  }
+
+  /* ─── TAGLINE ──────────────────────────────────────────── */
+  .packages-tagline {
+    text-align: center;
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    letter-spacing: 0.02em;
+    opacity: 0.8;
+  }
+
+  .packages-tagline strong {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  html[data-theme="light"] .packages-tagline {
+    color: #555555;
+  }
+
+  html[data-theme="light"] .packages-tagline strong {
+    color: #8a7e00;
+  }
+
+  /* ─── RESPONSIVE ───────────────────────────────────────── */
+  @media screen and (max-width: 64rem) {
+    .packages-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .packages-grid .package-card:last-child {
+      grid-column: 1 / -1;
+      max-width: 24rem;
+      margin-inline: auto;
+      width: 100%;
+    }
+  }
+
+  @media screen and (max-width: 40rem) {
+    .packages-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .packages-grid .package-card:last-child {
+      grid-column: auto;
+      max-width: none;
+      margin-inline: 0;
+    }
+  }
+</style>

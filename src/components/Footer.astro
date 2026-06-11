@@ -15,11 +15,11 @@ const currentYear = new Date().getFullYear();
 
             <address class="footer-nav-list contact-info">
                 <p class="phone">
-                    <span class="label">T.</span>
+                    <span class="label">Mobile: </span>
                     <a href=`tel:${SITE.TELEPHONE}`>{SITE.TELEPHONE}</a>
                 </p>
                 <p class="email">
-                    <span class="label">E.</span>
+                    <span class="label">Email: </span>
                     <a href=`mailto:${SITE.EMAIL}`>{SITE.EMAIL}</a>
                 </p>
             </address>
@@ -27,14 +27,14 @@ const currentYear = new Date().getFullYear();
 
         <nav class="footer-navigation" aria-label="Footer navigation">
             <div class="footer-nav-section">
-                <!-- <h2 class="headline footer-heading">Company</h2> -->
+                <h2 class="headline footer-heading">Company</h2>
                 <ul class="footer-nav-list">
-                    <!-- <li>
+                    <li>
                         <a href="#hero" class="footer-link">Home</a>
-                    </li> -->
-                    <!-- <li>
+                    </li>
+                    <li>
                         <a href="#about" class="footer-link">About</a>
-                    </li> -->
+                    </li>
                     <li>
                         <a href="/#portfolio" class="footer-link">Portfolio</a>
                     </li>
@@ -50,33 +50,7 @@ const currentYear = new Date().getFullYear();
             </div>
 
             <div class="footer-nav-section">
-                <!-- <h2 class="headline footer-heading">Social Media</h2> -->
-                <ul class="footer-nav-list social-links-list">
-                    {
-                        SOCIALS.map((social) => (
-                            <>
-                                <li class="social-item">
-                                    <a
-                                        href={social.HREF}
-                                        aria-label={social.LABEL}
-                                        class="footer-link social-link"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        <Fragment
-                                            set:html={socialIcons[social.ICON]}
-                                        />
-                                        {social.NAME}
-                                    </a>
-                                </li>
-                            </>
-                        ))
-                    }
-                </ul>
-            </div>
-
-            <div class="footer-nav-section">
-                <!-- <h2 class="headline footer-heading">Legal & Press</h2> -->
+                <h2 class="headline footer-heading">Legal</h2>
                 <ul class="footer-nav-list">
                     <li>
                         <a href="legal/privacy" class="footer-link"
@@ -95,6 +69,33 @@ const currentYear = new Date().getFullYear();
                     </li>
                 </ul>
             </div>
+
+            <div class="footer-nav-section">
+                <h2 class="headline footer-heading">Follow Us</h2>
+                <ul class="footer-nav-list social-links-list">
+                    {
+                        SOCIALS.map((social) => (
+                            <>
+                                <li class="social-item">
+                                    <a
+                                        href={social.HREF}
+                                        aria-label={social.LABEL}
+                                        class="footer-link social-link"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        <Fragment
+                                            set:html={socialIcons[social.ICON]}
+                                        />
+                                        {/* {social.NAME} */}
+                                    </a>
+                                </li>
+                            </>
+                        ))
+                    }
+                </ul>
+            </div>
+
         </nav>
     </div>
 
@@ -118,10 +119,13 @@ const currentYear = new Date().getFullYear();
     }
 
     .main-footer {
-        background-color: var(--color-background);
+        /* background-color: var(--color-background); */
+        background-color: #000000;
         padding-block: var(--px-112) var(--px-28);
         padding-inline: var(--px-64);
-        color: var(--color-text-dark);
+        /* color: var(--color-secondary); */
+        /* color: var(--color-text-dark); */
+        color: var(--color-text-secondary);;
         font-size: var(--text-sm);
     }
 
@@ -131,7 +135,8 @@ const currentYear = new Date().getFullYear();
     }
 
     .headline {
-        color: var(--color-text-primary);
+        /* color: var(--color-text-primary); */
+        color: var(--heading-primary);;
     }
 
     .main-footer p {
@@ -178,6 +183,12 @@ const currentYear = new Date().getFullYear();
         text-wrap: nowrap;
     }
 
+    .social-links-list {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--px-16);
+    }
+
     .social-link {
         display: flex;
         align-items: center;
@@ -198,7 +209,8 @@ const currentYear = new Date().getFullYear();
 
     @media (hover: hover) and (pointer: fine) {
         a:hover {
-            color: var(--color-text-primary);
+            /* color: var(--color-text-primary); */
+            color: var(--heading-primary);
         }
     }
 

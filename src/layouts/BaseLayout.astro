@@ -49,7 +49,8 @@ const schemaData = {
 ---
 
 <!doctype html>
-<html lang=`${SITE.LOCALE ?? "en"}`>
+<!-- <html lang=`${SITE.LOCALE ?? "en"}`> -->
+<html lang={SITE.LOCALE ?? "en"}>
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />
@@ -111,9 +112,16 @@ const schemaData = {
                 />
             )
         }
+
+        <script is:inline>
+            (() => {
+                const theme = localStorage.getItem("theme") || "dark";
+                document.documentElement.setAttribute("data-theme", theme);
+            })();
+        </script>
     </head>
     <body>
-        <a href="#main" class="skip-link">Skip to content</a>
+        <!-- <a href="#main" class="skip-link">Skip to content</a> -->
 
         <Header />
         <main id="main" tabindex="-1">
@@ -124,7 +132,7 @@ const schemaData = {
 </html>
 
 <style>
-    .skip-link {
+    /* .skip-link {
         position: absolute;
         top: var(--px-10);
         left: var(--px-8);
@@ -141,5 +149,5 @@ const schemaData = {
     .skip-link:focus-visible {
         opacity: 1;
         transform: translateY(0);
-    }
+    } */
 </style>

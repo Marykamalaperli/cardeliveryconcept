@@ -1,55 +1,67 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getAllBlogPosts } from "../../lib/cms";
+import { getAllBlogPosts, thumbnailMap } from "../../lib/cms";
+
+// Core static local asset allocations
+import carDelivery from "../../assets/images/blog/car-delivery-photography.jpg";
 
 const posts = await getAllBlogPosts();
+
+// Fallback image asset allocation if map lookup returns undefined
+const defaultFallbackImage = carDelivery;
 ---
 
 <BaseLayout title="Recent Showcases & Insights | Concept Photography">
   <section id="blog-portfolio" class="portfolio">
     <div class="section-container">
-      
-      <span class="section-tag">INSIGHTS & CASE STUDIES</span>
-      <h2 class="section-title">Automotive Showcases.</h2>
-      
+
+      <span class="section-tag">Creative Journal</span>
+      <h2 class="section-title">From delivery shoots to cinematic captures — stories that go beyond the frame.</h2>
+
       <div class="blog-grid">
         {
-          posts.map((post) => (
-            <a href={`/blog/${post.slug}`} class="blog-card">
-              <div class="blog-card-image">
-                <Image 
-                  src={post.thumbnail} 
-                  alt={post.title}
-                  width={600}
-                  height={375}
-                  format="webp"
-                  quality="high"
-                  class="image active"
-                  loading="lazy"
-                />
-              </div>
-
-              <div class="blog-card-info">
-                <div class="blog-card-meta">
-                  <span class="meta-tag">{post.meta.audience}</span>
-                  <span class="meta-brand">{post.meta.brand}</span>
+          posts.map((post) => {
+            // Defensive lookup engine check
+            const resolvedThumbnail = thumbnailMap[post.thumbnail] || defaultFallbackImage;
+            
+            return (
+              <a href={`/blog/${post.slug}`} class="blog-card">
+                <div class="blog-card-image">
+                  <Image
+                    src={resolvedThumbnail}
+                    alt={post.title}
+                    width={600}
+                    height={375}
+                    format="webp"
+                    quality="high"
+                    class="image active"
+                    loading="lazy"
+                  />
                 </div>
 
-                <h3 class="section-subtitle blog-card-title">
-                  {post.title}
-                </h3>
+                <div class="blog-card-info">
+                  <div class="blog-card-meta">
+                    <span class="meta-tag">{post.meta?.audience || "Showroom"}</span>
+                    <span class="meta-brand">{post.meta?.brand || "Premium"}</span>
+                  </div>
 
-                <p class="info-text line-clamp">
-                  {post.description}
-                </p>
+                  <h3 class="section-subtitle blog-card-title">
+                    {post.title}
+                  </h3>
 
-                <div class="view-details">
-                  <span class="btn--secondary">Read Case Study</span>
+                  <p class="info-text line-clamp">
+                    {post.description}
+                  </p>
+
+                  <div class="view-details">
+                    {/* <a hre=""></a> */}
+                    <span class="btn--secondary">Read Article</span>
+                  </div>
                 </div>
-              </div>
-            </a>
-          ))
+              </a>
+            );
+          })
         }
       </div>
 
@@ -58,7 +70,16 @@ const posts = await getAllBlogPosts();
 </BaseLayout>
 
 <style>
-  /* Base Grid Setup utilizing One Space Away layout tokens */
+  /* Global system variable spacing corrections to maximize premium presentation look */
+
+  .section-container {
+    padding: var(--px-96) var(--px-64);
+  }
+
+  .section-tag {
+    margin-bottom: var(--px-16);
+  }
+
   .blog-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -72,21 +93,21 @@ const posts = await getAllBlogPosts();
     gap: var(--px-24);
     text-decoration: none;
     color: inherit;
-    transition: transform var(--transition-long, 0.5s ease);
+    transition: transform var(--transition-long, 0.3s var(--ease-default));
   }
 
   .blog-card:hover {
     transform: translateY(-4px);
   }
 
-  /* Image block container layout mirroring your Swiper layouts */
   .blog-card-image {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border-radius: var(--border-radius-md, 8px);
-    background-color: #111113;
+    border-radius: var(--radius-md, 8px); /* Updated template key string to match variables.css */
+    /* background-color: var(--color-surface, #0c0c0c); */
+    border: 1px solid var(--color-border, rgba(242, 227, 7, 0.15));
   }
 
   .image {
@@ -97,7 +118,7 @@ const posts = await getAllBlogPosts();
     height: 100%;
     object-fit: cover;
     opacity: 0.85;
-    transition: transform var(--transition-long, 0.5s ease), opacity var(--transition-fast, 0.2s);
+    transition: transform var(--transition-long, 0.3s ease), opacity var(--transition-short, 0.2s);
   }
 
   .blog-card:hover .image {
@@ -105,7 +126,6 @@ const posts = await getAllBlogPosts();
     opacity: 1;
   }
 
-  /* Info container mapping */
   .blog-card-info {
     display: flex;
     flex-direction: column;
@@ -113,7 +133,6 @@ const posts = await getAllBlogPosts();
     flex-grow: 1;
   }
 
-  /* Meta segment stylings matching template criteria */
   .blog-card-meta {
     display: flex;
     align-items: center;
@@ -122,58 +141,58 @@ const posts = await getAllBlogPosts();
   }
 
   .meta-tag {
-    font-size: var(--font-size-xs, 0.75rem);
+    font-size: var(--text-xs, 0.75rem);
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #f97316;
+    color: var(--color-primary, #f2e307);
   }
 
   .meta-brand {
-    font-size: var(--font-size-xs, 0.75rem);
+    font-size: var(--text-xs, 0.75rem);
     font-weight: 500;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: var(--zinc-500, #71717a);
+    color: var(--color-text-secondary, #c1b106);
   }
 
   .blog-card-title {
     margin-bottom: 0;
-    font-size: var(--font-size-lg, 1.25rem);
+    font-size: var(--text-xl, 1.25rem);
     line-height: 1.4;
+    color: var(--color-text-primary);
   }
 
-  /* Clean text layout line limits */
   .line-clamp {
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    color: var(--zinc-400, #a1a1aa);
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    line-height: 1.6;
   }
 
-  /* Reusing target inline details selectors from portfolio sliders */
   .view-details {
     display: inline-flex;
     font-weight: 600;
-    font-size: var(--font-size-xs, 0.75rem);
+    font-size: var(--text-xs, 0.75rem);
     letter-spacing: 0.05em;
     text-transform: uppercase;
     margin-top: auto;
   }
 
   .btn--secondary {
-    border-bottom: 2px solid currentColor;
-    padding-bottom: 4px;
-    transition: color var(--transition-fast, 0.2s), border-color var(--transition-fast, 0.2s);
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: var(--px-4);
+    transition: color var(--transition-short), border-color var(--transition-short);
   }
 
   .blog-card:hover .btn--secondary {
-    color: #f97316;
-    border-color: #f97316;
+    color: var(--color-secondary);
+    border-color: var(--color-secondary);
   }
 
-  /* Strict Template Query Adjustments */
   @media screen and (max-width: 64rem) {
     .blog-grid {
       grid-template-columns: repeat(2, 1fr);
@@ -186,3 +205,5 @@ const posts = await getAllBlogPosts();
       grid-template-columns: 1fr;
       gap: var(--px-48);
     }
+  }
+</style>

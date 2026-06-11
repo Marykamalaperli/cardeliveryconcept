@@ -9,9 +9,9 @@ export const SITE: Site = {
     ? 'http://localhost:4321'
     : 'https://concept-photography.pages.dev',
   LOCALE: 'en',
-  TELEPHONE: '9445559999',
-  EMAIL: 'info@conceptphotography.com',
-  ADDRESS: 'Hyderabad, India',
+  TELEPHONE: '+91 7288877718',
+  EMAIL: 'conceptphotography07@gmail.com',
+  ADDRESS: 'Concept  Photography,Sangeet  Nagar  Colony,  Kukatpally  Pillar  Number  833, Hyderabad – 500072',
 
   OG_IMAGE: '/og-image.webp',
 
@@ -26,7 +26,7 @@ export const SOCIALS: Socials = [
     NAME: 'Instagram',
     ICON: 'instagram',
     LABEL: `${SITE.COMPANY_NAME} on Instagram`,
-    HREF: 'https://www.instagram.com/',
+    HREF: 'https://www.instagram.com/cardeliveryvideoshyderabad/?__pwa=1',
   },
   {
     NAME: 'Facebook',
@@ -34,16 +34,16 @@ export const SOCIALS: Socials = [
     LABEL: `${SITE.COMPANY_NAME} on Facebook`,
     HREF: 'https://www.facebook.com/',
   },
-  {
-    NAME: 'Pinterest',
-    ICON: 'pinterest',
-    LABEL: `${SITE.COMPANY_NAME} on Pinterest`,
-    HREF: 'https://www.pinterest.com/',
-  },
+  // {
+  //   NAME: 'Pinterest',
+  //   ICON: 'pinterest',
+  //   LABEL: `${SITE.COMPANY_NAME} on Pinterest`,
+  //   HREF: 'https://www.pinterest.com/',
+  // },
   {
     NAME: 'Youtube',
     ICON: 'youtube',
     LABEL: `${SITE.COMPANY_NAME} on YouTube`,
-    HREF: 'https://www.youtube.com/',
+    HREF: 'https://youtube.com/playlist?list=PLLKJq4W6GdyVdhm4xj8A_2Q7s8NWDNzby&si=58gqg5i08vuHV6Xf',
   },
 ];

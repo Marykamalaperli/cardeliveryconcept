@@ -1,428 +1,553 @@
 ---
 import { Image } from "astro:assets";
-// Import the transparent asset
 import logoAsset from "/src/assets/images/conceptlogo.png";
 ---
 
 <header id="header" class="header">
-    <div class="mobile-overlay"></div>
-    <nav
-        class="section-container nav-container"
-        role="navigation"
-        aria-label="Main navigation"
-    >
-        <!-- <div class="logo-container">
-            <a href="/" class="logo" aria-label="Concept Photography">
-                Concept Photography
-            </a>
-        </div> -->
+  <div class="mobile-overlay"></div>
 
-        <div class="logo-container">
-            <a href="/" class="logo-wrapper" aria-label="Concept Photography Home">
-                <Image 
-                    src={logoAsset} 
-                    alt="Concept Photography Logo" 
-                    class="logo-graphic"
-                    width={48}
-                    height={48}
-                    loading="eager"
-                />
-                <div class="logo-text">
-                    <span class="brand-title">Concept</span>
-                    <span class="brand-subtitle">Photography</span>
-                </div>
-            </a>
+  <nav
+    class="section-container nav-container"
+    role="navigation"
+    aria-label="Main navigation"
+  >
+    <!-- LOGO -->
+    <div class="logo-container">
+      <a href="/" class="logo-wrapper" aria-label="Concept Photography Home">
+        <Image
+          src={logoAsset}
+          alt="Concept Photography Logo"
+          class="logo-graphic"
+          width={48}
+          height={48}
+          loading="eager"
+        />
+        <div class="logo-text">
+          <span class="brand-title">Concept</span>
+          <span class="brand-subtitle">Photography</span>
         </div>
+      </a>
+    </div>
 
-        <div class="nav-content">
-            <ul class="nav-menu">
-                <!-- <li class="nav-item">
-                    <a href="/" class="nav-link">Home</a>
-                </li> -->
-                <li class="nav-item">
-                    <a href="/#portfolio" class="nav-link">Portfolio</a>
-                </li>
-                <li class="nav-item">
-                    <a href="/#how-it-works" class="nav-link">How it Works</a>
-                </li>
-                <li class="nav-item">
-                    <a href="/blog" class="nav-link">Blog</a>
-                </li>
-                <!-- <li class="nav-item">
-                    <a href="#about" class="nav-link">About</a>
-                </li> -->
+    <!-- MOBILE DRAWER NAV -->
+    <div class="nav-content">
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+        <li class="nav-item">
+          <a href="/portfolio" class="nav-link">Portfolio</a>
+        </li>
+        <li class="nav-item"><a href="/blog" class="nav-link">Blog</a></li>
+        <li class="nav-item">
+          <a href="/#contact" class="nav-link">Contact</a>
+        </li>
+      </ul>
 
-                <!-- <li class="nav-item">
-                    <a href="#contact" class="nav-link">Contact</a>
-                </li> -->
-            </ul>
-
-            <a href="/#contact" class="nav-link btns--secondary mobile-cta">
-                <span class="btn--secondary btn--secondary-unhovered"
-                    >Let's work together</span
-                >
-                <span
-                    class="btn--secondary btn--secondary-hovered"
-                    aria-hidden="true"
-                >
-                    Let's work together
-                </span>
-            </a>
-        </div>
-
-        <!-- Desktop CTA -->
-        <a href="/#contact" class="btns--secondary desktop-cta">
-            <span class="btn--secondary btn--secondary-unhovered"
-                >Let's work together</span
-            >
-            <span
-                class="btn--secondary btn--secondary-hovered"
-                aria-hidden="true"
-            >
-                Let's work together
-            </span>
-        </a>
-
-        <button
-            class="hamburger"
-            aria-label="Toggle menu"
-            aria-expanded="false"
+      <a href="/#contact" class="nav-link btns--secondary mobile-cta">
+        <span class="btn--secondary btn--secondary-unhovered"
+          >Let's work together</span
         >
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-        </button>
-    </nav>
+        <span class="btn--secondary btn--secondary-hovered" aria-hidden="true"
+          >Let's work together</span
+        >
+      </a>
+    </div>
+
+    <!-- RIGHT SIDE ACTIONS -->
+    <div class="nav-actions">
+      <!-- THEME TOGGLE -->
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle theme"
+        type="button"
+        transition:persist
+      >
+        <!-- Moon: visible in dark mode -->
+        <svg
+          id="icon-moon"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M21.75 15.5A9.75 9.75 0 0 1 8.5 2.25a.75.75 0 0 0-.9.9A8.25 8.25 0 1 0 20.85 16.4a.75.75 0 0 0 .9-.9z"
+          ></path>
+        </svg>
+
+        <!-- Sun: visible in light mode -->
+        <svg
+          id="icon-sun"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zm10-7a1 1 0 1 1 0 2h-2a1 1 0 1 1 0-2h2zM4 12a1 1 0 1 1 0 2H2a1 1 0 1 1 0-2h2zm13.657-6.243a1 1 0 0 1 1.414 1.414l-1.414 1.414a1 1 0 0 1-1.414-1.414zm-11.314 11.314a1 1 0 0 1 1.414 1.414L6.343 20.9a1 1 0 0 1-1.414-1.414zm12.728 2.829a1 1 0 0 1-1.414 0l-1.414-1.414a1 1 0 1 1 1.414-1.414l1.414 1.414a1 1 0 0 1 0 1.414zM7.757 7.171A1 1 0 0 1 6.343 8.586L4.929 7.171a1 1 0 0 1 1.414-1.414z"
+          ></path>
+        </svg>
+      </button>
+
+      <!-- DESKTOP CTA -->
+      <a href="/#contact" class="btns--secondary desktop-cta">
+        <span class="btn--secondary btn--secondary-unhovered"
+          >Let's work together</span
+        >
+        <span class="btn--secondary btn--secondary-hovered" aria-hidden="true"
+          >Let's work together</span
+        >
+      </a>
+
+      <!-- HAMBURGER -->
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
 </header>
 
 <div id="trigger" class="trigger"></div>
 
 <style>
-    .header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: var(--h-menu-bar);
-        display: flex;
-        padding-inline: var(--px-32);
-        z-index: var(--z-max);
-        transition: all var(--transition-short);
-    }
+  /* ─── HEADER SHELL ─────────────────────────────────────── */
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--h-menu-bar);
+    display: flex;
+    padding-inline: var(--px-32);
+    z-index: var(--z-max);
+    transition: all var(--transition-short);
+  }
 
-    /* Brand Logo Flexbox Grid Layout */
-    .logo-wrapper {
-        display: flex;
-        align-items: center;
-        gap: var(--px-12, 12px);
-        text-decoration: none;
-    }
+  /* Always white when scrolled — theme-agnostic by design */
+  .header.scrolled {
+    height: var(--h-menu-bar-scrolled);
+    background: #ffffff;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-header);
+  }
 
-    .logo-graphic {
-        object-fit: contain;
-        height: 50px;
-        width: auto;
-        transition: filter var(--transition-short);
-    }
+  .trigger {
+    height: 0;
+  }
 
-    .header.scrolled .logo-graphic {
+  /* ─── NAV CONTAINER ────────────────────────────────────── */
+  .nav-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--text-base);
+    font-weight: 500;
+  }
+
+  /* ─── LOGO ─────────────────────────────────────────────── */
+  .logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--px-12);
+    text-decoration: none;
+  }
+
+  .logo-graphic {
+    object-fit: contain;
+    height: 50px;
+    width: auto;
+    transition: filter var(--transition-short);
+  }
+
+  .header.scrolled .logo-graphic {
     filter: invert(0.9) hue-rotate(180deg);
-}
+  }
 
-    .logo-text {
-        display: flex;
-        flex-direction: column;
-        line-height: 1.1;
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .brand-title,
+  .brand-subtitle {
+    color: #f7e315;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: color var(--transition-short);
+  }
+
+  .brand-title {
+    font-weight: 700;
+    font-size: var(--text-lg);
+  }
+
+  .brand-subtitle {
+    font-weight: 400;
+    font-size: var(--text-xs);
+    letter-spacing: 0.15em;
+  }
+
+  .header.scrolled .brand-title,
+  .header.scrolled .brand-subtitle {
+    color: #111111;
+  }
+
+  /* ─── NAV LINKS ────────────────────────────────────────── */
+  .nav-menu {
+    display: flex;
+  }
+
+  .nav-item {
+    margin-inline: var(--px-16);
+  }
+
+  .nav-link {
+    color: var(--nav-item-default);
+  }
+
+  .nav-link:not(.mobile-cta) {
+    display: flex;
+    /* opacity: 0.65; */
+    opacity: 1;
+    transition: all var(--transition-short);
+  }
+
+  .nav-link:active {
+    opacity: 1;
+    transform: scale(0.98);
+  }
+
+  .header.scrolled .nav-link {
+    color: #000000;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover {
+      /* opacity: 1; */
+      opacity: 0.65;
     }
+  }
 
-    .brand-title {
-        color: #f7e315; /* Custom matching luxury automotive yellow from the asset */
-        font-weight: 700;
-        font-size: var(--text-lg, 1.125rem);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-    }
+  /* ─── CTA BUTTONS ──────────────────────────────────────── */
+  .desktop-cta,
+  .mobile-cta {
+    color: #f7e315;
+  }
 
-    .brand-subtitle {
-        /* color: #ffffff; Defaults to clean white on transparent background hero overlays */
-        font-weight: 400;
-        font-size: var(--text-xs, 0.75rem);
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        transition: color var(--transition-short);
-    }
+  .header.scrolled .desktop-cta,
+  .header.scrolled .mobile-cta {
+    color: #000000;
+  }
 
-    /* SCROLLED ENGINE STATE CHANGES */
-    .header.scrolled {
-        height: var(--h-menu-bar-scrolled) !important;
-        -webkit-backdrop-filter: blur(10px);
-        backdrop-filter: blur(10px);
-        background: rgba(255, 255, 255, 0.98);
-        box-shadow: var(--shadow-header);
-    }
+  .desktop-cta {
+    display: inline-block;
+  }
 
-    /* Structural adjustments for text visibility on dark-to-light scrolling themes */
-    .header.scrolled .brand-subtitle {
-        color: #111111; /* Flips subtitle text safely to dark gray when background transitions to white */
-    }
+  .mobile-cta {
+    display: none;
+  }
 
-    .nav-container {
-        position: relative;
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-size: var(--text-base);
-        font-weight: 500;
-    }
+  .btn--secondary {
+    border-bottom: var(--px-2) solid currentColor;
+  }
 
-    .hamburger {
-        display: none;
-        flex-direction: column;
-        justify-content: space-between;
-        width: var(--px-28);
-        height: var(--px-18);
-        background: transparent;
-        border: none;
-        cursor: pointer;
-        padding: 0;
-        z-index: var(--z-max);
-    }
+  .btn--secondary-unhovered,
+  .btn--secondary-hovered {
+    display: block;
+  }
 
-    .hamburger-line {
-        display: block;
-        width: 100%;
-        height: var(--px-2);
-        background-color: currentColor;
-        transition: transform var(--transition-medium);
-    }
+  /* ─── RIGHT SIDE ACTIONS ───────────────────────────────── */
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--px-16);
+  }
 
-    .nav-menu {
-        display: flex;
-    }
+  /* ─── THEME TOGGLE ─────────────────────────────────────── */
+  .theme-toggle {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #f7e315;
+    transition: color var(--transition-short);
+  }
 
-    .nav-item {
-        margin-inline: var(--px-16);
-    }
+  .header.scrolled .theme-toggle {
+    color: #000000;
+  }
 
-    .nav-link:not(.mobile-cta) {
-        display: flex;
-        opacity: 0.65;
-        transition: all var(--transition-short);
-    }
+  /* ─── HAMBURGER ────────────────────────────────────────── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: var(--px-28);
+    height: var(--px-18);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: var(--z-max);
+  }
 
-    .nav-link:active {
-        opacity: 1;
-        transform: scale(0.98);
+  .hamburger-line {
+    display: block;
+    width: 100%;
+    height: var(--px-2);
+    background-color: currentColor;
+    transition: transform var(--transition-medium);
+  }
+
+  html[data-theme="light"] .header:not(.scrolled) .hamburger {
+    color: #f7e315;
+  }
+
+  
+
+  .hamburger.active .hamburger-line:nth-child(1) {
+    transform: translateY(0.438rem) rotate(45deg);
+  }
+  .hamburger.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.active .hamburger-line:nth-child(3) {
+    transform: translateY(-0.563rem) rotate(-45deg);
+  }
+
+  /* ─── MOBILE OVERLAY ───────────────────────────────────── */
+  .mobile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--color-overlay);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: var(--z-50);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .mobile-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* ─── RESPONSIVE ───────────────────────────────────────── */
+  @media screen and (max-width: 64rem) {
+    .header {
+      padding-inline: var(--px-16);
     }
 
     .desktop-cta {
-        display: inline-block;
+      display: none;
     }
 
     .mobile-cta {
-        display: none;
+      display: inline-block;
     }
 
     .btn--secondary {
-        border-bottom: var(--px-2) solid currentColor;
+      font-size: var(--text-2xl);
     }
 
-    .btn--secondary-unhovered {
-        display: block;
+    .hamburger {
+      display: flex;
     }
 
-    .btn--secondary-hovered {
-        display: block;
+    .nav-content {
+      z-index: var(--z-999);
+      position: fixed;
+      top: 0;
+      right: -100%;
+      height: 100vh;
+      width: 100%;
+      max-width: 18.75rem;
+      background: var(--color-background);
+      color: var(--color-text-primary);
+      flex-direction: column;
+      padding: calc(var(--h-menu-bar) + 2rem) var(--px-16) var(--px-32);
+      transition: right 0.3s ease;
+      box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+      justify-content: flex-start;
     }
 
-    .scrolled {
-        height: var(--h-menu-bar-scrolled) !important;
-        -webkit-backdrop-filter: blur(10px);
-        backdrop-filter: blur(10px);
-        background: rgba(255, 255, 255, 0.98);
-        box-shadow: var(--shadow-header);
+    .nav-content.active {
+      right: 0;
     }
 
-    .mobile-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100vh;
-        background-color: var(--color-overlay);
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
-        z-index: var(--z-50);
-        opacity: 0;
-        visibility: hidden;
-        transition: all 0.3s ease;
+    .nav-menu {
+      flex-direction: column;
+      gap: var(--px-20);
+      margin-bottom: var(--px-40);
+      justify-content: flex-start;
     }
 
-    .mobile-overlay.active {
-        opacity: 1;
-        visibility: visible;
+    .nav-item {
+      margin: 0;
     }
 
-    .trigger {
-        height: 1px;
+    .nav-link:not(.mobile-cta) {
+      font-size: var(--text-2xl);
     }
 
-    @media (hover: hover) and (pointer: fine) {
-        .nav-link:hover {
-            opacity: 1;
-        }
+    .header.scrolled .nav-link,
+    .header.scrolled .hamburger.active {
+      color: #f7e315;
     }
 
-    @media screen and (max-width: 64rem) {
-        .header {
-            padding-inline: var(--px-16);
-        }
-
-        .desktop-cta {
-            display: none;
-        }
-
-        .mobile-cta {
-            display: inline-block;
-        }
-
-        .btn--secondary {
-            font-size: var(--text-2xl);
-        }
-
-        .hamburger {
-            display: flex;
-        }
-
-        .nav-content {
-            z-index: var(--z-999);
-            position: fixed;
-            top: 0;
-            right: -100%;
-            height: 100vh;
-            width: 100%;
-            max-width: 18.75rem;
-            background: white;
-            flex-direction: column;
-            padding: calc(var(--h-menu-bar) + 2rem) var(--px-16) var(--px-32);
-            transition: right 0.3s ease;
-            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
-            justify-content: flex-start;
-        }
-
-        .nav-content.active {
-            right: 0;
-        }
-
-        .nav-menu {
-            flex-direction: column;
-            gap: var(--px-20);
-            margin-bottom: var(--px-40);
-            justify-content: flex-start;
-        }
-
-        .nav-item {
-            margin: 0;
-        }
-
-        .nav-link:not(.mobile-cta) {
-            font-size: var(--text-2xl);
-        }
-
-        .hamburger.active .hamburger-line:nth-child(1) {
-            transform: translateY(0.438rem) rotate(45deg);
-        }
-
-        .hamburger.active .hamburger-line:nth-child(2) {
-            opacity: 0;
-        }
-
-        .hamburger.active .hamburger-line:nth-child(3) {
-            transform: translateY(-0.563rem) rotate(-45deg);
-        }
+    .header.scrolled .hamburger {
+      color: #000000
     }
+
+    html[data-theme="light"] .header:not(.scrolled) .hamburger {
+      color: #f7e315;
+    }
+
+    html[data-theme="light"] .header.scrolled .nav-link,
+    html[data-theme="light"] .header:not(.scrolled) .nav-link,
+    html[data-theme="light"] .header:not(.scrolled) .hamburger.active,
+    html[data-theme="light"] .header.scrolled .hamburger.active {
+      color: #000000;
+    }
+
+    
+  }
+</style>
+
+<!-- Icon visibility is global so it survives Astro's scoped hash during View Transitions -->
+<style is:global>
+  #icon-moon,
+  #icon-sun {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    transition:
+      opacity 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+      transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  html[data-theme="dark"] #icon-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+  html[data-theme="dark"] #icon-sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.4);
+  }
+
+  html[data-theme="light"] #icon-sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+  html[data-theme="light"] #icon-moon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.4);
+  }
 </style>
 
 <script>
-    function observeHeader() {
-        const trigger = document.getElementById("trigger");
-        const header = document.getElementById("header");
+  // Carry theme onto incoming document BEFORE Astro swaps the DOM
+  // This prevents both icons flashing simultaneously during page transitions
+  document.addEventListener("astro:before-swap", (e) => {
+    const theme = document.documentElement.getAttribute("data-theme") || "dark";
+    (e as any).newDocument.documentElement.setAttribute("data-theme", theme);
+  });
 
-        if (!trigger || !header) return;
+  function observeHeader() {
+    const trigger = document.getElementById("trigger");
+    const header = document.getElementById("header");
+    if (!trigger || !header) return;
 
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                header.classList.toggle("scrolled", !entry.isIntersecting);
-            },
-            { threshold: 0 },
-        );
-
-        observer.observe(trigger);
-
-        return () => observer.disconnect();
-    }
-
-    function initMobileMenu() {
-        const hamburger = document.querySelector(".hamburger");
-        const navContent = document.querySelector(".nav-content");
-        const overlay = document.querySelector(".mobile-overlay");
-
-        if (!hamburger || !navContent || !overlay) return;
-
-        function closeMenu() {
-            hamburger?.classList.remove("active");
-            navContent?.classList.remove("active");
-            overlay?.classList.remove("active");
-            hamburger?.setAttribute("aria-expanded", "false");
-            document.body.classList.remove("no-scroll");
-        }
-
-        function openMenu() {
-            hamburger?.classList.add("active");
-            navContent?.classList.add("active");
-            overlay?.classList.add("active");
-            hamburger?.setAttribute("aria-expanded", "true");
-            document.body.classList.add("no-scroll");
-        }
-
-        const toggleMenu = () => {
-            hamburger.classList.contains("active") ? closeMenu() : openMenu();
-        };
-
-        const handleEscape = (e: KeyboardEvent) => {
-            if (e.key === "Escape" && hamburger.classList.contains("active")) {
-                closeMenu();
-            }
-        };
-
-        // Event delegation for nav links
-        navContent.addEventListener("click", (e) => {
-            const target = e.target as HTMLElement;
-            if (target.classList.contains("nav-link")) {
-                closeMenu();
-            }
-        });
-
-        hamburger.addEventListener("click", toggleMenu);
-        overlay.addEventListener("click", closeMenu);
-        document.addEventListener("keydown", handleEscape);
-
-        return () => {
-            hamburger.removeEventListener("click", toggleMenu);
-            navContent.removeEventListener("click", closeMenu);
-            overlay.removeEventListener("click", closeMenu);
-            document.removeEventListener("keydown", handleEscape);
-        };
-    }
-
-    let headerCleanup = observeHeader();
-    let menuCleanup = initMobileMenu();
-
-    document.addEventListener("astro:after-swap", () => {
-        if (headerCleanup) headerCleanup();
-        if (menuCleanup) menuCleanup();
-        headerCleanup = observeHeader();
-        menuCleanup = initMobileMenu();
+    const observer = new IntersectionObserver(([entry]) => {
+      header.classList.toggle("scrolled", !entry.isIntersecting);
     });
+
+    observer.observe(trigger);
+    return () => observer.disconnect();
+  }
+
+  function initMobileMenu() {
+    const hamburger = document.querySelector(".hamburger");
+    const navContent = document.querySelector(".nav-content");
+    const overlay = document.querySelector(".mobile-overlay");
+    if (!hamburger || !navContent || !overlay) return;
+
+    const closeMenu = () => {
+      hamburger.classList.remove("active");
+      navContent.classList.remove("active");
+      overlay.classList.remove("active");
+      hamburger.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("no-scroll");
+    };
+
+    const openMenu = () => {
+      hamburger.classList.add("active");
+      navContent.classList.add("active");
+      overlay.classList.add("active");
+      hamburger.setAttribute("aria-expanded", "true");
+      document.body.classList.add("no-scroll");
+    };
+
+    const toggleMenu = () =>
+      hamburger.classList.contains("active") ? closeMenu() : openMenu();
+
+    hamburger.addEventListener("click", toggleMenu);
+    overlay.addEventListener("click", closeMenu);
+
+    navContent.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).classList.contains("nav-link")) closeMenu();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMenu();
+    });
+
+    return () => {
+      hamburger.removeEventListener("click", toggleMenu);
+      overlay.removeEventListener("click", closeMenu);
+    };
+  }
+
+  function initThemeToggle() {
+    const toggle = document.getElementById("theme-toggle");
+    if (!toggle || toggle.dataset.bound) return;
+
+    toggle.dataset.bound = "true";
+
+    toggle.addEventListener("click", () => {
+      const current =
+        document.documentElement.getAttribute("data-theme") || "dark";
+      const next = current === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    });
+  }
+
+  let headerCleanup = observeHeader();
+  let menuCleanup = initMobileMenu();
+  initThemeToggle();
+
+  document.addEventListener("astro:after-swap", () => {
+    headerCleanup?.();
+    menuCleanup?.();
+    headerCleanup = observeHeader();
+    menuCleanup = initMobileMenu();
+    initThemeToggle();
+  });
 </script>

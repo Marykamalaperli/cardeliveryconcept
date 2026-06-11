@@ -1,5 +1,5 @@
 ---
-import { SITE } from '@consts';
+import { SITE } from "@consts";
 ---
 
 <section id="contact" class="contact">
@@ -136,14 +136,14 @@ import { SITE } from '@consts';
 
       <div class="contact-map">
         <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d52871.78694097431!2d-118.44073380549868!3d34.0826707144581!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bc04d6d147ab%3A0xd6c7c379fd081ed1!2sBeverly%20Hills%2C%20CA%2C%20USA!5e0!3m2!1sen!2spl!4v1743960669502!5m2!1sen!2spl"
-          title="Map showing location of Beverly Hills, California, USA"
-          width="600"
+          src="https://www.google.com/maps?q=Concept+Photography+Kukatpally+Pillar+Number+833+Hyderabad+500072&output=embed"
+          width="100%"
           height="450"
           style="border:0;"
-          allowfullscreen=""
           loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"></iframe>
+          referrerpolicy="no-referrer-when-downgrade"
+        >
+        </iframe>
       </div>
     </div>
   </div>
@@ -200,14 +200,16 @@ import { SITE } from '@consts';
     color: var(--color-text-primary);
     padding: var(--px-16) var(--px-20);
     box-shadow: none;
-    border: 1px solid rgba(0, 0, 0, 0.183);
-    transition: all var(--transition-short);
+    /* border: 1px solid rgba(0, 0, 0, 0.183); */
+    border: 1px solid var(--color-secondary);
+    /* transition: all var(--transition-short); */
     font-size: var(--text-sm);
   }
 
   .form-input:focus {
     color: var(--color-primary);
-    border-color: rgba(0, 0, 0, 0.7);
+    /* border-color: rgba(0, 0, 0, 0.7); */
+    border-color: var(--color-primary);
     box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
     outline: none;
   }
@@ -230,7 +232,7 @@ import { SITE } from '@consts';
   }
 
   .contact-info > div::before {
-    content: '';
+    content: "";
     position: absolute;
     left: 0;
     top: 0;
@@ -333,7 +335,8 @@ import { SITE } from '@consts';
     }
 
     .form-input:hover {
-      border-color: rgba(0, 0, 0, 0.38);
+      /* border-color: rgba(0, 0, 0, 0.38); */
+      border-color: var(--color-secondary);
     }
   }
 
@@ -382,23 +385,23 @@ import { SITE } from '@consts';
 
 <script>
   document
-    .querySelector('.contact-form')
-    ?.addEventListener('submit', async e => {
+    .querySelector(".contact-form")
+    ?.addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const form = e.target as HTMLFormElement;
-      const feedback = document.getElementById('form-feedback');
+      const feedback = document.getElementById("form-feedback");
       const submitButton = form.querySelector(
-        'button[type="submit"]'
+        'button[type="submit"]',
       ) as HTMLButtonElement;
 
       if (!feedback || !submitButton) return;
 
       submitButton.disabled = true;
       const originalText = submitButton.textContent;
-      submitButton.textContent = 'SENDING...';
+      submitButton.textContent = "SENDING...";
 
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      await new Promise((resolve) => setTimeout(resolve, 1500));
 
       feedback.hidden = false;
 

@@ -124,8 +124,8 @@ const {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: var(--color-primary);
-    color: var(--color-white);
+    /* background: var(--color-primary);
+    color: var(--color-white); */
     border: none;
     width: var(--px-48);
     height: var(--px-48);
@@ -166,7 +166,7 @@ const {
     height: var(--px-8);
     border-radius: 50%;
     border: none;
-    background-color: rgba(0, 0, 0, 0.3);
+    background-color: var(--color-secondary);
     opacity: 1;
     cursor: pointer;
     padding: 0;
@@ -174,7 +174,7 @@ const {
   }
 
   :global(.swiper-pagination-bullet-active) {
-    background-color: black;
+    background-color: var(--color-primary);
     transform: scale(1.5);
   }
 

@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getAllBlogPosts, getPostBySlug } from "../../lib/cms";
+import { getAllBlogPosts, getPostBySlug, thumbnailMap } from "../../lib/cms";
 
 export async function getStaticPaths() {
   const posts = await getAllBlogPosts();
@@ -11,25 +11,30 @@ export async function getStaticPaths() {
 }
 
 const { slug } = Astro.params;
+console.log(`Received slug parameter: ${slug}`);
 const post = await getPostBySlug(slug!);
+console.log(`Loaded post data for slug: ${slug}`, post);
 
 if (!post) {
   return Astro.redirect("/404");
 }
+
+const resolvedThumbnail = thumbnailMap[post.thumbnail] ?? carDelivery;
+
 ---
 
 <BaseLayout title={`${post.title} | Concept Photography`}>
   <section id="blog-detail-article" class="article-section">
     <div class="section-container article-wrapper">
-      
+
       <header class="article-header">
         <div class="article-meta-group">
           <span class="section-tag">{post.meta.category}</span>
           <span class="article-date">{post.meta.date}</span>
         </div>
-        
+
         <h1 class="section-title article-main-title">{post.title}</h1>
-        
+
         <div class="article-audience-bar">
           <p class="info-text">
             Strategic Focus: <span class="audience-highlight">{post.meta.audience}</span>
@@ -39,22 +44,22 @@ if (!post) {
       </header>
 
       <div class="article-hero-image">
-        <Image 
-          src={post.thumbnail} 
-          alt={post.title} 
+        <Image
+          src={resolvedThumbnail}
+          alt={post.title}
           width={1200}
           height={675}
           format="webp"
           quality="high"
-          class="hero-img" 
+          class="hero-img"
         />
       </div>
 
       <div class="article-content-render" set:html={post.content} />
-      
+
       <footer class="article-footer">
         <a href="/blog" class="view-details">
-          <span class="btn--secondary">← Return to Showcases</span>
+          <span class="btn--secondary">← Return to Blog</span>
         </a>
       </footer>
 
@@ -63,14 +68,13 @@ if (!post) {
 </BaseLayout>
 
 <style is:global>
-  /* Editorial Content Constraints */
   .article-section {
     padding-top: calc(var(--px-64) * 2);
     padding-bottom: var(--px-64);
   }
 
   .article-wrapper {
-    max-width: 48rem; /* Centered, highly scannable editorial width */
+    max-width: 48rem;
     margin-left: auto;
     margin-right: auto;
   }
@@ -86,6 +90,7 @@ if (!post) {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-top: var(--px-24);
   }
 
   .article-date {
@@ -115,7 +120,7 @@ if (!post) {
   }
 
   .audience-highlight {
-    color: #f97316;
+    color: var(--color-primary);
     font-weight: 600;
   }
 
@@ -145,9 +150,9 @@ if (!post) {
     object-fit: cover;
   }
 
-  /* Fixed Global Targeting for Rich Text Injected Strings */
-  .article-content-render :global(h2) {
-    color: var(--white, #ffffff);
+  .article-content-render h2 {
+    /* color: var(--white, #ffffff); */
+    color: var(--color-text-secondary);
     font-size: var(--font-size-md, 1.5rem);
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -155,7 +160,7 @@ if (!post) {
     margin-bottom: var(--px-16);
   }
 
-  .article-content-render :global(p) {
+  .article-content-render p {
     color: var(--zinc-400, #a1a1aa);
     font-size: var(--font-size-sm, 0.95rem);
     line-height: 1.8;
@@ -163,13 +168,57 @@ if (!post) {
     margin-bottom: var(--px-24);
   }
 
+  .article-content-render strong {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .article-content-render ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--px-24) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--px-20);
+  }
+
+  .article-content-render ul li {
+  padding-left: 1.25rem;
+  position: relative;
+  color: var(--zinc-400, #a1a1aa);
+  font-size: var(--font-size-sm, 0.95rem);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.article-content-render ul li::before {
+  content: "•";
+  color: var(--color-primary);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.article-content-render ul li strong {
+  display: block;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.5;
+  margin-bottom: 3px;
+}
+
+html[data-theme="light"] .article-content-render ul li strong {
+  color: #111111;
+}
+
   .article-footer {
     margin-top: var(--px-64);
     border-top: 1px solid var(--zinc-800, #27272a);
     padding-top: var(--px-32);
   }
 
-  /* Responsive Scaling overrides for tablet screens */
   @media screen and (max-width: 48rem) {
     .article-main-title {
       font-size: 1.85rem;

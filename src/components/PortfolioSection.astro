@@ -2,56 +2,104 @@
 import BaseSwiper from "./BaseSwiper.astro";
 import { Image } from "astro:assets";
 
+// const projects = [
+//     {
+//         id: 1,
+//         image: {
+//             src: "https://placehold.co/1144x800/1a1a1a/ffffff?text=Indian+SUV+Delivery+Vlog+Thumbnail",
+//             alt: "A family celebrating an Indian car delivery ceremony at a local showroom, with a new SUV decorated with a marigold garland and a ribbon on the hood.",
+//         },
+//         info: {
+//             client: {
+//                 title: "The Vision",
+//                 text: "A family vlogger wanted to document the raw emotion of picking up their new family SUV. They needed dynamic, high-engagement vertical transition reels for Instagram along with a crisp, well-lit group thumbnail for their YouTube channel.",
+//             },
+//             deliverable: {
+//                 title: "Production Value",
+//                 text: "We used specialized wide-angle low-light stabilizers to isolate the family from the crowded showroom floor. By managing background glare, we delivered highly clear footage and custom thumbnail stills that captured the exact key-handover moment.",
+//             },
+//         },
+//     },
+//     {
+//         id: 2,
+//         image: {
+//             // Replaced broken local import path with a production-safe draft placeholder
+//             src: "https://placehold.co/1144x800/2a2a2a/ffffff?text=Indian+Bike+Handover+Shoot",
+//             alt: "A content creator taking delivery of a new commuter street motorcycle on a brightly lit dealership lot.",
+//         },
+//         info: {
+//             client: {
+//                 title: "The Vision",
+//                 text: "An automotive reviewer needed high-impact delivery coverage for a trending mass-market motorcycle launch. The priority was tracking smooth motion assets, crisp close-ups of the console features, and clean exhaust startup audio.",
+//             },
+//             deliverable: {
+//                 title: "Production Value",
+//                 text: "Using directional field microphones and macro lenses, we captured clear engine notes over ambient showroom noise. The final package provided clean asset folders, pre-cut short-form clips, and ready-to-upload footage delivered within hours.",
+//             },
+//         },
+//     },
+// ];
+
 const projects = [
-    {
-        id: 1,
-        image: {
-            // Replaced broken local import path with a production-safe draft placeholder
-            src: "https://placehold.co/1144x800/1a1a1a/ffffff?text=Indian+SUV+Delivery+Vlog+Thumbnail",
-            alt: "A family celebrating an Indian car delivery ceremony at a local showroom, with a new SUV decorated with a marigold garland and a ribbon on the hood.",
-        },
-        info: {
-            client: {
-                title: "The Vision",
-                text: "A family vlogger wanted to document the raw emotion of picking up their new family SUV. They needed dynamic, high-engagement vertical transition reels for Instagram along with a crisp, well-lit group thumbnail for their YouTube channel.",
-            },
-            deliverable: {
-                title: "Production Value",
-                text: "We used specialized wide-angle low-light stabilizers to isolate the family from the crowded showroom floor. By managing background glare, we delivered highly clear footage and custom thumbnail stills that captured the exact key-handover moment.",
-            },
-        },
+  {
+    id: 1,
+    video: {
+      youtubeId: "jNQXAC9IVRw",
+      title: "Indian SUV Delivery Vlog",
     },
-    {
-        id: 2,
-        image: {
-            // Replaced broken local import path with a production-safe draft placeholder
-            src: "https://placehold.co/1144x800/2a2a2a/ffffff?text=Indian+Bike+Handover+Shoot",
-            alt: "A content creator taking delivery of a new commuter street motorcycle on a brightly lit dealership lot.",
-        },
-        info: {
-            client: {
-                title: "The Vision",
-                text: "An automotive reviewer needed high-impact delivery coverage for a trending mass-market motorcycle launch. The priority was tracking smooth motion assets, crisp close-ups of the console features, and clean exhaust startup audio.",
-            },
-            deliverable: {
-                title: "Production Value",
-                text: "Using directional field microphones and macro lenses, we captured clear engine notes over ambient showroom noise. The final package provided clean asset folders, pre-cut short-form clips, and ready-to-upload footage delivered within hours.",
-            },
-        },
+  },
+  {
+    id: 2,
+    video: {
+      youtubeId: "aqz-KE-bpKQ",
+      title: "Indian Bike Handover Shoot",
     },
+  },
+  {
+    id: 3,
+    video: {
+      youtubeId: "jNQXAC9IVRw",
+      title: "Indian SUV Delivery Vlog",
+    },
+  },
+  {
+    id: 4,
+    video: {
+      youtubeId: "aqz-KE-bpKQ",
+      title: "Indian Bike Handover Shoot",
+    },
+  },
 ];
 ---
 
+<script>
+  import "@justinribeiro/lite-youtube";
+</script>
+
 <section id="portfolio" class="portfolio">
-    <div class="section-container">
-        <span class="section-tag">RECENT SHOWCASES</span>
-        <h2 class="section-title">Capturing the milestone handover.</h2>
-        
-        <BaseSwiper sliderName="portfolio">
-            {
-                projects.map((project) => (
-                    <div class="swiper-slide">
-                        <div class="project-image">
+  <div class="section-container">
+    <span class="section-tag">RECENT SHOWCASES</span>
+    <h2 class="section-title">
+      Every image shares a story of success and new beginnings.
+    </h2>
+    <!-- <div class="view-all">
+    <p class="hero-subtitle">Explore  our  collection  of  car  and  bike  delivery  photography  featuring  real  customer  handovers, showroom deliveries, and emotional celebration moments.</p>
+      <a href="/portfolio" class="btn btn-outline">
+        View All Projects
+      </a>
+    </div> -->
+
+    <BaseSwiper sliderName="portfolio">
+      {
+        projects.map((project) => (
+          <div class="swiper-slide">
+            <div class="project-video">
+              <lite-youtube
+                videoid={project.video.youtubeId}
+                videotitle={project.video.title}
+              />
+            </div>
+            {/* <div class="project-image">
                             <img
                                 class="image active"
                                 src={project.image.src}
@@ -61,8 +109,8 @@ const projects = [
                                 loading="eager"
                                 decoding="sync"
                             />
-                        </div>
-                        <div class="project-info">
+                        </div> */}
+            {/* <div class="project-info">
                             <div class="info-section">
                                 <h3 class="section-subtitle info-title">
                                     {project.info.client.title}
@@ -79,41 +127,124 @@ const projects = [
                                     {project.info.deliverable.text}
                                 </p>
                             </div>
-                        </div>
-                    </div>
-                ))
-            }
-        </BaseSwiper>
+                        </div> */}
+          </div>
+        ))
+      }
+    </BaseSwiper>
+    <div class="portfolio-footer">
+      <a href="/portfolio" class="btns--secondary portfolio-cta">
+        <span class="btn--secondary btn--secondary-unhovered">
+           View Full Portfolio →
+        </span>
+        <span class="btn--secondary btn--secondary-hovered" aria-hidden="true">
+           View Full Portfolio →
+        </span>
+      </a>
     </div>
+  </div>
 </section>
 
 <style>
-    :global(.portfolio-swiper) {
-        padding-inline: var(--px-64);
-        position: relative;
-    }
+  :global(.portfolio-swiper) {
+    padding-inline: var(--px-64);
+    position: relative;
+  }
 
-    .swiper-slide {
-        display: grid;
+  .swiper-slide {
+    /* display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: var(--px-64);
-        opacity: 0;
-        transform: scale(0.95);
-        transition: all var(--transition-long);
-    }
+        gap: var(--px-64); */
+    opacity: 0;
+    transform: scale(0.95);
+    transition: all var(--transition-long);
+    margin-bottom: var(--px-44);
 
-    .swiper-slide-active {
-        opacity: 1;
-        transform: scale(1);
-    }
+  }
 
-    .swiper-slide-prev,
-    .swiper-slide-next {
-        opacity: 0;
-        transform: scale(0.95);
-    }
+  .swiper-slide-active {
+    opacity: 1;
+    transform: scale(1);
+  }
 
-    .project-image {
+  .swiper-slide-prev,
+  .swiper-slide-next {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  
+
+  .project-video {
+    width: 100%;
+    /* position: relative;
+    min-height: 30rem; */
+    border-radius: var(--border-radius-md, 8px);
+    overflow: hidden;
+  }
+
+  .project-video lite-youtube {
+    display: block;
+    width: 100%;
+    aspect-ratio: 21 / 9;
+  }
+
+  .portfolio-footer {
+    display: flex;
+    justify-content: center;
+    /* margin-top: var(--px-44); */
+    font-weight: 600;
+    font-size: var(--text-xs, 0.75rem);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: var(--px-16);
+  }
+
+  .btn--secondary {
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: var(--px-4);
+    transition:
+      color var(--transition-short),
+      border-color var(--transition-short);
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+  }
+
+  .btn--secondary-unhovered,
+  .btn--secondary-hovered {
+    display: block;
+    transition:
+      transform 0.4s ease,
+      opacity 0.4s ease;
+  }
+
+  /* default state */
+  .btn--secondary-unhovered {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+
+  .btn--secondary-hovered {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  /* hover swap */
+  .btns--secondary:hover .btn--secondary-unhovered {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  .btns--secondary:hover .btn--secondary-hovered {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+
+  /* .project-image {
         position: relative;
         min-height: 25rem;
         overflow: hidden;
@@ -127,73 +258,73 @@ const projects = [
         width: 100%;
         height: 100%;
         object-fit: cover;
+    } */
+
+  .project-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--px-32);
+  }
+
+  .info-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--px-16);
+  }
+
+  .info-title {
+    margin-bottom: 0;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: var(--font-size-sm, 0.875rem);
+  }
+
+  @media screen and (max-width: 64rem) {
+    .swiper-slide {
+      gap: var(--px-32);
+    }
+  }
+
+  @media screen and (max-width: 55rem) {
+    :global(.portfolio-swiper) {
+      padding-inline: 0;
     }
 
-    .project-info {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: var(--px-32);
+    .swiper-slide {
+      grid-template-columns: 1fr;
+      gap: var(--px-32);
     }
-
-    .info-section {
-        display: flex;
-        flex-direction: column;
-        gap: var(--px-16);
-    }
-
-    .info-title {
-        margin-bottom: 0;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        font-size: var(--font-size-sm, 0.875rem);
-    }
-
-    @media screen and (max-width: 64rem) {
-        .swiper-slide {
-            gap: var(--px-32);
-        }
-    }
-
-    @media screen and (max-width: 55rem) {
-        :global(.portfolio-swiper) {
-            padding-inline: 0;
-        }
-
-        .swiper-slide {
-            grid-template-columns: 1fr;
-            gap: var(--px-32);
-        }
-    }
+  }
 </style>
 
 <script>
-    import { initSwiper } from "@utils/initSwiper";
+  import { initSwiper } from "@utils/initSwiper";
 
-    function initPortfolioSlider() {
-        const portfolioSwiper = initSwiper("portfolio", {
-            spaceBetween: 30,
-            navigation: {
-                nextEl: ".portfolio-next",
-                prevEl: ".portfolio-prev",
-            },
-            pagination: {
-                el: ".portfolio-pagination",
-                clickable: true,
-            },
-        });
-
-        return () => {
-            if (portfolioSwiper && typeof portfolioSwiper.destroy === 'function') {
-                portfolioSwiper.destroy();
-            }
-        };
-    }
-
-    let cleanup = initPortfolioSlider();
-
-    document.addEventListener("astro:after-swap", () => {
-        if (cleanup) cleanup();
-        cleanup = initPortfolioSlider();
+  function initPortfolioSlider() {
+    const portfolioSwiper = initSwiper("portfolio", {
+      spaceBetween: 30,
+      navigation: {
+        nextEl: ".portfolio-next",
+        prevEl: ".portfolio-prev",
+      },
+      pagination: {
+        el: ".portfolio-pagination",
+        clickable: true,
+      },
     });
+
+    return () => {
+      if (portfolioSwiper && typeof portfolioSwiper.destroy === "function") {
+        portfolioSwiper.destroy();
+      }
+    };
+  }
+
+  let cleanup = initPortfolioSlider();
+
+  document.addEventListener("astro:after-swap", () => {
+    if (cleanup) cleanup();
+    cleanup = initPortfolioSlider();
+  });
 </script>
