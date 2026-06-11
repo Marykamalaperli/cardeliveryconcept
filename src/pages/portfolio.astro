@@ -10,56 +10,58 @@ import { portfolioVideos } from "../lib/portfolio";
 <BaseLayout title="Portfolio | Concept Photography">
   <section id="portfolio" class="portfolio-container">
     <div class="section-container">
-
       <span class="section-tag">Creative Portfolio</span>
       <h2 class="section-title">
-        Every frame tells a story — cinematic delivery experiences captured in motion.
+        Every frame tells a story — cinematic delivery experiences captured in
+        motion.
       </h2>
 
       <div class="portfolio-grid">
-        {portfolioVideos.map((video) => (
-          <div class="portfolio-card">
-
-            <div class="portfolio-card-image">
-              <lite-youtube
+        {
+          portfolioVideos.map((video) => (
+            <div class="portfolio-card">
+              <div class="portfolio-card-image">
+                {/* <lite-youtube
                 videoid={video.youtubeId}
                 videotitle={video.title}
                 posterloading="lazy"
                 class="lite-yt"
-              />
-            </div>
-
-            <div class="portfolio-card-info">
-
-              <div class="portfolio-card-meta">
-                <span class="meta-tag">{video.meta.type}</span>
-                <span class="meta-brand">{video.meta.brand}</span>
+              /> */}
+                <lite-youtube
+                  videoid={video.youtubeId}
+                  videotitle={video.title}
+                  posterurl={video.thumbnail.maxres ?? video.thumbnail.high}
+                  posterloading="lazy"
+                  class="lite-yt"
+                />
               </div>
 
-              <h3 class="section-subtitle portfolio-card-title">
-                {video.title}
-              </h3>
+              <div class="portfolio-card-info">
+                <div class="portfolio-card-meta">
+                  <span class="meta-tag">{video.meta.type}</span>
+                  <span class="meta-brand">{video.meta.brand}</span>
+                </div>
 
-              <p class="info-text line-clamp">
-                {video.description}
-              </p>
+                <h3 class="section-subtitle portfolio-card-title">
+                  {video.title}
+                </h3>
 
-              <div class="card-footer-meta">
-                <span class="meta-channel">{video.meta.channelTitle}</span>
-                <span class="meta-date">
-                  {new Date(video.publishedAt).toLocaleDateString("en-IN", {
-                    year: "numeric",
-                    month: "short",
-                  })}
-                </span>
+                <p class="info-text line-clamp">{video.description}</p>
+
+                <div class="card-footer-meta">
+                  <span class="meta-channel">{video.meta.channelTitle}</span>
+                  <span class="meta-date">
+                    {new Date(video.publishedAt).toLocaleDateString("en-IN", {
+                      year: "numeric",
+                      month: "short",
+                    })}
+                  </span>
+                </div>
               </div>
-
             </div>
-
-          </div>
-        ))}
+          ))
+        }
       </div>
-
     </div>
   </section>
 </BaseLayout>
