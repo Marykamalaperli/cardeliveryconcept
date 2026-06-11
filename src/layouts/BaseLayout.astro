@@ -52,6 +52,12 @@ const schemaData = {
 <!-- <html lang=`${SITE.LOCALE ?? "en"}`> -->
 <html lang={SITE.LOCALE ?? "en"}>
     <head>
+         <script is:inline>
+            (() => {
+                const theme = localStorage.getItem("theme") || "dark";
+                document.documentElement.setAttribute("data-theme", theme);
+            })();
+        </script>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -112,13 +118,6 @@ const schemaData = {
                 />
             )
         }
-
-        <script is:inline>
-            (() => {
-                const theme = localStorage.getItem("theme") || "dark";
-                document.documentElement.setAttribute("data-theme", theme);
-            })();
-        </script>
     </head>
     <body>
         <!-- <a href="#main" class="skip-link">Skip to content</a> -->

@@ -224,6 +224,5 @@ export async function getAllBlogPosts(): Promise<BlogPost[]> {
 }
 
 export async function getPostBySlug(slug: string): Promise<BlogPost | undefined> {
-  console.log(`Fetching post with slug: ${slug}`);
   return posts.find((post) => post.slug === slug);
 }

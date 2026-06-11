@@ -73,7 +73,7 @@
     --color-secondary: #C1B106;        /* Muted Metallic Gold for hover states */
     --color-background: #000000;       /* Rich Jet Black showroom background */
     --color-white: #0c0c0c;            /* Repurposed to a clean dark-grey for cards/containers */
-    --color-text-primary: #F2E307;     /* Stark White body text for absolute legibility */
+    --color-text-primary: #FFFFFF;     /* Stark White body text for absolute legibility */
     --color-text-secondary: #C1B106;   /* Cool Silver-Grey for captions and subtitles */
     /* TYPOGRAPHY (stable across themes) */
     --heading-primary: #F2E307;   /* your brand gold */
@@ -146,11 +146,8 @@
  html[data-theme="light"] {
     --color-primary: #111111;
     --color-secondary: #4f4f4f;
-
     --color-background: #ffffff;
-
     --color-white: #ffffff;
-
     --color-text-primary: #111111;
     /* --color-text-secondary: #555555; */
     --color-text-secondary: #C1B106;

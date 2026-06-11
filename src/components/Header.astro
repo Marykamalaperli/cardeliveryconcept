@@ -128,7 +128,8 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
   /* Always white when scrolled — theme-agnostic by design */
   .header.scrolled {
     height: var(--h-menu-bar-scrolled);
-    background: #ffffff;
+    /* background: #ffffff; */
+    background: var(--color-background);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     box-shadow: var(--shadow-header);
@@ -195,7 +196,7 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
 
   .header.scrolled .brand-title,
   .header.scrolled .brand-subtitle {
-    color: #111111;
+    color: var(--color-text-primary);
   }
 
   /* ─── NAV LINKS ────────────────────────────────────────── */
@@ -224,7 +225,8 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
   }
 
   .header.scrolled .nav-link {
-    color: #000000;
+    /* color: #000000; */
+    color: var(--color-text-primary);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -242,7 +244,8 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
 
   .header.scrolled .desktop-cta,
   .header.scrolled .mobile-cta {
-    color: #000000;
+    /* color: #000000; */
+    color: var(--color-text-primary);
   }
 
   .desktop-cta {
@@ -286,7 +289,8 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
   }
 
   .header.scrolled .theme-toggle {
-    color: #000000;
+    /* color: #000000; */
+    color: var(--color-text-primary);
   }
 
   /* ─── HAMBURGER ────────────────────────────────────────── */
@@ -408,11 +412,13 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
 
     .header.scrolled .nav-link,
     .header.scrolled .hamburger.active {
-      color: #f7e315;
+      /* color: #f7e315; */
+      color: var(--color-text-primary);
     }
 
     .header.scrolled .hamburger {
-      color: #000000
+      /* color: #000000 */
+      color: var(--color-text-primary);
     }
 
     html[data-theme="light"] .header:not(.scrolled) .hamburger {

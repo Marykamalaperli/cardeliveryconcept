@@ -27,8 +27,8 @@ export interface PortfolioVideo {
 
 export const portfolioVideos: PortfolioVideo[] = [
   {
-    id: "placeholder-1",
-    youtubeId: "placeholder-1",
+    id: "hkr5znQ3BSM",
+    youtubeId: "hkr5znQ3BSM",
     title: "Car Delivery — Hyundai Creta",
     description: "A cinematic car delivery shoot capturing the key handover moment at the Hyderabad showroom.",
     publishedAt: "2024-01-01T00:00:00Z",
