@@ -438,33 +438,6 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
 
 <!-- Icon visibility is global so it survives Astro's scoped hash during View Transitions -->
 <style is:global>
-  #icon-moon,
-  #icon-sun {
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    transition:
-      opacity 0.35s cubic-bezier(0.23, 1, 0.32, 1),
-      transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  html[data-theme="dark"] #icon-moon {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
-  }
-  html[data-theme="dark"] #icon-sun {
-    opacity: 0;
-    transform: rotate(90deg) scale(0.4);
-  }
-
-  html[data-theme="light"] #icon-sun {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
-  }
-  html[data-theme="light"] #icon-moon {
-    opacity: 0;
-    transform: rotate(-90deg) scale(0.4);
-  }
 </style>
 
 <script>
