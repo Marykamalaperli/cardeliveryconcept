@@ -168,51 +168,28 @@ p {
 }
 
 /* ─── THEME TOGGLE ICONS ───────────────────────────────────
-   Default: both icons hidden and pre-positioned.
-   No transition here — transitions are added by .theme-ready
-   (set after first paint) to prevent flash on load.
+   Strategy: use html[data-theme] selector to gate ALL styles.
+   Since Layout.astro inline script sets data-theme before paint,
+   the correct icon is visible immediately with no flash.
+   No opacity:0 default needed — data-theme is always present.
 ─────────────────────────────────────────────────────────── */
 #icon-moon,
 #icon-sun {
   position: absolute;
   width: 20px;
   height: 20px;
-  opacity: 0;
 }
 
-/* Pre-position each icon at its "hidden" transform so there's
-   no jump when it becomes visible for the first time */
-#icon-moon {
-  transform: rotate(-90deg) scale(0.4);
-}
+html[data-theme="dark"] #icon-moon  { opacity: 1; transform: rotate(0deg) scale(1); }
+html[data-theme="dark"] #icon-sun   { opacity: 0; transform: rotate(90deg) scale(0.4); }
+html[data-theme="light"] #icon-sun  { opacity: 1; transform: rotate(0deg) scale(1); }
+html[data-theme="light"] #icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.4); }
 
-#icon-sun {
-  transform: rotate(90deg) scale(0.4);
-}
-
-/* Correct visible state per theme — instant snap on first load */
-html[data-theme="dark"] #icon-moon {
-  opacity: 1;
-  transform: rotate(0deg) scale(1);
-}
-html[data-theme="dark"] #icon-sun {
-  opacity: 0;
-  transform: rotate(90deg) scale(0.4);
-}
-
-html[data-theme="light"] #icon-sun {
-  opacity: 1;
-  transform: rotate(0deg) scale(1);
-}
-html[data-theme="light"] #icon-moon {
-  opacity: 0;
-  transform: rotate(-90deg) scale(0.4);
-}
-
-/* Transitions only enabled after first paint via .theme-ready class
-   — this prevents the animation running during initial page load */
-html.theme-ready #icon-moon,
-html.theme-ready #icon-sun {
+/* Gate transitions on data-theme being present.
+   Inline script in <head> sets this before paint, so transitions
+   are active immediately but icons still snap to correct state. */
+html[data-theme] #icon-moon,
+html[data-theme] #icon-sun {
   transition:
     opacity 0.35s cubic-bezier(0.23, 1, 0.32, 1),
     transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);

@@ -43,26 +43,20 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
       </ul>
 
       <a href="/#contact" class="nav-link btns--secondary mobile-cta">
-        <span class="btn--secondary btn--secondary-unhovered"
-          >Let's work together</span
-        >
-        <span class="btn--secondary btn--secondary-hovered" aria-hidden="true"
-          >Let's work together</span
-        >
+        <span class="btn--secondary btn--secondary-unhovered">Let's work together</span>
+        <span class="btn--secondary btn--secondary-hovered" aria-hidden="true">Let's work together</span>
       </a>
     </div>
 
     <!-- RIGHT SIDE ACTIONS -->
     <div class="nav-actions">
-      <!-- THEME TOGGLE -->
+      <!-- THEME TOGGLE — logic handled in BaseLayout.astro -->
       <button
         id="theme-toggle"
         class="theme-toggle"
         aria-label="Toggle theme"
         type="button"
-        transition:persist
       >
-        <!-- Moon: visible in dark mode -->
         <svg
           id="icon-moon"
           xmlns="http://www.w3.org/2000/svg"
@@ -70,12 +64,9 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
           fill="currentColor"
           aria-hidden="true"
         >
-          <path
-            d="M21.75 15.5A9.75 9.75 0 0 1 8.5 2.25a.75.75 0 0 0-.9.9A8.25 8.25 0 1 0 20.85 16.4a.75.75 0 0 0 .9-.9z"
-          ></path>
+          <path d="M21.75 15.5A9.75 9.75 0 0 1 8.5 2.25a.75.75 0 0 0-.9.9A8.25 8.25 0 1 0 20.85 16.4a.75.75 0 0 0 .9-.9z"></path>
         </svg>
 
-        <!-- Sun: visible in light mode -->
         <svg
           id="icon-sun"
           xmlns="http://www.w3.org/2000/svg"
@@ -83,20 +74,14 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
           fill="currentColor"
           aria-hidden="true"
         >
-          <path
-            d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zm10-7a1 1 0 1 1 0 2h-2a1 1 0 1 1 0-2h2zM4 12a1 1 0 1 1 0 2H2a1 1 0 1 1 0-2h2zm13.657-6.243a1 1 0 0 1 1.414 1.414l-1.414 1.414a1 1 0 0 1-1.414-1.414zm-11.314 11.314a1 1 0 0 1 1.414 1.414L6.343 20.9a1 1 0 0 1-1.414-1.414zm12.728 2.829a1 1 0 0 1-1.414 0l-1.414-1.414a1 1 0 1 1 1.414-1.414l1.414 1.414a1 1 0 0 1 0 1.414zM7.757 7.171A1 1 0 0 1 6.343 8.586L4.929 7.171a1 1 0 0 1 1.414-1.414z"
-          ></path>
+          <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zm10-7a1 1 0 1 1 0 2h-2a1 1 0 1 1 0-2h2zM4 12a1 1 0 1 1 0 2H2a1 1 0 1 1 0-2h2zm13.657-6.243a1 1 0 0 1 1.414 1.414l-1.414 1.414a1 1 0 0 1-1.414-1.414zm-11.314 11.314a1 1 0 0 1 1.414 1.414L6.343 20.9a1 1 0 0 1-1.414-1.414zm12.728 2.829a1 1 0 0 1-1.414 0l-1.414-1.414a1 1 0 1 1 1.414-1.414l1.414 1.414a1 1 0 0 1 0 1.414zM7.757 7.171A1 1 0 0 1 6.343 8.586L4.929 7.171a1 1 0 0 1 1.414-1.414z"></path>
         </svg>
       </button>
 
       <!-- DESKTOP CTA -->
       <a href="/#contact" class="btns--secondary desktop-cta">
-        <span class="btn--secondary btn--secondary-unhovered"
-          >Let's work together</span
-        >
-        <span class="btn--secondary btn--secondary-hovered" aria-hidden="true"
-          >Let's work together</span
-        >
+        <span class="btn--secondary btn--secondary-unhovered">Let's work together</span>
+        <span class="btn--secondary btn--secondary-hovered" aria-hidden="true">Let's work together</span>
       </a>
 
       <!-- HAMBURGER -->
@@ -125,10 +110,8 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
     transition: all var(--transition-short);
   }
 
-  /* Always white when scrolled — theme-agnostic by design */
   .header.scrolled {
     height: var(--h-menu-bar-scrolled);
-    /* background: #ffffff; */
     background: var(--color-background);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -214,7 +197,6 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
 
   .nav-link:not(.mobile-cta) {
     display: flex;
-    /* opacity: 0.65; */
     opacity: 1;
     transition: all var(--transition-short);
   }
@@ -225,13 +207,11 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
   }
 
   .header.scrolled .nav-link {
-    /* color: #000000; */
     color: var(--color-text-primary);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .nav-link:hover {
-      /* opacity: 1; */
       opacity: 0.65;
     }
   }
@@ -244,7 +224,6 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
 
   .header.scrolled .desktop-cta,
   .header.scrolled .mobile-cta {
-    /* color: #000000; */
     color: var(--color-text-primary);
   }
 
@@ -289,7 +268,6 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
   }
 
   .header.scrolled .theme-toggle {
-    /* color: #000000; */
     color: var(--color-text-primary);
   }
 
@@ -315,11 +293,9 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
     transition: transform var(--transition-medium);
   }
 
-  html[data-theme="light"] .header:not(.scrolled) .hamburger {
+  .header:not(.scrolled) .hamburger {
     color: #f7e315;
   }
-
-  
 
   .hamburger.active .hamburger-line:nth-child(1) {
     transform: translateY(0.438rem) rotate(45deg);
@@ -412,12 +388,10 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
 
     .header.scrolled .nav-link,
     .header.scrolled .hamburger.active {
-      /* color: #f7e315; */
       color: var(--color-text-primary);
     }
 
     .header.scrolled .hamburger {
-      /* color: #000000 */
       color: var(--color-text-primary);
     }
 
@@ -431,18 +405,12 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
     html[data-theme="light"] .header.scrolled .hamburger.active {
       color: #000000;
     }
-
-    
   }
 </style>
 
 <script>
-  // Carry theme onto incoming document BEFORE Astro swaps the DOM
-  // This prevents both icons flashing simultaneously during page transitions
-  document.addEventListener("astro:before-swap", (e) => {
-    const theme = document.documentElement.getAttribute("data-theme") || "dark";
-    (e as any).newDocument.documentElement.setAttribute("data-theme", theme);
-  });
+  // Header-only concerns: scroll observer + mobile menu
+  // Theme toggle is handled in BaseLayout.astro
 
   function observeHeader() {
     const trigger = document.getElementById("trigger");
@@ -499,30 +467,10 @@ import logoAsset from "/src/assets/images/conceptlogo.png";
     };
   }
 
-  function initThemeToggle() {
-    const toggle = document.getElementById("theme-toggle");
-    if (!toggle || toggle.dataset.bound) return;
-
-    toggle.dataset.bound = "true";
-
-    toggle.addEventListener("click", () => {
-      const current =
-        document.documentElement.getAttribute("data-theme") || "dark";
-      const next = current === "light" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("theme", next);
-    });
+  function init() {
+    observeHeader();
+    initMobileMenu();
   }
 
-  let headerCleanup = observeHeader();
-  let menuCleanup = initMobileMenu();
-  initThemeToggle();
-
-  document.addEventListener("astro:after-swap", () => {
-    headerCleanup?.();
-    menuCleanup?.();
-    headerCleanup = observeHeader();
-    menuCleanup = initMobileMenu();
-    initThemeToggle();
-  });
+  document.addEventListener("astro:page-load", init);
 </script>
