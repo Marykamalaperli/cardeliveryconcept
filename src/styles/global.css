@@ -10,22 +10,14 @@ html {
 
 body {
   font-size: var(--text-base);
-
   background: var(--color-background);
   color: var(--color-text-primary);
-
   transition:
     background-color 0.25s ease,
     color 0.25s ease;
 }
 
-/* html, body {
-  margin: 0;
-  padding: 0;
-} */
-
 section {
-  /* padding: var(--px-96) var(--px-64); */
   padding: var(--px-48) var(--px-64);
   background: var(--color-background);
   color: var(--color-text-primary);
@@ -55,7 +47,6 @@ p {
   font-size: clamp(1.75rem, 2.5vw + var(--text-lg), 3.25rem);
   font-weight: 500;
   line-height: 1.2;
-  /* color: var(--color-text-primary); */
   color: var(--heading-primary);
 }
 
@@ -79,10 +70,6 @@ p {
 }
 
 .btn--primary {
-  /* background-color: var(--color-primary);
-  color: var(--color-white); */
-  /* background-color: var(--color-primary); */
-  /* color: var(--color-background); */
   background-color: var(--btn-primary-bg);
   color: var(--btn-primary-text);
   border-radius: var(--px-4);
@@ -96,7 +83,7 @@ p {
 }
 
 .btn--primary:before {
-  content: "";
+  content: '';
   display: block;
   width: 100%;
   height: 200%;
@@ -180,18 +167,30 @@ p {
   text-decoration-color: transparent;
 }
 
-/* Theme Toggle Icons */
+/* ─── THEME TOGGLE ICONS ───────────────────────────────────
+   Default: both icons hidden and pre-positioned.
+   No transition here — transitions are added by .theme-ready
+   (set after first paint) to prevent flash on load.
+─────────────────────────────────────────────────────────── */
 #icon-moon,
 #icon-sun {
   position: absolute;
   width: 20px;
   height: 20px;
   opacity: 0;
-  transition:
-    opacity 0.35s cubic-bezier(0.23, 1, 0.32, 1),
-    transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+/* Pre-position each icon at its "hidden" transform so there's
+   no jump when it becomes visible for the first time */
+#icon-moon {
+  transform: rotate(-90deg) scale(0.4);
+}
+
+#icon-sun {
+  transform: rotate(90deg) scale(0.4);
+}
+
+/* Correct visible state per theme — instant snap on first load */
 html[data-theme="dark"] #icon-moon {
   opacity: 1;
   transform: rotate(0deg) scale(1);
@@ -208,6 +207,15 @@ html[data-theme="light"] #icon-sun {
 html[data-theme="light"] #icon-moon {
   opacity: 0;
   transform: rotate(-90deg) scale(0.4);
+}
+
+/* Transitions only enabled after first paint via .theme-ready class
+   — this prevents the animation running during initial page load */
+html.theme-ready #icon-moon,
+html.theme-ready #icon-sun {
+  transition:
+    opacity 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -255,10 +263,6 @@ html[data-theme="light"] #icon-moon {
 @media screen and (max-width: 42.188rem) {
   section {
     padding: var(--px-64) var(--px-20);
-  }
-
-  .section-tag {
-    /* margin-bottom: var(--px-16); */
   }
 
   .section-title {
