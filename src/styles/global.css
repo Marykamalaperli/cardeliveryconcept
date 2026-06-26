@@ -178,6 +178,7 @@ p {
   position: absolute;
   width: 20px;
   height: 20px;
+  opacity: 0;
 }
 
 html[data-theme="dark"] #icon-moon  { opacity: 1; transform: rotate(0deg) scale(1); }
