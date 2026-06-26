@@ -8,7 +8,7 @@
     playsinline
     aria-hidden="true"
   >
-    <!-- Mobile video (portrait / narrow screens) -->https://res.cloudinary.com/dcnymdzis/video/upload/v1782464966/hero-desktop_q4jygg.mp4
+    <!-- Mobile video (portrait / narrow screens) -->
     <source
       media="(max-width: 768px)"
       src="https://res.cloudinary.com/dcnymdzis/video/upload/v1782464967/hero-mobile_loykjc.mp4"
@@ -56,27 +56,7 @@
 </section>
 
 <script>
-  // browsers pick <source> on load, but don't re-evaluate on resize.
-  // this swaps the src when crossing the breakpoint after initial paint.
-  const video = document.querySelector('.hero-video');
-  const BREAKPOINT = 768;
-
-  function getCorrectSrc() {
-    return window.innerWidth <= BREAKPOINT
-      ? video.querySelector('source[media]').src
-      : video.querySelectorAll('source')[1].src;
-  }
-
-  let currentSrc = getCorrectSrc();
-
-  window.addEventListener('resize', () => {
-    const newSrc = getCorrectSrc();
-    if (newSrc !== currentSrc) {
-      currentSrc = newSrc;
-      video.src = newSrc;
-      video.play();
-    }
-  });
+   import '../lib/hero-video.ts';
 </script>
 
 <style>
