@@ -3,10 +3,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { portfolioVideos } from "../lib/portfolio";
 ---
 
-<script>
-  import "@justinribeiro/lite-youtube";
-</script>
-
 <BaseLayout title="Portfolio | Concept Photography">
   <section id="portfolio" class="portfolio-container">
     <div class="section-container">
@@ -21,16 +17,9 @@ import { portfolioVideos } from "../lib/portfolio";
           portfolioVideos.map((video) => (
             <div class="portfolio-card">
               <div class="portfolio-card-image">
-                {/* <lite-youtube
-                videoid={video.youtubeId}
-                videotitle={video.title}
-                posterloading="lazy"
-                class="lite-yt"
-              /> */}
                 <lite-youtube
                   videoid={video.youtubeId}
                   videotitle={video.title}
-                  posterurl={video.thumbnail.maxres ?? video.thumbnail.high}
                   posterloading="lazy"
                   class="lite-yt"
                 />
@@ -65,6 +54,11 @@ import { portfolioVideos } from "../lib/portfolio";
     </div>
   </section>
 </BaseLayout>
+
+<!-- Load lite-youtube after the DOM is ready, outside the layout -->
+<script>
+  import "@justinribeiro/lite-youtube";
+</script>
 
 <style>
   .section-container {
@@ -106,6 +100,17 @@ import { portfolioVideos } from "../lib/portfolio";
     left: 0;
     width: 100%;
     height: 100%;
+  }
+
+  /*
+    Force lite-youtube's internal poster image to cover the container.
+    The component renders a <button> wrapping an <img> — both need 100% sizing.
+  */
+  .lite-yt::part(button),
+  .lite-yt::part(thumbnail) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   /* ─── INFO BLOCK ───────────────────────────────────────── */
@@ -168,10 +173,6 @@ import { portfolioVideos } from "../lib/portfolio";
     line-height: 1.6;
   }
 
-  /* html[data-theme="light"] .line-clamp {
-    color: #71717a;
-  } */
-
   /* ─── FOOTER META ──────────────────────────────────────── */
   .card-footer-meta {
     display: flex;
@@ -189,10 +190,6 @@ import { portfolioVideos } from "../lib/portfolio";
     color: var(--color-text-primary);
     opacity: 0.7;
   }
-
-  /* html[data-theme="light"] .meta-channel {
-    color: #8a7e00;
-  } */
 
   .meta-date {
     font-size: var(--text-xs);
