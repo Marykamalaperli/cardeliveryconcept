@@ -10,7 +10,7 @@ export default defineConfig({
   output: "static",
 
   build: {
-    // 1. Outputs standard external CSS files. Bypasses buggy inline style browser restrictions 
+    // 1. Outputs standard external CSS files. Bypasses buggy inline style browser restrictions
     // and maximizes caching on Cloudflare edge nodes for sub-second page loads.
     inlineStylesheets: "never",
   },
@@ -19,7 +19,7 @@ export default defineConfig({
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },
       { protocol: 'https', hostname: 'placehold.co' },
-      { protocol: 'https', hostname: 'dummyimage.com' }
+      { protocol: 'https', hostname: 'dummyimage.com' },
     ],
   },
 
@@ -48,14 +48,16 @@ export default defineConfig({
       directives: [
         "default-src 'self'",
         "object-src 'self'",
-        "connect-src 'self'",
+        // Fetch requests: self + YouTube API calls made by lite-youtube on click
+        "connect-src 'self' https://www.youtube.com",
         "base-uri 'self'",
-        // "img-src 'self' https://res.cloudinary.com/dellp9a4z/ https://images.unsplash.com https://placehold.co https://dummyimage.com data:",
-        // "media-src 'self' https://res.cloudinary.com/dellp9a4z/",
-        "img-src 'self' https://res.cloudinary.com/dellp9a4z/ https://res.cloudinary.com/dcnymdzis/ https://images.unsplash.com https://placehold.co https://dummyimage.com data:",
-        "media-src 'self' https://res.cloudinary.com/dellp9a4z/ https://res.cloudinary.com/dcnymdzis/",
+        // Images: self + Cloudinary (two accounts) + YouTube thumbnail CDNs + placeholders
+        "img-src 'self' https://res.cloudinary.com/dellp9a4z/ https://res.cloudinary.com/dcnymdzis/ https://images.unsplash.com https://placehold.co https://dummyimage.com https://img.youtube.com https://i.ytimg.com data:",
+        // Media: self + Cloudinary hero video
+        "media-src 'self' https://res.cloudinary.com/dellp9a4z/ https://res.cloudinary.com/dcnymdzis/ blob:",
         "font-src 'self' data:",
-        "frame-src 'self' https://www.google.com/",
+        // Frames: self + Google Maps + YouTube (lite-youtube injects an iframe on click)
+        "frame-src 'self' https://www.google.com/ https://www.youtube.com https://www.youtube-nocookie.com",
         "worker-src 'self'",
         "manifest-src 'none'",
         "form-action 'self'",
@@ -65,9 +67,10 @@ export default defineConfig({
       styleDirective: {
         resources: ["'self'"],
       },
-      // 3. Allows Astro's lightweight router scripts to run your animations and transitions natively.
+      // 3. Allows Astro's lightweight router scripts to run your animations and transitions
+      // natively. Also allows lite-youtube's inline player bootstrap script.
       scriptDirective: {
-        resources: ["'self'", "'unsafe-inline'"],
+        resources: ["'self'", "'unsafe-inline'", "https://www.youtube.com", "https://s.ytimg.com"],
       },
     },
   },
