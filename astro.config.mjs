@@ -41,33 +41,7 @@ export default defineConfig({
 
   integrations: [sitemap(), favicons()],
 
-  security: {
-    csp: {
-      directives: [
-        "default-src 'self'",
-        "object-src 'self'",
-        // lite-youtube makes fetch calls to YouTube on click
-        "connect-src 'self' https://www.youtube.com",
-        "base-uri 'self'",
-        // YouTube thumbnail CDNs for lite-youtube poster
-        "img-src 'self' https://res.cloudinary.com/dellp9a4z/ https://res.cloudinary.com/dcnymdzis/ https://images.unsplash.com https://placehold.co https://dummyimage.com https://img.youtube.com https://i.ytimg.com data:",
-        // Cloudinary hero video + blob: for YouTube player internals
-        "media-src 'self' https://res.cloudinary.com/dellp9a4z/ https://res.cloudinary.com/dcnymdzis/ blob:",
-        "font-src 'self' data:",
-        // YouTube iframe injected by lite-youtube on play
-        "frame-src 'self' https://www.google.com/ https://www.youtube.com https://www.youtube-nocookie.com",
-        "worker-src 'self'",
-        "manifest-src 'none'",
-        "form-action 'self'",
-      ],
-      // lite-youtube injects inline styles into its shadow DOM — unsafe-inline required
-      styleDirective: {
-        resources: ["'self'", "'unsafe-inline'"],
-      },
-      // lite-youtube loads YouTube's player JS dynamically
-      scriptDirective: {
-        resources: ["'self'", "'unsafe-inline'", "https://www.youtube.com", "https://s.ytimg.com"],
-      },
-    },
-  },
+  // CSP removed from here — Astro auto-injects sha256 hashes which cause
+  // unsafe-inline to be silently ignored by browsers (CSP spec §8.2).
+  // All security headers are now managed in public/_headers instead.
 });
