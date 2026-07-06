@@ -1,0 +1,910 @@
+<!-- ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { portfolioPhotos } from "../lib/photos";
+---
+
+<BaseLayout title="Photos Gallery | Concept Photography">
+  <section id="gallery" class="portfolio-container">
+    <div class="section-container">
+      <span class="section-tag">Stills Gallery</span>
+      <h2 class="section-title">
+        Every split second frozen — premium automotive handovers framed with cinematic clarity.
+      </h2>
+
+      <div class="portfolio-grid">
+        {
+          portfolioPhotos.map((photo, index) => (
+            <div class="portfolio-card">
+              <button 
+                class="portfolio-card-image gallery-trigger"
+                data-index={index}
+                data-src={photo.imageUrl}
+                data-title={photo.title}
+                data-desc={photo.description}
+                aria-label={`Enlarge ${photo.title}`}
+              >
+                <img 
+                  src={photo.imageUrl} 
+                  alt={photo.title} 
+                  loading="lazy" 
+                  class="gallery-img-element"
+                />
+                <div class="zoom-overlay">
+                  <span class="zoom-icon">View Frame</span>
+                </div>
+              </button>
+
+              <div class="portfolio-card-info">
+                <div class="portfolio-card-meta">
+                  <span class="meta-tag">{photo.meta.type}</span>
+                  <span class="meta-brand">{photo.meta.brand}</span>
+                </div>
+
+                <h3 class="section-subtitle portfolio-card-title">
+                  {photo.title}
+                </h3>
+
+                <p class="info-text line-clamp">{photo.description}</p>
+
+                <div class="card-footer-meta">
+                  <span class="meta-channel">{photo.meta.location}</span>
+                  <span class="meta-date">
+                    {new Date(photo.publishedAt).toLocaleDateString("en-IN", {
+                      year: "numeric",
+                      month: "short",
+                    })}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <dialog id="gallery-lightbox" class="lightbox-modal">
+    <div class="lightbox-content-wrapper">
+      
+      <button id="close-lightbox" class="lightbox-close-btn" aria-label="Close Lightbox">
+        ✕ Close
+      </button>
+
+      <div class="lightbox-main-carousel">
+        <button id="prev-photo" class="nav-arrow prev" aria-label="Previous image">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+
+        <div class="lightbox-frame">
+          <img id="lightbox-display-img" src="" alt="" />
+        </div>
+
+        <button id="next-photo" class="nav-arrow next" aria-label="Next image">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+
+      <div class="lightbox-caption">
+        <h4 id="lightbox-display-title"></h4>
+        <p id="lightbox-display-desc"></p>
+      </div>
+    </div>
+  </dialog>
+</Layout>
+
+<script>
+  let currentIndex = 0;
+  
+  // Scrape array of items directly from target DOM references
+  const triggers = document.querySelectorAll('.gallery-trigger');
+  const totalImages = triggers.length;
+
+  const dialog = document.getElementById('gallery-lightbox') as HTMLDialogElement;
+  const displayImg = document.getElementById('lightbox-display-img') as HTMLImageElement;
+  const displayTitle = document.getElementById('lightbox-display-title');
+  const displayDesc = document.getElementById('lightbox-display-desc');
+  
+  const closeBtn = document.getElementById('close-lightbox');
+  const prevBtn = document.getElementById('prev-photo');
+  const nextBtn = document.getElementById('next-photo');
+
+  // Unified function to swap slide metadata
+  const updateLightboxContent = (index: number) => {
+    if (index < 0 || index >= totalImages) return;
+    currentIndex = index;
+
+    const targetElement = triggers[currentIndex];
+    const src = targetElement.getAttribute('data-src') || '';
+    const title = targetElement.getAttribute('data-title') || '';
+    const desc = targetElement.getAttribute('data-desc') || '';
+
+    displayImg.src = src;
+    displayImg.alt = title;
+    if (displayTitle) displayTitle.textContent = title;
+    if (displayDesc) displayDesc.textContent = desc;
+  };
+
+  // Setup grid tracking index handlers
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const idx = parseInt(trigger.getAttribute('data-index') || '0', 10);
+      updateLightboxContent(idx);
+      dialog.showModal();
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  // Flow handlers
+  const showNext = (e?: Event) => {
+    e?.stopPropagation();
+    const nextIdx = (currentIndex + 1) % totalImages; // Loop back to start
+    updateLightboxContent(nextIdx);
+  };
+
+  const showPrev = (e?: Event) => {
+    e?.stopPropagation();
+    const prevIdx = (currentIndex - 1 + totalImages) % totalImages; // Loop to end
+    updateLightboxContent(prevIdx);
+  };
+
+  const hideModal = () => {
+    dialog.close();
+    document.body.style.overflow = '';
+  };
+
+  // Wire interactive triggers
+  nextBtn?.addEventListener('click', showNext);
+  prevBtn?.addEventListener('click', showPrev);
+  closeBtn?.addEventListener('click', hideModal);
+  
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) hideModal();
+  });
+
+  // Key Down Events listening frame mapping
+  window.addEventListener('keydown', (e) => {
+    if (!dialog.open) return;
+    
+    if (e.key === 'ArrowRight') {
+      showNext();
+    } else if (e.key === 'ArrowLeft') {
+      showPrev();
+    } else if (e.key === 'Escape') {
+      hideModal();
+    }
+  });
+</script>
+
+<style>
+  .section-container {
+    padding: var(--px-96) var(--px-64);
+  }
+
+  .section-tag {
+    margin-bottom: var(--px-16);
+  }
+
+  /* ─── GRID CONTEXT ─── */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--px-64) var(--px-48);
+    margin-top: var(--px-64);
+  }
+
+  .portfolio-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--px-24);
+  }
+
+  /* ─── CARDS & THUMBNAILS ─── */
+  .portfolio-card-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: var(--radius-md, 8px);
+    background-color: #111113;
+    border: none;
+    padding: 0;
+    cursor: zoom-in;
+  }
+
+  .gallery-img-element {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .zoom-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .zoom-icon {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: var(--px-8) var(--px-16);
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  .portfolio-card-image:hover .gallery-img-element {
+    transform: scale(1.05);
+  }
+
+  .portfolio-card-image:hover .zoom-overlay {
+    opacity: 1;
+  }
+
+  /* ─── METADATA TEXTS ─── */
+  .portfolio-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--px-12);
+    flex-grow: 1;
+  }
+
+  .portfolio-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--px-16);
+  }
+
+  .meta-tag {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  html[data-theme="light"] .meta-tag {
+    color: #8a7e00;
+  }
+
+  .meta-brand {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  html[data-theme="light"] .meta-brand {
+    color: #71717a;
+  }
+
+  .portfolio-card-title {
+    margin-bottom: 0;
+    font-size: var(--text-xl);
+    line-height: 1.4;
+    color: var(--color-text-primary);
+  }
+
+  html[data-theme="light"] .portfolio-card-title {
+    color: #111111;
+  }
+
+  .line-clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: var(--color-text-primary);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    opacity: 0.8;
+  }
+
+  .card-footer-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: var(--px-8);
+  }
+
+  .meta-channel {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+    opacity: 0.7;
+  }
+
+  .meta-date {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    opacity: 0.6;
+  }
+
+  /* ─── CONTINUOUS LIGHTBOX CAROUSEL ENGINE ─── */
+  .lightbox-modal {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: auto;
+    max-width: 100vw;
+    max-height: 100vh;
+    outline: none;
+  }
+
+  .lightbox-modal::backdrop {
+    background: rgba(10, 10, 12, 0.98);
+  }
+
+  .lightbox-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    padding: var(--px-32);
+    box-sizing: border-box;
+    position: relative;
+  }
+
+  .lightbox-close-btn {
+    position: absolute;
+    top: var(--px-32);
+    right: var(--px-32);
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+    z-index: 10;
+  }
+
+  .lightbox-close-btn:hover {
+    opacity: 1;
+  }
+
+  /* Carousel Row Mapping Placement */
+  .lightbox-main-carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 90vw;
+    gap: var(--px-24);
+  }
+
+  .lightbox-frame {
+    max-width: 75vw;
+    max-height: 70vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #1f1f23;
+    background: #000;
+  }
+
+  .lightbox-frame img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    user-select: none;
+  }
+
+  /* Navigation Vector Button Controls */
+  .nav-arrow {
+    background: rgba(20, 20, 22, 0.6);
+    border: 1px solid #27272a;
+    color: #ffffff;
+    width: var(--px-48, 48px);
+    height: var(--px-48, 48px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .nav-arrow:hover {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+  }
+
+  .lightbox-caption {
+    margin-top: var(--px-24);
+    text-align: center;
+    max-width: 600px;
+  }
+
+  #lightbox-display-title {
+    color: #ffffff;
+    font-size: var(--text-lg);
+    font-weight: 700;
+    margin-bottom: var(--px-8);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  #lightbox-display-desc {
+    color: #a1a1aa;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  /* ─── RESPONSIVE LAYOUT RESPONSIVENESS ─── */
+  @media screen and (max-width: 64rem) {
+    .portfolio-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--px-48) var(--px-32);
+    }
+    .lightbox-frame {
+      max-width: 70vw;
+    }
+  }
+
+  @media screen and (max-width: 40rem) {
+    .portfolio-grid {
+      grid-template-columns: 1fr;
+      gap: var(--px-48);
+    }
+    .lightbox-content-wrapper {
+      padding: var(--px-16);
+    }
+    .lightbox-main-carousel {
+      gap: var(--px-8);
+    }
+    .lightbox-frame {
+      max-width: 80vw;
+    }
+    .nav-arrow {
+      width: 36px;
+      height: 36px;
+    }
+  }
+</style> -->
+
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { portfolioPhotos } from "../../lib/portfolio-photos";
+---
+
+<!--
+  NOTE ON THEME VARIABLES
+  ───────────────────────
+  Confirmed from portfolio.astro (already working in both themes):
+    --color-primary, --color-text-primary, --color-text-secondary,
+    --radius-md, --text-xs/sm/xl, --px-*
+
+  Not yet confirmed (I don't have your BaseLayout/global CSS), so these
+  are best-guess names with a hex fallback matching the old hardcoded
+  look, via var(--name, #fallback):
+    --color-bg              (page background)
+    --color-surface         (card / dialog-frame background)
+    --color-border          (card border)
+    --color-border-hover    (card border on hover)
+
+  If your global stylesheet uses different names for these four,
+  find/replace them below — everything else will already be correct.
+-->
+
+<BaseLayout title="Gallery | Concept Photography">
+  <section id="gallery" class="gallery-section">
+    <div class="section-container">
+      <span class="section-tag">Creative Portfolio</span>
+      <h2 class="section-title">
+        Our deliveries, your stories — cinematic handovers captured in
+        stillness.
+      </h2>
+
+      <div class="bento-gallery-grid">
+        {
+          portfolioPhotos.map((photo, index) => (
+            <button
+              class={`gallery-item-card ${photo.gridClass} gallery-trigger`}
+              data-index={index}
+              data-src={photo.imageUrl}
+              data-title={photo.title}
+              aria-label={`View ${photo.title}`}
+            >
+              <div class="image-wrapper">
+                <img src={photo.imageUrl} alt={photo.title} loading="lazy" />
+                <div class="card-caption-overlay">
+                  <span class="card-title-text">{photo.title}</span>
+                </div>
+              </div>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <dialog id="gallery-lightbox" class="lightbox-modal">
+    <div class="lightbox-content-wrapper">
+      <button id="close-lightbox" class="lightbox-close-btn">✕ CLOSE</button>
+
+      <div class="lightbox-main-carousel">
+        <button id="prev-photo" class="nav-arrow prev" aria-label="Previous">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+
+        <div class="lightbox-frame">
+          <img id="lightbox-display-img" src="" alt="" />
+        </div>
+
+        <button id="next-photo" class="nav-arrow next" aria-label="Next">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+
+      <div class="lightbox-caption">
+        <h4 id="lightbox-display-title"></h4>
+      </div>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<script>
+  let currentIndex = 0;
+  const triggers = document.querySelectorAll('.gallery-trigger');
+  const totalImages = triggers.length;
+
+  const dialog = document.getElementById('gallery-lightbox') as HTMLDialogElement;
+  const displayImg = document.getElementById('lightbox-display-img') as HTMLImageElement;
+  const displayTitle = document.getElementById('lightbox-display-title');
+  const closeBtn = document.getElementById('close-lightbox');
+  const prevBtn = document.getElementById('prev-photo');
+  const nextBtn = document.getElementById('next-photo');
+
+  const updateLightboxContent = (index: number) => {
+    if (index < 0 || index >= totalImages) return;
+    currentIndex = index;
+
+    const targetElement = triggers[currentIndex];
+    const src = targetElement.getAttribute('data-src') || '';
+    const title = targetElement.getAttribute('data-title') || '';
+
+    displayImg.src = src;
+    displayImg.alt = title;
+    if (displayTitle) displayTitle.textContent = title;
+  };
+
+  // ── Scroll lock ──────────────────────────────────────────────────
+  // Hiding overflow alone removes the scrollbar, which shrinks the
+  // viewport and shifts fixed/full-width elements. We measure the
+  // scrollbar's width and pad the body by that amount so nothing shifts.
+  const getScrollbarWidth = () =>
+    window.innerWidth - document.documentElement.clientWidth;
+
+  const lockScroll = () => {
+    const scrollbarWidth = getScrollbarWidth();
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+  };
+
+  const unlockScroll = () => {
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    document.body.style.paddingRight = '';
+  };
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const idx = parseInt(trigger.getAttribute('data-index') || '0', 10);
+      updateLightboxContent(idx);
+      dialog.showModal();
+      lockScroll();
+    });
+  });
+
+  const showNext = (e?: Event) => {
+    e?.stopPropagation();
+    updateLightboxContent((currentIndex + 1) % totalImages);
+  };
+
+  const showPrev = (e?: Event) => {
+    e?.stopPropagation();
+    updateLightboxContent((currentIndex - 1 + totalImages) % totalImages);
+  };
+
+  const hideModal = () => {
+    dialog.close();
+    unlockScroll();
+  };
+
+  nextBtn?.addEventListener('click', showNext);
+  prevBtn?.addEventListener('click', showPrev);
+  closeBtn?.addEventListener('click', hideModal);
+  dialog?.addEventListener('click', (e) => { if (e.target === dialog) hideModal(); });
+
+  // Native <dialog> fires 'close' on Esc too — keep scroll state in sync
+  // no matter how the dialog is closed.
+  dialog?.addEventListener('close', unlockScroll);
+
+  window.addEventListener('keydown', (e) => {
+    if (!dialog.open) return;
+    if (e.key === 'ArrowRight') showNext();
+    else if (e.key === 'ArrowLeft') showPrev();
+  });
+</script>
+
+<style>
+  /* ─── HEADER SPACING ───────────────────────────────────── */
+  /* Same padding rhythm as portfolio.astro's .section-container.
+     .section-tag / .section-title themselves come from the global
+     stylesheet, so their typography and theme colors already match
+     the video page automatically. */
+  .section-container {
+    padding: var(--px-96) var(--px-64);
+  }
+
+  .section-tag {
+    margin-bottom: var(--px-16);
+  }
+
+  /* ─── BENTO GRID LAYOUT ────────────────────────────────── */
+  .bento-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 240px;
+    gap: 16px;
+    max-width: 1440px;
+    margin: var(--px-64) auto 0;
+  }
+
+  .grid-small {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .grid-tall {
+    grid-column: span 1;
+    grid-row: span 2;
+  }
+
+  .grid-wide {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .grid-giant {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  /* ─── IMAGE CARDS ──────────────────────────────────────── */
+  .gallery-item-card {
+    background: var(--color-surface, #151518);
+    border: 1px solid var(--color-border, #202024);
+    border-radius: var(--radius-md, 8px);
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    outline: none;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .gallery-item-card:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  .image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.85);
+    transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease;
+  }
+
+  .card-caption-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px 20px 16px 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 60%, transparent 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+
+  .card-title-text {
+    color: #ffffff;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  .gallery-item-card:hover img {
+    transform: scale(1.03);
+    filter: brightness(1.05);
+  }
+
+  .gallery-item-card:hover {
+    border-color: var(--color-border-hover, #3f3f46);
+  }
+
+  /* ─── LIGHTBOX ─────────────────────────────────────────── */
+  /* The lightbox is intentionally near-black regardless of site theme —
+     it's a photo-viewing surface, same convention most galleries use.
+     Text inside it uses theme variables so it still reads correctly. */
+  .lightbox-modal {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    outline: none;
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+    box-sizing: border-box;
+  }
+
+  .lightbox-modal[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox-modal::backdrop {
+    background: rgba(8, 8, 10, 0.98);
+  }
+
+  .lightbox-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 32px;
+    position: relative;
+  }
+
+  .lightbox-close-btn {
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    background: none;
+    border: none;
+    color: #a1a1aa;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+
+  .lightbox-close-btn:hover {
+    color: #ffffff;
+  }
+
+  .lightbox-main-carousel {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    gap: 32px;
+  }
+
+  .lightbox-frame {
+    flex-grow: 1;
+    max-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000000;
+    border: 1px solid #1c1c1f;
+  }
+
+  .lightbox-frame img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+  }
+
+  .nav-arrow {
+    background: rgba(25, 25, 28, 0.8);
+    border: 1px solid #2e2e33;
+    color: #ffffff;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .nav-arrow:hover {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .lightbox-caption {
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  #lightbox-display-title {
+    color: #ffffff;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ─── RESPONSIVE ───────────────────────────────────────── */
+  @media screen and (max-width: 64rem) {
+    .bento-gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 280px;
+    }
+    .grid-small, .grid-tall, .grid-wide, .grid-giant {
+      grid-column: span 1 !important;
+      grid-row: span 1 !important;
+    }
+    .grid-giant {
+      grid-column: span 2 !important;
+    }
+  }
+
+  @media screen and (max-width: 40rem) {
+    .bento-gallery-grid {
+      grid-template-columns: 1fr;
+      grid-auto-rows: 250px;
+    }
+    .grid-giant {
+      grid-column: span 1 !important;
+    }
+    .lightbox-main-carousel {
+      gap: 12px;
+    }
+    .nav-arrow {
+      width: 38px;
+      height: 38px;
+    }
+  }
+</style>

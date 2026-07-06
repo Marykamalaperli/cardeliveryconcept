@@ -1,6 +1,6 @@
 ---
 import BaseSwiper from "./BaseSwiper.astro";
-import { portfolioVideos } from "../lib/portfolio";
+import { portfolioVideos } from "../lib/portfolio-videos";
 
 // Show only first 4 for the homepage section
 const recentVideos = portfolioVideos.slice(0, 4);
@@ -34,7 +34,7 @@ const recentVideos = portfolioVideos.slice(0, 4);
     </BaseSwiper>
 
     <div class="portfolio-footer">
-      <a href="/portfolio" class="btns--secondary portfolio-cta">
+      <a href="/portfolio/videos" class="btns--secondary portfolio-cta">
         <span class="btn--secondary btn--secondary-unhovered">View Full Portfolio →</span>
         <span class="btn--secondary btn--secondary-hovered" aria-hidden="true">View Full Portfolio →</span>
       </a>
