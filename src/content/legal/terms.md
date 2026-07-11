@@ -1,220 +1,111 @@
 ---
 title: 'Terms and Conditions'
-lastUpdated: '07-04-2025'
+lastUpdated: 'June, 2026'
 ---
 
-> **Note:** This is just an example Terms of Service for a portfolio website
-> built with Astro and hosted on Cloudflare. The license part still applies.
-
-Welcome to Concept Photography.  
-These Terms of Service outline the rules and regulations for the use of One
-Space Away Interiors, LLC's website.
+> **Concept Photography – Car & Bike Delivery Videos Hyderabad**
 
 **Concept Photography** is located at:
 
-**456 Camden Drive, Suite 300  
-Beverly Hills, CA 90210  
-California (CA), United States**
+Concept Photography  
+Sri Chakra Raja Nilayam, Flat No – 102, Sangeet Nagar, \
+Kukatpally Pillar Number 833, Metro Colony, \
+Hyderabad – 500072, Telangana.
 
 By accessing this website, we assume you accept these Terms of Service in full.
 Do not continue to use Concept Photography's website if you do not
 accept all of the terms stated on this page.
 
-The following terminology applies to these Terms of Service, the Privacy
-Statement, and the Disclaimer Notice, as well as any or all agreements:
+## 1. Acceptance of Terms 
 
-- **"Client", "You", "Your"** refer to you, the person accessing this website
-  and accepting the Company's Terms of Service.
-- **"The Company", "Ourselves", "We", "Our", "Us"** refer to Concept Photography
-  Interiors, LLC.
-- **"Party", "Parties", or "Us"** refer to both the Client and ourselves, or
-  either the Client or ourselves.
+By booking a shoot, contacting us, or using our website, you agree to these Terms & Conditions. 
+If you do not agree, please do not use our services.
 
-All terms refer to the offer, acceptance, and consideration of payment necessary
-to undertake the process of our assistance to the Client in the most appropriate
-manner—whether through formal meetings of a fixed duration or any other
-means—expressly for the purpose of meeting the Client's needs in respect of the
-provision of the Company's stated services/products, in accordance with and
-subject to prevailing law in the United States. Any use of the above terminology
-or other words in the singular, plural, capitalized, or with gendered pronouns
-are taken as interchangeable and therefore as referring to the same.
+## 2. Our Services
 
-## Cookies
+**Concept Photography provides:**
 
-We employ the use of cookies. By using Concept Photography's website
-you consent to the use of cookies in accordance with our Privacy Policy.
+New car and bike delivery photography and videography 
+Cinematic delivery reels and highlight videos 
+Dealership and individual client shoots across Hyderabad 
 
-Most modern interactive websites use cookies to enable us to retrieve user
-details for each visit. Cookies are used in some areas of our site to enhance
-functionality and ease of use for visitors. Some of our affiliate/advertising
-partners may also use cookies.
+Specific deliverables (number of photos, video duration, format) will be confirmed at the time of 
+booking. 
 
-## License
+## 3. Bookings & Confirmation
 
-Unless otherwise stated, Concept Photography and/or its licensors own
-the intellectual property rights for all material on our website. All
-intellectual property rights are reserved. You may view and/or print pages from
-[concept-photography.pages.dev](https://concept-photography.pages.dev/) for your
-own personal use, subject to the restrictions set out in these Terms of Service.
+Bookings are confirmed only after you receive a written confirmation from us (via WhatsApp or 
+email) \
+We reserve the right to decline any booking at our discretion \
+Booking slots are subject to availability \
+Please provide an accurate delivery date, time, and location to avoid scheduling conflicts 
 
-You must not:
+## 4. Payment Terms
 
-- Republish material from
-  [concept-photography.pages.dev](https://concept-photography.pages.dev/)
-- Sell, rent, or sub-license material from
-  [concept-photography.pages.dev](https://concept-photography.pages.dev/)
-- Reproduce, duplicate, or copy material from
-  [concept-photography.pages.dev](https://concept-photography.pages.dev/)
-- Redistribute content from Concept Photography (unless content is
-  specifically made for redistribution)
+Our pricing is communicated at the time of inquiry \
+Payment is due as per the agreed schedule (advance + balance on delivery of files, or as 
+specified) \
+We accept UPI, bank transfer, and cash \
+Prices are inclusive of basic editing unless otherwise stated 
 
-## User Comments
+## 5. Cancellations & Rescheduling
 
-This Agreement shall begin on the date hereof.
+Client cancellation 48+ hours before shoot: Full refund of any advance paid \
+Client cancellation within 24–48 hours: 50% of advance will be retained \
+Client cancellation within 24 hours or no-show: Advance is non-refundable \
+Rescheduling: One rescheduling is allowed at no extra charge if informed at least 24 hours \
+before the shoot. Subsequent changes may incur a rescheduling fee. \
+We cancel (due to unforeseen circumstances): Full refund will be issued, and we will attempt to 
+reschedule at no extra cost 
 
-Certain parts of this website offer the opportunity for users to post and
-exchange opinions, information, material, and data ("Comments"). Concept Photography
-Interiors, LLC does not screen, edit, publish, or review Comments prior to their
-appearance on the website, and Comments do not reflect the views or opinions of
-Concept Photography, its agents, or affiliates. Comments reflect the
-view and opinion of the person who posts such view or opinion. To the extent
-permitted by applicable laws, Concept Photography shall not be
-responsible or liable for the Comments or for any loss, cost, liability,
-damages, or expenses caused and/or suffered as a result of any use of, posting
-of, or appearance of the Comments on this website.
+## 6. Deliverables & Turnaround 
 
-We reserve the right to monitor all Comments and to remove any Comments which we
-consider, in our absolute discretion, to be inappropriate, offensive, or
-otherwise in breach of these Terms of Service.
+Edited photos and videos will be delivered within [X] working days of the shoot (confirm your 
+standard timeline) \
+Files are shared via Google Drive or WhatsApp \
+We do not guarantee specific weather conditions or lighting for outdoor shoots \
+In the event of technical failure (equipment malfunction, data corruption), our liability is limited to 
+a reshoot or refund — not consequential damages
 
-You warrant and represent that:
+## 7.  Intellectual Property
 
-- You are entitled to post the Comments on our website and have all necessary
-  licenses and consents to do so;
-- The Comments do not infringe any intellectual property rights, including
-  without limitation copyright, patent, trademark, or other proprietary rights
-  of any third party;
-- The Comments do not contain any defamatory, libelous, offensive, indecent, or
-  otherwise unlawful material or material which is an invasion of privacy;
-- The Comments will not be used to solicit or promote business or custom or
-  present commercial activities or unlawful activity.
+All photos, videos, and edited content created by Concept Photography remain our intellectual 
+property\
+Clients are granted a personal, non-commercial license to use the content for personal sharing 
+(WhatsApp, personal social media, etc.) \
+Commercial use of our content (advertising campaigns, dealership promotions, etc.) requires a 
+separate commercial license — contact us to discuss \
+We retain the right to use shoot content in our portfolio, website, and social media unless you 
+have opted out (see Privacy Policy Section 5)
 
-You hereby grant to Concept Photography a non-exclusive, royalty-free
-license to use, reproduce, edit, and authorize others to use, reproduce, and
-edit any of your Comments in any and all forms, formats, or media.
+## 8. Client Responsibilities 
 
-## Hyperlinking to Our Content
+Ensure you have permission from the dealership for us to shoot on their premises 
+Be present or arrange for the vehicle and recipient to be present at the agreed time 
+Provide accurate delivery details — we are not responsible for delays caused by incorrect 
+information
 
-The following organizations may link to our website without prior written
-approval:
+## 9. Liability Limitation
 
-- Government agencies;
-- Search engines;
-- News organizations;
-- Online directory distributors when they list us in the directory (they may
-  link to our website in the same manner as they hyperlink to the websites of
-  other listed businesses);
-- Systemwide Accredited Businesses, except soliciting non-profit organizations,
-  charity shopping malls, and charity fundraising groups, which may not
-  hyperlink to our website.
+Concept Photography's total liability for any claim related to our services shall not exceed the 
+amount you paid for that specific booking.
 
-These organizations may link to our home page, to publications, or to other
-website information, provided that the link:
+**We are not liable for:**
 
-- Is not in any way misleading;
-- Does not falsely imply sponsorship, endorsement, or approval of the linking
-  party and its products or services;
-- Fits within the context of the linking party's site.
+Delays caused by third parties (dealerships, weather, traffic)\
+Loss of business opportunity or indirect damages\
+File loss after delivery confirmation (please back up your files)
+## 10. Conduct
+We reserve the right to refuse service or terminate a booking if a client behaves in an abusive, 
+threatening, or disrespectful manner toward our team.
+## 11. Governing Law
+The laws of India govern these terms. Any disputes will be subject to the jurisdiction of the 
+courts in Hyderabad, Telangana. 
+## 12.  Changes to Terms
+We may update these terms at any time. Continued use of our services after updates 
+constitutes acceptance of the revised terms.
+## 13. Contact
+For any questions regarding these terms: 
+Concept Photography 
+Hyderabad, Telangana
 
-We may consider and approve in our sole discretion other link requests from
-organizations such as:
-
-- Commonly known consumer and/or business information sources (e.g., Chambers of
-  Commerce, American Automobile Association, AARP, Consumers Union);
-- Dot.com community sites;
-- Associations or groups representing charities, including charity giving sites;
-- Online directory distributors;
-- Internet portals;
-- Accounting, law, and consulting firms whose primary clients are businesses;
-- Educational institutions and trade associations.
-
-If you are among the organizations listed above and are interested in linking to
-our website, please notify us by sending an email to
-[info@onespaceaway.com](mailto:info@onespaceaway.com). Please include your name,
-your organization’s name, contact information (such as a phone number and/or
-email address), the URL of your site, a list of any URLs from which you intend
-to link to our website, and a list of the URLs on our site to which you would
-like to link. Allow 2-3 weeks for a response.
-
-Approved organizations may hyperlink to our website as follows:
-
-- By use of our corporate name; or
-- By use of the uniform resource locator (web address) being linked to; or
-- By use of any other description of our website or material being linked to
-  that makes sense within the context and format of content on the linking
-  party's site.
-
-No use of Concept Photography's logo or other artwork will be allowed
-for linking without a trademark license agreement.
-
-## Iframes
-
-Without prior approval and express written permission, you may not create frames
-around our web pages or use other techniques that alter in any way the visual
-presentation or appearance of our website.
-
-## Content Liability
-
-We shall have no responsibility or liability for any content appearing on your
-website. You agree to indemnify and defend us against all claims arising out of
-or based upon your website. No link(s) may appear on any page on your website or
-within any context containing content or materials that may be interpreted as
-libelous, obscene, or criminal, or which infringes, otherwise violates, or
-advocates the infringement or other violation of any third party rights.
-
-## Reservation of Rights
-
-We reserve the right, at any time and in our sole discretion, to request that
-you remove all links or any particular link to our website. You agree to
-immediately remove all links to our website upon such request. We also reserve
-the right to amend these Terms of Service and our linking policy at any time. By
-continuing to link to our website, you agree to be bound by and abide by these
-linking Terms of Service.
-
-## Removal of Links from Our Website
-
-If you find any link on our website or any linked website objectionable for any
-reason, you may contact us regarding this matter. We will consider requests to
-remove links but will have no obligation to do so or to respond directly to you.
-
-While we endeavor to ensure that the information on this website is correct, we
-do not warrant its completeness or accuracy; nor do we commit to ensuring that
-the website remains available or that the material on the website is kept
-up-to-date.
-
-## Disclaimer
-
-To the maximum extent permitted by applicable law, we exclude all
-representations, warranties, and conditions relating to our website and the use
-of this website (including, without limitation, any warranties implied by law in
-respect of satisfactory quality, fitness for purpose, and/or the use of
-reasonable care and skill). Nothing in this disclaimer will:
-
-- Limit or exclude our or your liability for death or personal injury resulting
-  from negligence;
-- Limit or exclude our or your liability for fraud or fraudulent
-  misrepresentation;
-- Limit any of our or your liabilities in any way that is not permitted under
-  applicable law; or
-- Exclude any of our or your liabilities that may not be excluded under
-  applicable law.
-
-To the extent that the website and the information and services on the website
-are provided free of charge, we will not be liable for any loss or damage of any
-nature.
-
-## Credit & Contact Information
-
-This Terms of Service page was created using the
-[privacyterms.io Terms & Conditions Generator](https://privacyterms.io/). If you
-have any queries regarding any of our terms, please contact us.

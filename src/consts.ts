@@ -26,13 +26,13 @@ export const SOCIALS: Socials = [
     NAME: 'Instagram',
     ICON: 'instagram',
     LABEL: `${SITE.COMPANY_NAME} on Instagram`,
-    HREF: 'https://www.instagram.com/cardeliveryvideoshyderabad/?__pwa=1',
+    HREF: 'https://www.instagram.com/cardeliveryvideoshyderabad/',
   },
   {
     NAME: 'Facebook',
     ICON: 'facebook',
     LABEL: `${SITE.COMPANY_NAME} on Facebook`,
-    HREF: 'https://www.facebook.com/',
+    HREF: 'https://www.facebook.com/profile.php?id=61566719971837',
   },
   // {
   //   NAME: 'Pinterest',

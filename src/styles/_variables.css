@@ -76,7 +76,7 @@
     --color-text-primary: #FFFFFF;     /* Stark White body text for absolute legibility */
     --color-text-secondary: #C1B106;   /* Cool Silver-Grey for captions and subtitles */
     /* TYPOGRAPHY (stable across themes) */
-    --heading-primary: #F2E307;   /* your brand gold */
+    --heading-primary: #8E9196;   /* your brand gold */
     --heading-secondary: #C1B106;
     --heading-muted: #E0E0E0;
     --color-text-dark: #E0E0E0;        /* Brightened light-grey for elements requiring contrast */
@@ -148,6 +148,7 @@
     --color-secondary: #4f4f4f;
     --color-background: #ffffff;
     --color-white: #ffffff;
+    /* --heading-primary: #767676; */
     --color-text-primary: #111111;
     /* --color-text-secondary: #555555; */
     --color-text-secondary: #C1B106;

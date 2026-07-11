@@ -1,5 +1,15 @@
 ---
 // Packages data — structured for future API replacement
+
+const WHATSAPP_NUMBER = "917288877718"; // no + or spaces
+
+function buildWhatsAppLink(pkg: { category: string; title: string; price: string }) {
+  const message =
+    `Hi! I'd like to book the *${pkg.category} – ${pkg.title}* package (${pkg.price}) with Concept Photography.\n\n` +
+    `Could you please share availability?\n\nThank you!`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 const packages = [
   {
     id: 1,
@@ -122,7 +132,7 @@ const iconPaths: Record<string, string> = {
           <!-- Footer -->
           <div class="card-footer">
             <div class="card-price">{pkg.price}</div>
-            <a href="/#contact" class="card-cta">Book Now</a>
+            <a href={buildWhatsAppLink(pkg)} class="card-cta" target="_blank" rel="noopener noreferrer">Book Now</a>
           </div>
 
         </div>
