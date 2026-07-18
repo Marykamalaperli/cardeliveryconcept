@@ -16,25 +16,33 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders'; // Modern loader mechanism for Astro v5/v6
 
-const blog = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/blog" }),
+const legal = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/legal" }),
   schema: z.object({
     title: z.string(),
-    publishDate: z.coerce.date(),
-    seoTitle: z.string().max(60).optional(),
-    seoDescription: z.string().max(160).optional(),
+    lastUpdated: z.string(),
   }),
 });
 
-const gallery = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.json', base: "./src/content/gallery" }),
-  schema: z.object({
-    title: z.string(),
-    vehicleType: z.enum(['car', 'bike']),
-    coverImage: z.string(),
-    gridImages: z.array(z.string()),
-  }),
-});
+// const blog = defineCollection({
+//   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/blog" }),
+//   schema: z.object({
+//     title: z.string(),
+//     publishDate: z.coerce.date(),
+//     seoTitle: z.string().max(60).optional(),
+//     seoDescription: z.string().max(160).optional(),
+//   }),
+// });
+
+// const gallery = defineCollection({
+//   loader: glob({ pattern: '**/[^_]*.json', base: "./src/content/gallery" }),
+//   schema: z.object({
+//     title: z.string(),
+//     vehicleType: z.enum(['car', 'bike']),
+//     coverImage: z.string(),
+//     gridImages: z.array(z.string()),
+//   }),
+// });
 
 // const packages = defineCollection({
 //   loader: glob({ pattern: '**/[^_]*.json', base: "./src/content/packages" }),
@@ -64,5 +72,5 @@ const packages = defineCollection({
   }),
 });
 
-export const collections = { blog, gallery, packages };
+export const collections = { legal, packages };
 
