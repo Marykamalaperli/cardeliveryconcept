@@ -10,8 +10,7 @@ import cloudflare from '@astrojs/cloudflare';
 
 export default defineConfig({
   site: SITE.CANONICAL_URL,
-  // output: "static",
-  output: "hybrid",
+  output: "static",
   adapter: cloudflare(),
   build: {
     inlineStylesheets: "never",
