@@ -1,5 +1,6 @@
 allowBuilds:
   esbuild: false
   sharp: false
+  workerd: true
 minimumReleaseAgeExclude:
   - astro@7.1.1

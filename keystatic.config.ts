@@ -3,13 +3,13 @@ import { config, fields, collection } from '@keystatic/core';
 import React from 'react';
 
 export default config({
-  storage: { kind: 'local' },
+  // storage: { kind: 'local' },
   // TEMPORARY FOR LOCAL TESTING: Force GitHub mode to see the login screen
-  // storage: {
-  //   kind: 'github',
-  //   repo: 'ghouse-dev/concept-photography',
-  //   clientId: (import.meta.env.PUBLIC_KEYSTATIC_GITHUB_CLIENT_ID || '') as string
-  // },
+  storage: {
+    kind: 'github',
+    repo: 'ghouse-dev/concept-photography',
+    clientId: (import.meta.env.PUBLIC_KEYSTATIC_GITHUB_CLIENT_ID || '') as string
+  },
    // --- BRANDING & SIDEBAR CUSTOMIZATION ---
   ui: {
     brand: {

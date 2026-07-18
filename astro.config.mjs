@@ -6,11 +6,13 @@ import sitemap from "@astrojs/sitemap";
 import favicons from "astro-favicons";
 import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
+import cloudflare from '@astrojs/cloudflare';
 
 export default defineConfig({
   site: SITE.CANONICAL_URL,
-  output: "static",
-
+  // output: "static",
+  output: "hybrid",
+  adapter: cloudflare(),
   build: {
     inlineStylesheets: "never",
   },
