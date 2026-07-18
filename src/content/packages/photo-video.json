@@ -1,0 +1,31 @@
+{
+  "packageName": "Photo + Video",
+  "order": 1,
+  "category": "Car Delivery",
+  "title": "Photo + Video",
+  "price": 6000,
+  "image": "/images/packages/photo-video/image.jpg",
+  "imageAlt": "car-delivery-photography-package",
+  "features": [
+    {
+      "icon": "camera",
+      "label": "Photography"
+    },
+    {
+      "icon": "video",
+      "label": "Videography"
+    },
+    {
+      "icon": "camera",
+      "label": "Video Editing"
+    },
+    {
+      "icon": "play",
+      "label": "Edited Video — 1 Min to 1 Min 30 Sec"
+    },
+    {
+      "icon": "image",
+      "label": "All RAW Photos"
+    }
+  ]
+}
