@@ -35,48 +35,48 @@ export default config({
   // --- DATA SCHEMA DEFINITIONS ---
   collections: {
     // 1. BLOG ENTRIES
-    blog: collection({
-      label: 'Blog Posts',
-      slugField: 'title',
-      path: 'src/content/blog/*', // Keeps files nested neatly in your src/content directory
-      format: { contentField: 'content' },
-      schema: {
-        title: fields.slug({ name: { label: 'Title' } }),
-        publishDate: fields.date({ label: 'Published Date', defaultValue: { kind: 'today' } }),
-        seoTitle: fields.text({ label: 'Meta Title Override', validation: { length: { max: 60 } } }),
-        seoDescription: fields.text({ label: 'Meta Description', validation: { length: { max: 160 } } }),
-        content: fields.mdx({ label: 'Post Content Body' }),
-      },
-    }),
+    // blog: collection({
+    //   label: 'Blog Posts',
+    //   slugField: 'title',
+    //   path: 'src/content/blog/*', // Keeps files nested neatly in your src/content directory
+    //   format: { contentField: 'content' },
+    //   schema: {
+    //     title: fields.slug({ name: { label: 'Title' } }),
+    //     publishDate: fields.date({ label: 'Published Date', defaultValue: { kind: 'today' } }),
+    //     seoTitle: fields.text({ label: 'Meta Title Override', validation: { length: { max: 60 } } }),
+    //     seoDescription: fields.text({ label: 'Meta Description', validation: { length: { max: 160 } } }),
+    //     content: fields.mdx({ label: 'Post Content Body' }),
+    //   },
+    // }),
 
-    // 2. DELIVERIES AND EVENT FILES GALLERY
-    gallery: collection({
-      label: 'Showcase Gallery',
-      slugField: 'title',
-      path: 'src/content/gallery/*',
-      format: { data: 'json' },
-      schema: {
-        title: fields.slug({ name: { label: 'Delivery Title (e.g., Thar Roxx Delivery)' } }),
-        vehicleType: fields.select({
-          label: 'Vehicle Type',
-          options: [{ label: 'Car', value: 'car' }, { label: 'Bike', value: 'bike' }],
-          defaultValue: 'car',
-        }),
-        coverImage: fields.image({
-          label: 'Featured Cover Image',
-          directory: 'public/images/gallery',
-          publicPath: '/images/gallery/',
-        }),
-        gridImages: fields.array(
-          fields.image({
-            label: 'Gallery Photo',
-            directory: 'public/images/gallery',
-            publicPath: '/images/gallery/',
-          }),
-          { itemLabel: () => 'Gallery Photo Item' }
-        ),
-      },
-    }),
+    // // 2. DELIVERIES AND EVENT FILES GALLERY
+    // gallery: collection({
+    //   label: 'Showcase Gallery',
+    //   slugField: 'title',
+    //   path: 'src/content/gallery/*',
+    //   format: { data: 'json' },
+    //   schema: {
+    //     title: fields.slug({ name: { label: 'Delivery Title (e.g., Thar Roxx Delivery)' } }),
+    //     vehicleType: fields.select({
+    //       label: 'Vehicle Type',
+    //       options: [{ label: 'Car', value: 'car' }, { label: 'Bike', value: 'bike' }],
+    //       defaultValue: 'car',
+    //     }),
+    //     coverImage: fields.image({
+    //       label: 'Featured Cover Image',
+    //       directory: 'public/images/gallery',
+    //       publicPath: '/images/gallery/',
+    //     }),
+    //     gridImages: fields.array(
+    //       fields.image({
+    //         label: 'Gallery Photo',
+    //         directory: 'public/images/gallery',
+    //         publicPath: '/images/gallery/',
+    //       }),
+    //       { itemLabel: () => 'Gallery Photo Item' }
+    //     ),
+    //   },
+    // }),
 
     // 3. PHOTOGRAPHY PACKAGES
     // packages: collection({
