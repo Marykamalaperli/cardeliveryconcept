@@ -4,6 +4,8 @@ import { SITE } from "./src/consts";
 
 import sitemap from "@astrojs/sitemap";
 import favicons from "astro-favicons";
+import react from '@astrojs/react';
+import keystatic from '@keystatic/astro';
 
 export default defineConfig({
   site: SITE.CANONICAL_URL,
@@ -39,7 +41,7 @@ export default defineConfig({
     },
   ],
 
-  integrations: [sitemap(), favicons()],
+  integrations: [sitemap(), favicons(), react(), keystatic()],
 
   // CSP removed from here — Astro auto-injects sha256 hashes which cause
   // unsafe-inline to be silently ignored by browsers (CSP spec §8.2).

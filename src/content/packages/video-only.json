@@ -1,0 +1,23 @@
+{
+  "packageName": "Video Only",
+  "order": 2,
+  "category": "Car Delivery",
+  "title": "Video Only",
+  "price": 5000,
+  "image": "/images/packages/video-only/image.jpg",
+  "imageAlt": "car-delivery-video-only",
+  "features": [
+    {
+      "icon": "video",
+      "label": "Videography"
+    },
+    {
+      "icon": "film",
+      "label": "Video Editing"
+    },
+    {
+      "icon": "play",
+      "label": "Edited Video — 1 Min to 1 Min 30 Sec"
+    }
+  ]
+}
