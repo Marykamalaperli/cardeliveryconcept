@@ -1,29 +1,38 @@
 // keystatic.config.ts
-import { config, fields, collection } from '@keystatic/core';
-import React from 'react';
+import { config, fields, collection } from "@keystatic/core";
+import React from "react";
 
 export default config({
   // storage: { kind: 'local' },
   // TEMPORARY FOR LOCAL TESTING: Force GitHub mode to see the login screen
-  storage: {
-    kind: 'github',
-    repo: 'ghouse-dev/concept-photography',
-    clientId: (import.meta.env.PUBLIC_KEYSTATIC_GITHUB_CLIENT_ID || '') as string
-  },
-   // --- BRANDING & SIDEBAR CUSTOMIZATION ---
+  // storage: {
+  //   kind: 'github',
+  //   repo: 'ghouse-dev/concept-photography',
+  //   clientId: (import.meta.env.PUBLIC_KEYSTATIC_GITHUB_CLIENT_ID || '') as string
+  // },
+  storage: import.meta.env.DEV
+    ? { kind: "local" }
+    : {
+        kind: "github",
+        repo: "ghouse-dev/concept-photography",
+        clientId: (import.meta.env.PUBLIC_KEYSTATIC_GITHUB_CLIENT_ID ||
+          "") as string,
+      },
+  // --- BRANDING & SIDEBAR CUSTOMIZATION ---
   ui: {
     brand: {
-      name: 'Car Delivery Videos Admin',
-      mark: () => null, 
+      name: "Car Delivery Videos Admin",
+      mark: () => null,
       // Inline visual brand element replacing the Keystatic logo
-    //   mark: () => React.createElement(
-    //     'div', 
-    //     { style: { display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold' } },
-    //     React.createElement('span', { style: { letterSpacing: '0.05em' } }, 'CP ADMIN')
-    //   ),
+      //   mark: () => React.createElement(
+      //     'div',
+      //     { style: { display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold' } },
+      //     React.createElement('span', { style: { letterSpacing: '0.05em' } }, 'CP ADMIN')
+      //   ),
     },
     // Using a flat array instead of an object completely removes all sub-navigation grouping headers!
-    navigation: ['gallery', 'packages', 'blog'],
+    // navigation: ["gallery", "packages", "blog"],
+    navigation: ["packages"],
     // navigation: {
     //   // Create explicit structural sections on the sidebar menu panel
     //   'Media Management': ['gallery'],
@@ -94,62 +103,63 @@ export default config({
     //   },
     // }),
     packages: collection({
-  label: 'Pricing Packages',
-  slugField: 'packageName',
-  path: 'src/content/packages/*',
-  format: { data: 'json' },
-  schema: {
-    packageName: fields.slug({
-      name: { label: 'Package Name (internal, used for the file slug)' },
-    }),
-    order: fields.integer({
-      label: 'Display Order',
-      description: 'Controls sort order and the 01 / 02 / 03 badge',
-      defaultValue: 1,
-    }),
-    category: fields.select({
-      label: 'Category',
-      options: [
-        { label: 'Car Delivery', value: 'Car Delivery' },
-        { label: 'Bike Delivery', value: 'Bike Delivery' },
-      ],
-      defaultValue: 'Car Delivery',
-    }),
-    title: fields.text({
-      label: 'Package Title',
-      description: 'e.g. "Photo + Video" or "Video Only"',
-    }),
-    price: fields.integer({
-      label: 'Price (INR)',
-      description: 'Numbers only, e.g. 6000 — ₹ and comma formatting are added automatically',
-    }),
-    image: fields.image({
-      label: 'Card Background Image',
-      directory: 'public/images/packages',
-      publicPath: '/images/packages/',
-    }),
-    imageAlt: fields.text({ label: 'Image Alt Text' }),
-    features: fields.array(
-      fields.object({
-        icon: fields.select({
-          label: 'Icon',
-          options: [
-            { label: 'Camera (Photography)', value: 'camera' },
-            { label: 'Video Camera (Videography)', value: 'video' },
-            { label: 'Film Reel (Video Editing)', value: 'film' },
-            { label: 'Play Button (Edited Video)', value: 'play' },
-            { label: 'Image Stack (RAW Photos)', value: 'image' },
-          ],
-          defaultValue: 'camera',
+      label: "Pricing Packages",
+      slugField: "packageName",
+      path: "src/content/packages/*",
+      format: { data: "json" },
+      schema: {
+        packageName: fields.slug({
+          name: { label: "Package Name (internal, used for the file slug)" },
         }),
-        label: fields.text({ label: 'Feature Text' }),
-      }),
-      {
-        label: 'Features',
-        itemLabel: (props) => props.fields.label.value || 'New Feature',
-      }
-    ),
-  },
-}),
+        order: fields.integer({
+          label: "Display Order",
+          description: "Controls sort order and the 01 / 02 / 03 badge",
+          defaultValue: 1,
+        }),
+        category: fields.select({
+          label: "Category",
+          options: [
+            { label: "Car Delivery", value: "Car Delivery" },
+            { label: "Bike Delivery", value: "Bike Delivery" },
+          ],
+          defaultValue: "Car Delivery",
+        }),
+        title: fields.text({
+          label: "Package Title",
+          description: 'e.g. "Photo + Video" or "Video Only"',
+        }),
+        price: fields.integer({
+          label: "Price (INR)",
+          description:
+            "Numbers only, e.g. 6000 — ₹ and comma formatting are added automatically",
+        }),
+        image: fields.image({
+          label: "Card Background Image",
+          directory: "public/images/packages",
+          publicPath: "/images/packages/",
+        }),
+        imageAlt: fields.text({ label: "Image Alt Text" }),
+        features: fields.array(
+          fields.object({
+            icon: fields.select({
+              label: "Icon",
+              options: [
+                { label: "Camera (Photography)", value: "camera" },
+                { label: "Video Camera (Videography)", value: "video" },
+                { label: "Film Reel (Video Editing)", value: "film" },
+                { label: "Play Button (Edited Video)", value: "play" },
+                { label: "Image Stack (RAW Photos)", value: "image" },
+              ],
+              defaultValue: "camera",
+            }),
+            label: fields.text({ label: "Feature Text" }),
+          }),
+          {
+            label: "Features",
+            itemLabel: (props) => props.fields.label.value || "New Feature",
+          },
+        ),
+      },
+    }),
   },
 });

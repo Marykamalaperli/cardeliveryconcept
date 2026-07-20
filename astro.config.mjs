@@ -8,10 +8,15 @@ import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
 import cloudflare from '@astrojs/cloudflare';
 
+// `astro dev` never gets the adapter, so it runs in plain Node/Vite —
+// no workerd, no CJS "module is not defined" errors. Build/preview/deploy do.
+const isDev = process.argv.includes("dev");
+
 export default defineConfig({
   site: SITE.CANONICAL_URL,
   output: "static",
-  adapter: cloudflare(),
+  // adapter: cloudflare(),
+  adapter: isDev ? undefined : cloudflare(),
   build: {
     inlineStylesheets: "never",
   },
