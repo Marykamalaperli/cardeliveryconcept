@@ -16,12 +16,11 @@ const isDev = process.argv.includes("dev");
 
 export default defineConfig({
   site: SITE.CANONICAL_URL,
-  // output: "static",
+  output: "server",
   // adapter: cloudflare(),
-  output: isDev ? "static" : "server",
+  // output: isDev ? "static" : "server",
   adapter: isDev ? undefined : cloudflare({
     imageService: 'cloudflare',
-    // persist: { path: './.wrangler/state/v3'}
     persistState: true,
   }),
   build: {
