@@ -1,4 +1,4 @@
-name: Mirror to Old Repository
+name: Test Old Repository Access
 
 on:
   push:
@@ -6,18 +6,12 @@ on:
       - '**'
 
 jobs:
-  mirror-repo:
+  test-access:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Mirror to old repository
+      - name: Test access
         env:
           TOKEN: ${{ secrets.OLD_REPO_TOKEN }}
         run: |
-          git remote add old_target https://x-access-token:${TOKEN}@github.com/ghouse-dev/concept-photography.git
-          git push --mirror old_target
+          git ls-remote https://x-access-token:${TOKEN}@github.com/ghouse-dev/concept-photography.git
