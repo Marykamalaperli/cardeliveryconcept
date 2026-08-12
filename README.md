@@ -4,7 +4,7 @@
 
 **Features**
 
-- Astro 7.0 Ready:
+- Astro 7.1 Ready:
   - Native Font Optimization
   - Pre-configured CSP (Content Security Policy) and security headers (optimized for Cloudflare, easily adaptable for Vercel or Netlify).
     <img width="1910" height="915" alt="HTTP Observatory" src="https://github.com/user-attachments/assets/4a38f8c3-c851-4239-a0b5-73f80fe8be57" />
