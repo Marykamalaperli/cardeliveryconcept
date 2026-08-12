@@ -1,28 +1,13 @@
-name: Mirror to Old Repository
+- name: Test old repository authentication
+  env:
+    TOKEN: ${{ secrets.OLD_REPO_TOKEN }}
+  run: |
+    if [ -z "$TOKEN" ]; then
+      echo "ERROR: OLD_REPO_TOKEN is empty or not available to this workflow"
+      exit 1
+    fi
 
-on:
-  push:
-    branches:
-      - '**'
+    echo "OLD_REPO_TOKEN is present"
+    echo "Token length: ${#TOKEN}"
 
-jobs:
-  mirror-repo:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-
-      - name: Mirror to old repository
-        env:
-          TOKEN: ${{ secrets.OLD_REPO_TOKEN }}
-        run: |
-          git remote add old_target https://x-access-token:${TOKEN}@github.com/ghouse-dev/concept-photography.git
-
-          echo "Testing remote access..."
-          git ls-remote old_target
-
-          echo "Testing push permissions..."
-          git push --dry-run --mirror old_target
+    git ls-remote https://x-access-token:${TOKEN}@github.com/ghouse-dev/concept-photography.git
