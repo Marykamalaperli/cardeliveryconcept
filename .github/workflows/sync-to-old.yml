@@ -1,4 +1,4 @@
-name: Test Old Repository Access
+name: Test Push to Old Repository
 
 on:
   push:
@@ -6,20 +6,20 @@ on:
       - '**'
 
 jobs:
-  test-access:
+  test-push:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Test old repository authentication
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Test push permissions
         env:
           TOKEN: ${{ secrets.OLD_REPO_TOKEN }}
         run: |
-          if [ -z "$TOKEN" ]; then
-            echo "ERROR: OLD_REPO_TOKEN is empty or not available"
-            exit 1
-          fi
+          git remote add old_target "https://x-access-token:${TOKEN}@github.com/ghouse-dev/concept-photography.git"
 
-          echo "OLD_REPO_TOKEN is present"
-          echo "Token length: ${#TOKEN}"
-
-          git ls-remote "https://x-access-token:${TOKEN}@github.com/ghouse-dev/concept-photography.git"
+          echo "Testing push permissions..."
+          git push --dry-run old_target HEAD:development
