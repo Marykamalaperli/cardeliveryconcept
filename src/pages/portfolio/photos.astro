@@ -9,8 +9,6 @@ const photos = (await getCollection('portfolio-photos')).sort(
   (a, b) => a.data.order - b.data.order
 );
 
-console.log(`Loaded ${photos.length} portfolio photos for /portfolio/photos page.`);
-
 const canonicalUrl = new URL("/portfolio/photos", Astro.site).toString();
 const seo = await getPageSeo("portfolio-photos");
 ---

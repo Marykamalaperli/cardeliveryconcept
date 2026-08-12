@@ -28,8 +28,8 @@ export default config({
           if (typeof window !== "undefined") {
             const checkRoute = () => {
               setIsDashboard(
-                window.location.pathname === "/keystatic" ||
-                  window.location.pathname === "/keystatic/",
+                window.location.pathname === "/cdv-admin" ||
+                  window.location.pathname === "/cdv-admin/",
               );
             };
 
@@ -103,6 +103,7 @@ export default config({
     navigation: [
       "blog",
       "portfolio-photos",
+      "portfolio-videos",
       "packages",
       "pageSeo",
       "siteSettings",
@@ -326,6 +327,50 @@ export default config({
             { label: "Giant", value: "grid-giant" },
           ],
           defaultValue: "grid-small",
+        }),
+      },
+    }),
+
+    "portfolio-videos": collection({
+      label: "Portfolio Videos",
+      slugField: "internalName",
+      path: "src/content/portfolio-videos/*",
+      format: { data: "json" },
+      schema: {
+        internalName: fields.slug({
+          name: {
+            label: "Internal Name",
+            description: "Used for the file slug only — not shown on the site.",
+          },
+        }),
+        order: fields.integer({
+          label: "Display Order",
+          description: "Lower numbers appear first in the grid",
+          defaultValue: 1,
+        }),
+        youtubeId: fields.text({
+          label: "YouTube Video ID",
+          description:
+            'The ID from the video URL — e.g. the part after "v=" in youtube.com/watch?v=sW5GRxlAepQ. Case-sensitive, copy it exactly.',
+        }),
+        title: fields.text({ label: "Title" }),
+        description: fields.text({ label: "Description", multiline: true }),
+        publishedAt: fields.date({
+          label: "Published Date",
+          defaultValue: { kind: "today" },
+        }),
+        type: fields.select({
+          label: "Type",
+          options: [
+            { label: "Car Delivery", value: "Car Delivery" },
+            { label: "Bike Delivery", value: "Bike Delivery" },
+          ],
+          defaultValue: "Car Delivery",
+        }),
+        brand: fields.text({ label: "Brand (optional)" }),
+        channelTitle: fields.text({
+          label: "Channel Title",
+          defaultValue: "Concept Photography Events",
         }),
       },
     }),

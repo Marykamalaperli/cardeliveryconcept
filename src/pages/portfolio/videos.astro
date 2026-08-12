@@ -1,16 +1,20 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { portfolioVideos } from "../../lib/portfolio-videos";
+import { getCollection } from "astro:content";
+
 
 import { getPageSeo } from "../../lib/pageSeo";
-
+const canonicalUrl = new URL("/portfolio/videos", Astro.site).toString();
+const portfolioVideos = (await getCollection("portfolio-videos")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 const seo = await getPageSeo("portfolio-videos");
 ---
 
-<!-- <BaseLayout title="Portfolio | Concept Photography"> -->
- <BaseLayout
+<!-- <BaseLayout
   title={seo.seoTitle}
   description={seo.seoDescription}
+  canonicalURL={canonicalUrl}
   ogImage={seo.ogImage}
   noindex={seo.noindex}
 >
@@ -63,8 +67,64 @@ const seo = await getPageSeo("portfolio-videos");
       </div>
     </div>
   </section>
-</BaseLayout>
+</BaseLayout> -->
+<BaseLayout
+  title={seo.seoTitle}
+  description={seo.seoDescription}
+  canonicalURL={canonicalUrl}
+  ogImage={seo.ogImage}
+  noindex={seo.noindex}
+>
+  <section id="portfolio" class="portfolio-container">
+    <div class="section-container">
+      <span class="section-tag">Creative Portfolio</span>
+      <h2 class="section-title">
+        Every frame tells a story — cinematic delivery experiences captured in
+        motion.
+      </h2>
 
+      <div class="portfolio-grid">
+        {
+          portfolioVideos.map((video) => (
+            <div class="portfolio-card">
+              <div class="portfolio-card-image">
+                <lite-youtube
+                  videoid={video.data.youtubeId}
+                  videotitle={video.data.title}
+                  posterloading="lazy"
+                  class="lite-yt"
+                />
+              </div>
+
+              <div class="portfolio-card-info">
+                <div class="portfolio-card-meta">
+                  <span class="meta-tag">{video.data.type}</span>
+                  <span class="meta-brand">{video.data.brand}</span>
+                </div>
+
+                <h3 class="section-subtitle portfolio-card-title">
+                  {video.data.title}
+                </h3>
+
+                <p class="info-text line-clamp">{video.data.description}</p>
+
+                <div class="card-footer-meta">
+                  <span class="meta-channel">{video.data.channelTitle}</span>
+                  <span class="meta-date">
+                    {video.data.publishedAt.toLocaleDateString("en-IN", {
+                      year: "numeric",
+                      month: "short",
+                    })}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
 <!-- Load lite-youtube after the DOM is ready, outside the layout -->
 <script>
   import "@justinribeiro/lite-youtube";

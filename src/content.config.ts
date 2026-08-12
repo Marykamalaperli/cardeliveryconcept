@@ -38,6 +38,20 @@ const portfolioPhotos = defineCollection({
   }),
 });
 
+const portfolioVideos = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.json', base: "./src/content/portfolio-videos" }),
+  schema: z.object({
+    order: z.number().default(1),
+    youtubeId: z.string(),
+    title: z.string(),
+    description: z.string().optional(),
+    publishedAt: z.coerce.date(),
+    type: z.enum(['Car Delivery', 'Bike Delivery']).default('Car Delivery'),
+    brand: z.string().optional(),
+    channelTitle: z.string().default('Concept Photography Events'),
+  }),
+});
+
 const packages = defineCollection({
   loader: glob({ pattern: '**/[^_]*.json', base: "./src/content/packages" }),
   schema: z.object({
@@ -70,4 +84,4 @@ const pageSeo = defineCollection({
   }),
 });
 
-export const collections = { legal, packages, blog, "portfolio-photos": portfolioPhotos, pageSeo };
+export const collections = { legal, packages, blog, "portfolio-photos": portfolioPhotos, "portfolio-videos": portfolioVideos,pageSeo };
