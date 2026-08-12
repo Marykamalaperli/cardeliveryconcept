@@ -1,0 +1,21 @@
+name: Mirror to Old Repository
+
+on:
+  push:
+    branches:
+      - main  # Change to master if your default branch is master
+
+jobs:
+  mirror-repo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Fetches all history for all branches and tags
+
+      - name: Push to Old Repo
+        run: |
+          # Replace YOUR_USERNAME and YOUR_OLD_REPO with your actual details
+          git remote add old_target https://${{ secrets.OLD_REPO_TOKEN }}@://github.com
+          git push old_target main --force
