@@ -17,5 +17,5 @@ jobs:
       - name: Push to Old Repo
         run: |
           # Replace YOUR_USERNAME and YOUR_OLD_REPO with your actual details
-          git remote add old_target https://${{ secrets.OLD_REPO_TOKEN }}@://github.com
+          git remote add old_target https://${{ secrets.OLD_REPO_TOKEN }}@://github.com/ghouse-dev/concept-photography
           git push old_target main --force
