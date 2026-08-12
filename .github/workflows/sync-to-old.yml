@@ -3,20 +3,21 @@ name: Mirror to Old Repository
 on:
   push:
     branches:
-      # - main  # Change to master if your default branch is master
-      # - development
       - '**'
 
 jobs:
   mirror-repo:
     runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v5
-        with:
-          fetch-depth: 0 # Fetches all history for all branches and tags
 
-      - name: Push to Old Repo
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Mirror to old repository
+        env:
+          TOKEN: ${{ secrets.OLD_REPO_TOKEN }}
         run: |
-          git remote add old_target https://${{ secrets.OLD_REPO_TOKEN }}@://github.com/ghouse-dev/concept-photography
+          git remote add old_target https://x-access-token:${TOKEN}@github.com/ghouse-dev/concept-photography.git
           git push --mirror old_target
