@@ -1,11 +1,28 @@
-- name: Mirror to old repository
-  env:
-    TOKEN: ${{ secrets.OLD_REPO_TOKEN }}
-  run: |
-    git remote add old_target https://x-access-token:${TOKEN}@github.com/ghouse-dev/concept-photography.git
+name: Mirror to Old Repository
 
-    echo "Testing remote access..."
-    git ls-remote old_target
+on:
+  push:
+    branches:
+      - '**'
 
-    echo "Testing push permissions..."
-    git push --dry-run --mirror old_target
+jobs:
+  mirror-repo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Mirror to old repository
+        env:
+          TOKEN: ${{ secrets.OLD_REPO_TOKEN }}
+        run: |
+          git remote add old_target https://x-access-token:${TOKEN}@github.com/ghouse-dev/concept-photography.git
+
+          echo "Testing remote access..."
+          git ls-remote old_target
+
+          echo "Testing push permissions..."
+          git push --dry-run --mirror old_target
