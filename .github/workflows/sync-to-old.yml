@@ -4,21 +4,43 @@ on:
   push:
     branches:
       - development
+      # - main
 
 jobs:
-  mirror-repo:
+  mirror-development:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout development
         uses: actions/checkout@v5
         with:
+          ref: development
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Mirror to old repository
+      - name: Push development to old repository
         env:
           TOKEN: ${{ secrets.OLD_REPO_TOKEN }}
         run: |
           git remote add old_target "https://x-access-token:${TOKEN}@github.com/ghouse-dev/concept-photography.git"
-          git push --mirror old_target
+          git push old_target development:development --force
+
+  # Enable this job later when you want main to sync
+  #
+  # mirror-main:
+  #   runs-on: ubuntu-latest
+  #
+  #   steps:
+  #     - name: Checkout main
+  #       uses: actions/checkout@v5
+  #       with:
+  #         ref: main
+  #         fetch-depth: 0
+  #         persist-credentials: false
+  #
+  #     - name: Push main to old repository
+  #       env:
+  #         TOKEN: ${{ secrets.OLD_REPO_TOKEN }}
+  #       run: |
+  #         git remote add old_target "https://x-access-token:${TOKEN}@github.com/ghouse-dev/concept-photography.git"
+  #         git push old_target main:main --force
