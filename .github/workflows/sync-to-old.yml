@@ -3,7 +3,9 @@ name: Mirror to Old Repository
 on:
   push:
     branches:
-      - main  # Change to master if your default branch is master
+      # - main  # Change to master if your default branch is master
+      # - development
+      - '**'
 
 jobs:
   mirror-repo:
