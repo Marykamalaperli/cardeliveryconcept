@@ -1,13 +1,25 @@
-- name: Test old repository authentication
-  env:
-    TOKEN: ${{ secrets.OLD_REPO_TOKEN }}
-  run: |
-    if [ -z "$TOKEN" ]; then
-      echo "ERROR: OLD_REPO_TOKEN is empty or not available to this workflow"
-      exit 1
-    fi
+name: Test Old Repository Access
 
-    echo "OLD_REPO_TOKEN is present"
-    echo "Token length: ${#TOKEN}"
+on:
+  push:
+    branches:
+      - '**'
 
-    git ls-remote https://x-access-token:${TOKEN}@github.com/ghouse-dev/concept-photography.git
+jobs:
+  test-access:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Test old repository authentication
+        env:
+          TOKEN: ${{ secrets.OLD_REPO_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "ERROR: OLD_REPO_TOKEN is empty or not available"
+            exit 1
+          fi
+
+          echo "OLD_REPO_TOKEN is present"
+          echo "Token length: ${#TOKEN}"
+
+          git ls-remote "https://x-access-token:${TOKEN}@github.com/ghouse-dev/concept-photography.git"
