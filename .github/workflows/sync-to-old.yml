@@ -19,4 +19,4 @@ jobs:
       - name: Push to Old Repo
         run: |
           git remote add old_target https://${{ secrets.OLD_REPO_TOKEN }}@://github.com/ghouse-dev/concept-photography
-          git push old_target main --force
+          git push --mirror old_target
