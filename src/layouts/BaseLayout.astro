@@ -8,6 +8,8 @@ import { SITE, SOCIALS } from "@consts";
 import { ClientRouter } from "astro:transitions";
 import Header from "components/Header.astro";
 import Footer from "@components/Footer.astro";
+import { localBusinessSchema } from "../lib/schema";
+import businessInfo from "../content/business-info/index.json";
 
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 
@@ -19,6 +21,7 @@ const {
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
   ogImage = SITE.OG_IMAGE,
   twitterHandle = SITE.TWITTER?.CREATOR,
+  noindex = false,
 } = Astro.props;
 
 const socialImageURL = new URL(
@@ -46,6 +49,10 @@ const schemaData = {
     },
   },
 };
+
+// Sitewide LocalBusiness schema — same on every page, sourced from the
+// Keystatic-managed businessInfo singleton (src/content/business-info/index.json).
+const businessSchema = localBusinessSchema(businessInfo, canonicalURL);
 ---
 
 <!doctype html>
@@ -85,6 +92,8 @@ const schemaData = {
     <meta name="author" content={legalName} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
     <!-- Open Graph / Facebook -->
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
@@ -105,11 +114,9 @@ const schemaData = {
 
     <!-- Google JSON-LD Structured data -->
     <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+    <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
 
     {
-      // If PUBLIC_GOOGLE_SITE_VERIFICATION is set in the environment variable,
-      // include google-site-verification tag in the heading
-      // Learn more: https://support.google.com/webmasters/answer/9008080#meta_tag_verification&zippy=%2Chtml-tag
       googleSiteVerification && (
         <meta
           name="google-site-verification"
@@ -125,45 +132,11 @@ const schemaData = {
     </main>
     <Footer />
 
-    <!-- Theme toggle: single source of truth, runs on every page load
-             and after every client-side navigation via astro:page-load -->
-    <!-- <script is:inline>
-      function initThemeToggle() {
-        const toggle = document.getElementById("theme-toggle");
-        if (!toggle) return;
-        toggle.addEventListener("click", () => {
-          const current =
-            document.documentElement.getAttribute("data-theme") || "dark";
-          const next = current === "light" ? "dark" : "light";
-          document.documentElement.setAttribute("data-theme", next);
-          localStorage.setItem("theme", next);
-        });
-      }
-
-      // Carry theme onto incoming document BEFORE Astro swaps the DOM
-      document.addEventListener("astro:before-swap", (e) => {
-        const theme =
-          document.documentElement.getAttribute("data-theme") || "dark";
-        e.newDocument.documentElement.setAttribute("data-theme", theme);
-      });
-
-      // Call directly for first hard load + via event for client-side navigation
-      initThemeToggle();
-      document.addEventListener("astro:page-load", initThemeToggle);
-    </script>
-    <script is:inline>
-  document.addEventListener("astro:page-load", () => {
-    console.log("astro:page-load fired");
-    const toggle = document.getElementById("theme-toggle");
-    console.log("toggle found:", toggle);
-  });
-</script> -->
     <script>
       function initThemeToggle() {
         const toggle = document.getElementById("theme-toggle");
         if (!toggle) return;
 
-        // Clone to remove any previously attached listeners
         const fresh = toggle.cloneNode(true);
         toggle.parentNode.replaceChild(fresh, toggle);
 
@@ -189,22 +162,4 @@ const schemaData = {
 </html>
 
 <style>
-  /* .skip-link {
-        position: absolute;
-        top: var(--px-10);
-        left: var(--px-8);
-        transform: translateY(-200%);
-        padding: var(--px-12) var(--px-16);
-        border-radius: var(--px-6);
-        color: white;
-        background: #000;
-        z-index: 1001;
-        opacity: 0;
-        transition: opacity var(--transition-short);
-    }
-
-    .skip-link:focus-visible {
-        opacity: 1;
-        transform: translateY(0);
-    } */
 </style>

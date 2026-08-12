@@ -1,9 +1,19 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { portfolioVideos } from "../../lib/portfolio-videos";
+
+import { getPageSeo } from "../../lib/pageSeo";
+
+const seo = await getPageSeo("portfolio-videos");
 ---
 
-<BaseLayout title="Portfolio | Concept Photography">
+<!-- <BaseLayout title="Portfolio | Concept Photography"> -->
+ <BaseLayout
+  title={seo.seoTitle}
+  description={seo.seoDescription}
+  ogImage={seo.ogImage}
+  noindex={seo.noindex}
+>
   <section id="portfolio" class="portfolio-container">
     <div class="section-container">
       <span class="section-tag">Creative Portfolio</span>

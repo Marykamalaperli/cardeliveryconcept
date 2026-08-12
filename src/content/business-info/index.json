@@ -1,0 +1,35 @@
+{
+  "name": "Concept Photography",
+  "legalName": "CONCEPT PHOTOGRAPHY",
+  "logoUrl": "https://media.cardeliveryvideos.com/blog/logo.png",
+  "phone": "+91 7288877718",
+  "email": "conceptphotography07@gmail.com",
+  "streetAddress": "Concept Photography, Sangeet Nagar Colony, Kukatpally Pillar Number 833",
+  "city": "Hyderabad",
+  "state": "Telangana",
+  "postalCode": "500072",
+  "country": "IN",
+  "latitude": 17.385044,
+  "longitude": 78.486671,
+  "openingHours": [
+    {
+      "days": "Mo-Sa",
+      "opens": "09:00",
+      "closes": "20:00"
+    }
+  ],
+  "socialLinks": [
+    {
+      "platform": "instagram",
+      "url": "https://www.instagram.com/cardeliveryvideoshyderabad/"
+    },
+    {
+      "platform": "facebook",
+      "url": "https://www.facebook.com/profile.php?id=61566719971837"
+    },
+    {
+      "platform": "youtube",
+      "url": "https://youtube.com/playlist?list=PLLKJq4W6GdyVdhm4xj8A_2Q7s8NWDNzby&si=58gqg5i08vuHV6Xf"
+    }
+  ]
+}

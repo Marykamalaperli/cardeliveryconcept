@@ -1,28 +1,35 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { portfolioPhotos } from "../../lib/portfolio-photos";
+import { getCollection } from "astro:content";
+import StructuredData from "../../components/StructuredData.astro";
+import { gallerySchema } from "../../lib/schema";
+import { getPageSeo } from "../../lib/pageSeo";
+
+const photos = (await getCollection('portfolio-photos')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+console.log(`Loaded ${photos.length} portfolio photos for /portfolio/photos page.`);
+
+const canonicalUrl = new URL("/portfolio/photos", Astro.site).toString();
+const seo = await getPageSeo("portfolio-photos");
 ---
 
 <!--
-  NOTE ON THEME VARIABLES
-  ───────────────────────
-  Confirmed from portfolio.astro (already working in both themes):
-    --color-primary, --color-text-primary, --color-text-secondary,
-    --radius-md, --text-xs/sm/xl, --px-*
-
-  Not yet confirmed (I don't have your BaseLayout/global CSS), so these
-  are best-guess names with a hex fallback matching the old hardcoded
-  look, via var(--name, #fallback):
-    --color-bg              (page background)
-    --color-surface         (card / dialog-frame background)
-    --color-border          (card border)
-    --color-border-hover    (card border on hover)
-
-  If your global stylesheet uses different names for these four,
-  find/replace them below — everything else will already be correct.
+  Same bento grid + lightbox as before — only the data source changed
+  (Keystatic collection instead of the static portfolioPhotos array).
+  Layout/styling intentionally NOT shared with the blog pages.
 -->
-  
-<BaseLayout title="Gallery | Concept Photography">
+
+<BaseLayout
+  title={seo.seoTitle}
+  description={seo.seoDescription}
+  canonicalURL={canonicalUrl}
+  ogImage={seo.ogImage}
+  noindex={seo.noindex}
+>
+  <StructuredData schema={gallerySchema(photos, canonicalUrl)} />
+
   <section id="gallery" class="gallery-section">
     <div class="section-container">
       <span class="section-tag">Creative Portfolio</span>
@@ -33,19 +40,21 @@ import { portfolioPhotos } from "../../lib/portfolio-photos";
 
       <div class="bento-gallery-grid">
         {
-          portfolioPhotos.map((photo, index) => (
+          photos.map((photo, index) => (
             <button
-              class={`gallery-item-card ${photo.gridClass} gallery-trigger`}
+              class={`gallery-item-card ${photo.data.gridClass} gallery-trigger`}
               data-index={index}
-              data-src={photo.imageUrl}
-              data-title={photo.title}
-              aria-label={`View ${photo.title}`}
+              data-src={photo.data.image}
+              data-title={photo.data.altText || ""}
+              aria-label={`View ${photo.data.altText || "photo"}`}
             >
               <div class="image-wrapper">
-                <img src={photo.imageUrl} alt={photo.title} loading="lazy" />
-                <div class="card-caption-overlay">
-                  <span class="card-title-text">{photo.title}</span>
-                </div>
+                <img src={photo.data.image} alt={photo.data.altText || ""} loading="lazy" />
+                {photo.data.altText && (
+                  <div class="card-caption-overlay">
+                    <span class="card-title-text">{photo.data.altText}</span>
+                  </div>
+                )}
               </div>
             </button>
           ))
@@ -168,10 +177,6 @@ import { portfolioPhotos } from "../../lib/portfolio-photos";
 
 <style>
   /* ─── HEADER SPACING ───────────────────────────────────── */
-  /* Same padding rhythm as portfolio.astro's .section-container.
-     .section-tag / .section-title themselves come from the global
-     stylesheet, so their typography and theme colors already match
-     the video page automatically. */
   .section-container {
     padding: var(--px-96) var(--px-64);
   }
@@ -277,9 +282,6 @@ import { portfolioPhotos } from "../../lib/portfolio-photos";
   }
 
   /* ─── LIGHTBOX ─────────────────────────────────────────── */
-  /* The lightbox is intentionally near-black regardless of site theme —
-     it's a photo-viewing surface, same convention most galleries use.
-     Text inside it uses theme variables so it still reads correctly. */
   .lightbox-modal {
     background: transparent;
     border: none;
