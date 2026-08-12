@@ -1,50 +1,60 @@
 ---
 import { Image } from "astro:assets";
+import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getAllBlogPosts, getPostBySlug, thumbnailMap } from "../../lib/cms";
+import StructuredData from "../../components/StructuredData.astro";
+import { articleSchema } from "../../lib/schema";
+import siteSettings from "../../content/site-settings/index.json";
 
 export async function getStaticPaths() {
-  const posts = await getAllBlogPosts();
+  const posts = await getCollection("blog");
   return posts.map((post) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
+    props: { post },
   }));
 }
 
-const { slug } = Astro.params;
-const post = await getPostBySlug(slug!);
+const { post } = Astro.props;
+const { Content } = await render(post);
 
-if (!post) {
-  return Astro.redirect("/404");
-}
-
-const resolvedThumbnail = thumbnailMap[post.thumbnail] ?? carDelivery;
-
+const pageTitle = post.data.seoTitle || post.data.title;
+const pageDescription = post.data.seoDescription || post.data.description;
+const canonicalUrl = new URL(`/blog/${post.id}`, Astro.site).toString();
 ---
 
-<BaseLayout title={`${post.title} | Concept Photography`}>
+<BaseLayout
+  title={`${pageTitle}`}
+  description={pageDescription}
+  canonicalURL={canonicalUrl}
+  ogImage={post.data.heroImage || siteSettings.defaultOgImage}
+  >
+  <StructuredData schema={articleSchema(post, canonicalUrl)} />
+
   <section id="blog-detail-article" class="article-section">
     <div class="section-container article-wrapper">
 
       <header class="article-header">
         <div class="article-meta-group">
-          <span class="section-tag">{post.meta.category}</span>
-          <span class="article-date">{post.meta.date}</span>
+          <span class="section-tag">{post.data.category}</span>
+          <span class="article-date">
+            {post.data.date.toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })}
+          </span>
         </div>
 
-        <h1 class="section-title article-main-title">{post.title}</h1>
+        <h1 class="section-title article-main-title">{post.data.title}</h1>
 
         <div class="article-audience-bar">
           <p class="info-text">
-            Strategic Focus: <span class="audience-highlight">{post.meta.audience}</span>
+            Strategic Focus: <span class="audience-highlight">{post.data.audience}</span>
           </p>
-          <span class="brand-badge">{post.meta.brand}</span>
+          <span class="brand-badge">Concept Photography</span>
         </div>
       </header>
 
       <div class="article-hero-image">
         <Image
-          src={resolvedThumbnail}
-          alt={post.title}
+          src={post.data.heroImage}
+          alt={post.data.heroImageAlt || post.data.title}
           width={1200}
           height={675}
           format="webp"
@@ -53,7 +63,9 @@ const resolvedThumbnail = thumbnailMap[post.thumbnail] ?? carDelivery;
         />
       </div>
 
-      <div class="article-content-render" set:html={post.content} />
+      <div class="article-content-render">
+        <Content />
+      </div>
 
       <footer class="article-footer">
         <a href="/blog" class="view-details">
@@ -149,7 +161,6 @@ const resolvedThumbnail = thumbnailMap[post.thumbnail] ?? carDelivery;
   }
 
   .article-content-render h2 {
-    /* color: var(--white, #ffffff); */
     color: var(--color-text-secondary);
     font-size: var(--font-size-md, 1.5rem);
     font-weight: 700;
@@ -181,35 +192,152 @@ const resolvedThumbnail = thumbnailMap[post.thumbnail] ?? carDelivery;
   }
 
   .article-content-render ul li {
-  padding-left: 1.25rem;
-  position: relative;
-  color: var(--zinc-400, #a1a1aa);
-  font-size: var(--font-size-sm, 0.95rem);
-  line-height: 1.7;
-  font-weight: 300;
-}
+    padding-left: 1.25rem;
+    position: relative;
+    color: var(--zinc-400, #a1a1aa);
+    font-size: var(--font-size-sm, 0.95rem);
+    line-height: 1.7;
+    font-weight: 300;
+  }
 
-.article-content-render ul li::before {
-  content: "•";
-  color: var(--color-primary);
-  font-size: 1.1rem;
-  line-height: 1.7;
-  position: absolute;
-  left: 0;
-  top: 0;
-}
+  .article-content-render ul li::before {
+    content: "•";
+    color: var(--color-primary);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
 
-.article-content-render ul li strong {
-  display: block;
-  font-weight: 600;
-  color: #ffffff;
-  line-height: 1.5;
-  margin-bottom: 3px;
-}
+  .article-content-render ul li strong {
+    display: block;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.5;
+    margin-bottom: 3px;
+  }
 
-html[data-theme="light"] .article-content-render ul li strong {
-  color: #111111;
-}
+  html[data-theme="light"] .article-content-render ul li strong {
+    color: #111111;
+  }
+
+  /* ─── EXTENDED COVERAGE ────────────────────────────────────────
+     The 3 existing posts only use h2 / p / ul / strong, so that's
+     all the original CSS styled. These fill the same visual language
+     forward for anything a future post is likely to use in Keystatic's
+     MDX editor: h3, ordered lists, links, inline images, blockquotes,
+     and inline code. */
+
+  .article-content-render h3 {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm, 1.15rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-top: var(--px-32);
+    margin-bottom: var(--px-12);
+  }
+
+  .article-content-render a {
+    color: var(--color-primary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-primary);
+    transition: color var(--transition-short, 0.2s), border-color var(--transition-short, 0.2s);
+  }
+
+  .article-content-render a:hover {
+    color: var(--color-secondary, var(--color-primary));
+    border-color: var(--color-secondary, var(--color-primary));
+  }
+
+  .article-content-render ol {
+    list-style: none;
+    counter-reset: article-ol;
+    padding: 0;
+    margin: 0 0 var(--px-24) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--px-20);
+  }
+
+  .article-content-render ol li {
+    counter-increment: article-ol;
+    padding-left: 1.75rem;
+    position: relative;
+    color: var(--zinc-400, #a1a1aa);
+    font-size: var(--font-size-sm, 0.95rem);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .article-content-render ol li::before {
+    content: counter(article-ol) ".";
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  .article-content-render ol li strong {
+    display: block;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.5;
+    margin-bottom: 3px;
+  }
+
+  html[data-theme="light"] .article-content-render ol li strong {
+    color: #111111;
+  }
+
+  .article-content-render img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius-md, 8px);
+    margin: var(--px-32) 0;
+    display: block;
+  }
+
+  .article-content-render blockquote {
+    border-left: 3px solid var(--color-primary);
+    padding: var(--px-16) var(--px-24);
+    margin: 0 0 var(--px-24) 0;
+    background-color: var(--zinc-900, #18181b);
+    border-radius: 0 var(--border-radius-sm, 4px) var(--border-radius-sm, 4px) 0;
+  }
+
+  .article-content-render blockquote p {
+    color: var(--zinc-300, #d4d4d8);
+    font-style: italic;
+    margin-bottom: 0;
+  }
+
+  .article-content-render code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    color: var(--color-primary);
+    background-color: var(--zinc-900, #18181b);
+    padding: 0.15em 0.4em;
+    border-radius: 3px;
+  }
+
+  .article-content-render pre {
+    background-color: var(--zinc-900, #18181b);
+    border: 1px solid var(--zinc-800, #27272a);
+    border-radius: var(--border-radius-sm, 4px);
+    padding: var(--px-16);
+    overflow-x: auto;
+    margin-bottom: var(--px-24);
+  }
+
+  .article-content-render pre code {
+    background: none;
+    padding: 0;
+    color: var(--zinc-300, #d4d4d8);
+  }
 
   .article-footer {
     margin-top: var(--px-64);

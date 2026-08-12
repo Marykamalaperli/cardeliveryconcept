@@ -4,11 +4,26 @@ import { SITE } from "./src/consts";
 
 import sitemap from "@astrojs/sitemap";
 import favicons from "astro-favicons";
+import react from '@astrojs/react';
+import keystatic from '@keystatic/astro';
+import cloudflare from '@astrojs/cloudflare';
+
+import mdx from "@astrojs/mdx";
+
+// `astro dev` never gets the adapter, so it runs in plain Node/Vite —
+// no workerd, no CJS "module is not defined" errors. Build/preview/deploy do.
+const isDev = process.argv.includes("dev");
 
 export default defineConfig({
   site: SITE.CANONICAL_URL,
-  output: "static",
-
+  // output: "static",
+  // adapter: cloudflare(),
+  output: isDev ? "static" : "server",
+  adapter: isDev ? undefined : cloudflare({
+    imageService: 'cloudflare',
+    // persist: { path: './.wrangler/state/v3'}
+    persistState: true,
+  }),
   build: {
     inlineStylesheets: "never",
   },
@@ -18,6 +33,7 @@ export default defineConfig({
       { protocol: 'https', hostname: 'images.unsplash.com' },
       { protocol: 'https', hostname: 'placehold.co' },
       { protocol: 'https', hostname: 'dummyimage.com' },
+      { protocol: 'https', hostname: 'www.cardeliveryvideos.com' },
     ],
   },
 
@@ -39,7 +55,7 @@ export default defineConfig({
     },
   ],
 
-  integrations: [sitemap(), favicons()],
+  integrations: [sitemap(), favicons(), react(), keystatic(), mdx()],
 
   // CSP removed from here — Astro auto-injects sha256 hashes which cause
   // unsafe-inline to be silently ignored by browsers (CSP spec §8.2).

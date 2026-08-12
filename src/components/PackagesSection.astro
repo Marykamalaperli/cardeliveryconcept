@@ -1,5 +1,5 @@
 ---
-// Packages data — structured for future API replacement
+import { getCollection } from 'astro:content';
 
 const WHATSAPP_NUMBER = "917288877718"; // no + or spaces
 
@@ -10,54 +10,20 @@ function buildWhatsAppLink(pkg: { category: string; title: string; price: string
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-const packages = [
-  {
-    id: 1,
-    number: "01",
-    category: "Car Delivery",
-    title: "Photo + Video",
-    price: "₹6,000",
-    image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80",
-    imageAlt: "Luxury car at showroom delivery",
-    features: [
-      { icon: "camera", label: "Photography" },
-      { icon: "video", label: "Videography" },
-      { icon: "film", label: "Video Editing" },
-      { icon: "play", label: "Edited Video — 1 Min to 1 Min 30 Sec" },
-      { icon: "image", label: "All RAW Photos" },
-    ],
-  },
-  {
-    id: 2,
-    number: "02",
-    category: "Car Delivery",
-    title: "Video Only",
-    price: "₹5,000",
-    image: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=800&q=80",
-    imageAlt: "Car delivery cinematic video shoot",
-    features: [
-      { icon: "video", label: "Videography" },
-      { icon: "film", label: "Video Editing" },
-      { icon: "play", label: "Edited Video — 1 Min to 1 Min 30 Sec" },
-    ],
-  },
-  {
-    id: 3,
-    number: "03",
-    category: "Bike Delivery",
-    title: "Photo + Video",
-    price: "₹5,000",
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
-    imageAlt: "Bike delivery photography shoot",
-    features: [
-      { icon: "camera", label: "Photography" },
-      { icon: "video", label: "Videography" },
-      { icon: "film", label: "Video Editing" },
-      { icon: "play", label: "Edited Video — 1 Min to 1 Min 30 Sec" },
-      { icon: "image", label: "All RAW Photos" },
-    ],
-  },
-];
+const rawPackages = await getCollection('packages');
+
+const packages = rawPackages
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => ({
+    id: entry.id,
+    number: String(entry.data.order).padStart(2, '0'),
+    category: entry.data.category,
+    title: entry.data.title,
+    price: `₹${entry.data.price.toLocaleString('en-IN')}`,
+    image: entry.data.image,
+    imageAlt: entry.data.imageAlt || `${entry.data.category} - ${entry.data.title}`,
+    features: entry.data.features,
+  }));
 
 const iconPaths: Record<string, string> = {
   camera: "M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",

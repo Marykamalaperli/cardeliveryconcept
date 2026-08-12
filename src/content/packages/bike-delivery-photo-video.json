@@ -1,0 +1,31 @@
+{
+  "packageName": "Bike Delivery - Photo + Video",
+  "order": 3,
+  "category": "Bike Delivery",
+  "title": "Photo + Video",
+  "price": 5000,
+  "image": "/images/packages/bike-delivery-photo-video/image.jpg",
+  "imageAlt": "bike-delivery-photo+video-package",
+  "features": [
+    {
+      "icon": "camera",
+      "label": "Photography"
+    },
+    {
+      "icon": "video",
+      "label": "Videography"
+    },
+    {
+      "icon": "film",
+      "label": "Video Editing"
+    },
+    {
+      "icon": "play",
+      "label": "Edited Video — 1 Min to 1 Min 30 Sec"
+    },
+    {
+      "icon": "image",
+      "label": "All RAW Photos"
+    }
+  ]
+}

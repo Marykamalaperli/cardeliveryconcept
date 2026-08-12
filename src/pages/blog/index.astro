@@ -1,77 +1,74 @@
 ---
 import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getAllBlogPosts, thumbnailMap } from "../../lib/cms";
 
-// Core static local asset allocations
-import carDelivery from "../../assets/images/blog/car-delivery-photography.jpg";
+import { getPageSeo } from "../../lib/pageSeo";
 
-const posts = await getAllBlogPosts();
-
-// Fallback image asset allocation if map lookup returns undefined
-const defaultFallbackImage = carDelivery;
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const seo = await getPageSeo("blog-index");
 ---
 
-<BaseLayout title="Recent Showcases & Insights | Concept Photography">
+<BaseLayout
+  title={seo.seoTitle}
+  description={seo.seoDescription}
+  ogImage={seo.ogImage}
+  noindex={seo.noindex}
+>
   <section id="blog-portfolio" class="portfolio">
     <div class="section-container">
-
       <span class="section-tag">Creative Journal</span>
-      <h2 class="section-title">From delivery shoots to cinematic captures — stories that go beyond the frame.</h2>
+      <h2 class="section-title">
+        From delivery shoots to cinematic captures — stories that go beyond the
+        frame.
+      </h2>
 
       <div class="blog-grid">
         {
-          posts.map((post) => {
-            // Defensive lookup engine check
-            const resolvedThumbnail = thumbnailMap[post.thumbnail] || defaultFallbackImage;
-            
-            return (
-              <a href={`/blog/${post.slug}`} class="blog-card">
-                <div class="blog-card-image">
-                  <Image
-                    src={resolvedThumbnail}
-                    alt={post.title}
-                    width={600}
-                    height={375}
-                    format="webp"
-                    quality="high"
-                    class="image active"
-                    loading="lazy"
-                  />
+          posts.map((post) => (
+            <a href={`/blog/${post.id}`} class="blog-card">
+              <div class="blog-card-image">
+                <Image
+                  src={post.data.heroImage}
+                  alt={post.data.heroImageAlt || post.data.title}
+                  width={600}
+                  height={375}
+                  format="webp"
+                  quality="high"
+                  class="image active"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="blog-card-info">
+                <div class="blog-card-meta">
+                  <span class="meta-tag">
+                    {post.data.audience || "Showroom"}
+                  </span>
+                  <span class="meta-brand">Concept Photography</span>
                 </div>
 
-                <div class="blog-card-info">
-                  <div class="blog-card-meta">
-                    <span class="meta-tag">{post.meta?.audience || "Showroom"}</span>
-                    <span class="meta-brand">{post.meta?.brand || "Premium"}</span>
-                  </div>
+                <h3 class="section-subtitle blog-card-title">
+                  {post.data.title}
+                </h3>
 
-                  <h3 class="section-subtitle blog-card-title">
-                    {post.title}
-                  </h3>
+                <p class="info-text line-clamp">{post.data.description}</p>
 
-                  <p class="info-text line-clamp">
-                    {post.description}
-                  </p>
-
-                  <div class="view-details">
-                    {/* <a hre=""></a> */}
-                    <span class="btn--secondary">Read Article</span>
-                  </div>
+                <div class="view-details">
+                  <span class="btn--secondary">Read Article</span>
                 </div>
-              </a>
-            );
-          })
+              </div>
+            </a>
+          ))
         }
       </div>
-
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  /* Global system variable spacing corrections to maximize premium presentation look */
-
   .section-container {
     padding: var(--px-96) var(--px-64);
   }
@@ -105,8 +102,7 @@ const defaultFallbackImage = carDelivery;
     width: 100%;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border-radius: var(--radius-md, 8px); /* Updated template key string to match variables.css */
-    /* background-color: var(--color-surface, #0c0c0c); */
+    border-radius: var(--radius-md, 8px);
     border: 1px solid var(--color-border, rgba(242, 227, 7, 0.15));
   }
 
@@ -118,7 +114,9 @@ const defaultFallbackImage = carDelivery;
     height: 100%;
     object-fit: cover;
     opacity: 0.85;
-    transition: transform var(--transition-long, 0.3s ease), opacity var(--transition-short, 0.2s);
+    transition:
+      transform var(--transition-long, 0.3s ease),
+      opacity var(--transition-short, 0.2s);
   }
 
   .blog-card:hover .image {
@@ -185,7 +183,9 @@ const defaultFallbackImage = carDelivery;
   .btn--secondary {
     border-bottom: 2px solid var(--color-primary);
     padding-bottom: var(--px-4);
-    transition: color var(--transition-short), border-color var(--transition-short);
+    transition:
+      color var(--transition-short),
+      border-color var(--transition-short);
   }
 
   .blog-card:hover .btn--secondary {

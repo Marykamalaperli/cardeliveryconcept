@@ -1,22 +1,30 @@
 ---
-import BaseLayout from '@layouts/BaseLayout.astro';
-import HeroSection from '@components/HeroSection.astro';
-import AboutSection from '@components/AboutSection.astro';
-import PackagesSection from '@components/PackagesSection.astro';
-import HowItWorksSection from '@components/HowItWorksSection.astro';
-import PortfolioSection from '@components/PortfolioSection.astro';
+import BaseLayout from "@layouts/BaseLayout.astro";
+import HeroSection from "@components/HeroSection.astro";
+import AboutSection from "@components/AboutSection.astro";
+import PackagesSection from "@components/PackagesSection.astro";
+import HowItWorksSection from "@components/HowItWorksSection.astro";
+import PortfolioSection from "@components/PortfolioSection.astro";
 // import TestimonialsSection from '@components/TestimonialsSection.astro';
-import ContactUsSection from '@components/ContactUsSection.astro';
-import FAQ from '@components/FAQ.astro';
-// import Blog from './blog.astro';
+import ContactUsSection from "@components/ContactUsSection.astro";
+import FAQ from "@components/FAQ.astro";
+import { getPageSeo } from "../lib/pageSeo";
+const canonicalUrl = new URL("/home", Astro.site).toString();
+const seo = await getPageSeo("home");
 ---
 
-<BaseLayout>
+<BaseLayout
+  title={seo.seoTitle}
+  description={seo.seoDescription}
+  canonicalURL={canonicalUrl}
+  ogImage={seo.ogImage}
+  noindex={seo.noindex}
+>
   <HeroSection />
   <AboutSection />
-  <PortfolioSection />
+  <!-- <PortfolioSection /> -->
   <!-- our services -->
-   <PackagesSection />
+  <PackagesSection />
   <HowItWorksSection />
   <FAQ />
   <!-- <TestimonialsSection /> -->
