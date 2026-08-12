@@ -3,7 +3,7 @@ name: Mirror to Old Repository
 on:
   push:
     branches:
-      - '**'
+      - development
 
 jobs:
   mirror-repo:
