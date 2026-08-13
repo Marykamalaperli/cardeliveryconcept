@@ -1,6 +1,7 @@
 # build output
 dist/
 src/generated/
+.wrangler/
 
 # generated types
 .astro/

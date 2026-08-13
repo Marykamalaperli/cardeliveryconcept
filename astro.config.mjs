@@ -16,9 +16,10 @@ const isDev = process.argv.includes("dev");
 
 export default defineConfig({
   site: SITE.CANONICAL_URL,
-  output: "server",
-  adapter: cloudflare(),
-  // output: isDev ? "static" : "server",
+  // output: "server",
+  // adapter: cloudflare(),
+  output: isDev ? "static" : "server",
+  adapter: isDev ? undefined : cloudflare(),
   // adapter: isDev ? undefined : cloudflare({
   //   imageService: 'cloudflare',
   //   persistState: true,

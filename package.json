@@ -28,6 +28,6 @@
     "swiper": "^11.2.10"
   },
   "devDependencies": {
-    "wrangler": "^4.112.0"
+    "wrangler": "^4.121.0"
   }
 }
