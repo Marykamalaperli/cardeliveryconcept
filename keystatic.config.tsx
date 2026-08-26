@@ -8,7 +8,9 @@ export default config({
   // TEMPORARY FOR LOCAL TESTING: Force GitHub mode to see the login screen
   storage: {
     kind: 'github',
-    repo: 'ghouse-dev/concept-photography',
+    // repo: 'ghouse-dev/concept-photography',
+    // repo: (import.meta.env.PUBLIC_KEYSTATIC_GITHUB_REPO || '') as string,
+    repo: 'cardeliveryvideos/website-astro',
     clientId: (import.meta.env.PUBLIC_KEYSTATIC_GITHUB_CLIENT_ID || '') as string
   },
   // storage: { kind: 'cloud' },
