@@ -28,8 +28,8 @@ export default config({
           if (typeof window !== "undefined") {
             const checkRoute = () => {
               setIsDashboard(
-                window.location.pathname === "/cdv-admin" ||
-                  window.location.pathname === "/cdv-admin/",
+                window.location.pathname === "/keystatic" ||
+                  window.location.pathname === "/keystatic/",
               );
             };
 
@@ -199,46 +199,6 @@ export default config({
         ),
       },
     }),
-
-    // businessInfo: singleton({
-    //   label: "Business Info (Schema Markup)",
-    //   path: "src/content/business-info/index",
-    //   format: { data: "json" },
-    //   schema: {
-    //     name: fields.text({ label: "Business Name" }),
-    //     logoUrl: fields.url({ label: "Logo Image URL" }),
-    //     phone: fields.text({ label: "Phone Number" }),
-    //     email: fields.text({ label: "Contact Email" }),
-    //     streetAddress: fields.text({ label: "Street Address" }),
-    //     city: fields.text({ label: "City" }),
-    //     state: fields.text({ label: "State" }),
-    //     postalCode: fields.text({ label: "Postal Code" }),
-    //     country: fields.text({ label: "Country", defaultValue: "IN" }),
-    //     latitude: fields.number({ label: "Latitude" }),
-    //     longitude: fields.number({ label: "Longitude" }),
-    //     openingHours: fields.array(
-    //       fields.object({
-    //         days: fields.text({ label: "Days", description: 'e.g. "Mo-Sa"' }),
-    //         opens: fields.text({
-    //           label: "Opens (24h)",
-    //           description: 'e.g. "09:00"',
-    //         }),
-    //         closes: fields.text({
-    //           label: "Closes (24h)",
-    //           description: 'e.g. "20:00"',
-    //         }),
-    //       }),
-    //       {
-    //         label: "Opening Hours",
-    //         itemLabel: (props) => props.fields.days.value || "Hours",
-    //       },
-    //     ),
-    //     sameAs: fields.array(fields.url({ label: "Profile URL" }), {
-    //       label: "Social Profiles",
-    //       itemLabel: (props) => props.value || "URL",
-    //     }),
-    //   },
-    // }),
   },
 
   collections: {

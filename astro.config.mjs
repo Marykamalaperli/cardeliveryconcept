@@ -4,9 +4,9 @@ import { SITE } from "./src/consts";
 
 import sitemap from "@astrojs/sitemap";
 import favicons from "astro-favicons";
-import react from '@astrojs/react';
-import keystatic from '@keystatic/astro';
-import cloudflare from '@astrojs/cloudflare';
+import react from "@astrojs/react";
+import keystatic from "@keystatic/astro";
+import cloudflare from "@astrojs/cloudflare";
 
 import mdx from "@astrojs/mdx";
 
@@ -16,10 +16,13 @@ const isDev = process.argv.includes("dev");
 
 export default defineConfig({
   site: SITE.CANONICAL_URL,
-  // output: "server",
+  output: "server",
   // adapter: cloudflare(),
-  output: isDev ? "static" : "server",
-  adapter: isDev ? undefined : cloudflare(),
+  // output: isDev ? "static" : "server",
+  // adapter: isDev ? undefined : cloudflare(),
+  adapter: cloudflare({
+    mode: "standalone", // Required for deploying as a Cloudflare Worker
+  }),
   // adapter: isDev ? undefined : cloudflare({
   //   imageService: 'cloudflare',
   //   persistState: true,
@@ -30,10 +33,10 @@ export default defineConfig({
 
   image: {
     remotePatterns: [
-      { protocol: 'https', hostname: 'images.unsplash.com' },
-      { protocol: 'https', hostname: 'placehold.co' },
-      { protocol: 'https', hostname: 'dummyimage.com' },
-      { protocol: 'https', hostname: 'www.cardeliveryvideos.com' },
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "placehold.co" },
+      { protocol: "https", hostname: "dummyimage.com" },
+      { protocol: "https", hostname: "www.cardeliveryvideos.com" },
     ],
   },
 

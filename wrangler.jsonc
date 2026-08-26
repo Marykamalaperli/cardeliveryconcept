@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "your-astro-worker",
+  "compatibility_date": "2026-08-26",
+  
+  // Astro server entrypoint compiled for Cloudflare Workers
+  "main": "./dist/server/entry.mjs", 
+  
+  // Point directly to Astro's client-side built assets
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS"
+  }
+}
