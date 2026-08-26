@@ -1,5 +1,5 @@
 // keystatic.config.ts
-import { CustomNavbarBrand } from "@components/keystatic/CustomNavbarBrand";
+// import { CustomNavbarBrand } from "@components/keystatic/CustomNavbarBrand";
 import { config, fields, collection, singleton } from "@keystatic/core";
 import React, { useState, useEffect } from "react";
 
