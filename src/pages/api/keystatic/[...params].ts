@@ -1,4 +1,4 @@
-// src/pages/api/keystatic/[...params].ts
+// src/pages/api/keystatic/[...params].ts //
 import type { APIRoute } from 'astro';
 import { makeGenericAPIRouteHandler } from '@keystatic/core/api/generic';
 import keystaticConfig from '../../../../keystatic.config';
