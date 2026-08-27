@@ -5,12 +5,15 @@ on:
     branches:
       - main
       - development
+    paths-ignore:
+      - 'src/content/**'
+      - 'public/images/packages/**'
+  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    
-    # --- THIS TELLS GITHUB TO UNLOCK ENVIRONMENT SECRETS ---
+
     environment:
       name: ${{ github.ref == 'refs/heads/main' && 'production' || 'development' }}
 
@@ -32,14 +35,12 @@ jobs:
       - name: Install Dependencies
         run: pnpm install
 
-      # --- PRODUCTION DEPLOYMENT ---
       - name: Deploy to Production
         if: github.ref == 'refs/heads/main'
         run: pnpm run deploy:prod
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
-      # --- DEVELOPMENT DEPLOYMENT ---
       - name: Deploy to Development
         if: github.ref == 'refs/heads/development'
         run: pnpm run deploy:dev
