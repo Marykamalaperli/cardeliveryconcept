@@ -3,8 +3,8 @@ name: Deploy Astro Worker to Cloudflare
 on:
   push:
     branches:
-      - main       # Triggers production deployment on push to main
-      - development    # Triggers development deployment on push to development
+      - main
+      - development
 
 jobs:
   deploy:
@@ -13,35 +13,28 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: latest
-
-      - name: Set up Node.js
+      - name: Set up Node.js & Corepack
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: 'pnpm'
 
+      - name: Enable Corepack & Prepare pnpm
+        run: corepack enable
+
       - name: Install Dependencies
         run: pnpm install
-
-      - name: Build Astro Project
-        run: pnpm run build
 
       # --- PRODUCTION DEPLOYMENT ---
       - name: Deploy to Production
         if: github.ref == 'refs/heads/main'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          command: deploy -c prod.jsonc
+        run: pnpm run deploy:prod
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
       # --- DEVELOPMENT DEPLOYMENT ---
       - name: Deploy to Development
         if: github.ref == 'refs/heads/development'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          command: deploy -c dev.jsonc
+        run: pnpm run deploy:dev
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

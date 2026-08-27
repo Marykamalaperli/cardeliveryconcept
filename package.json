@@ -2,10 +2,12 @@
   "name": "concept-photography",
   "type": "module",
   "version": "0.0.1",
+  "packageManager": "pnpm@11.12.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "deploy": "pnpm build"
+    "deploy:dev": "pnpm run build && wrangler deploy -c dev.jsonc",
+    "deploy:prod": "pnpm run build && wrangler deploy -c prod.jsonc"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.2.1",
