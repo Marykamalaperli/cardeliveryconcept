@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "deploy:dev": "pnpm run build && wrangler deploy -c dev.jsonc",
-    "deploy:prod": "pnpm run build && wrangler deploy -c prod.jsonc"
+    "deploy:dev": "pnpm run build && wrangler deploy -c wrangler.dev.jsonc",
+    "deploy:prod": "pnpm run build && wrangler deploy -c wrangler.prod.jsonc"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.2.1",
