@@ -1,7 +1,7 @@
 {
-  "name": "concept-photography-dev",
+  "name": "cardeliveryvideos-dev",
   "compatibility_date": "2026-08-26",
-  "compatibility_flags": [],
+  "compatibility_flags": ["nodejs_compat"],
   "main": "./dist/server/entry.mjs",
   "no_bundle": true,
   "rules": [
@@ -19,5 +19,8 @@
   },
   "observability": {
     "enabled": true
+  },
+  "vars": {
+    "PUBLIC_KEYSTATIC_GITHUB_APP_SLUG": "cardeliveryvideos-keystatic-dev"
   }
 }

@@ -19,10 +19,10 @@ export default defineConfig({
   output: "server",
   // adapter: cloudflare(),
   // output: isDev ? "static" : "server",
-  // adapter: isDev ? undefined : cloudflare(),
-  adapter: cloudflare({
-    mode: "standalone", // Required for deploying as a Cloudflare Worker
-  }),
+  adapter: isDev ? undefined : cloudflare(),
+  // adapter: cloudflare({
+  //   mode: "standalone", // Required for deploying as a Cloudflare Worker
+  // }),
   // adapter: isDev ? undefined : cloudflare({
   //   imageService: 'cloudflare',
   //   persistState: true,

@@ -6,6 +6,8 @@ import StructuredData from "../../components/StructuredData.astro";
 import { articleSchema } from "../../lib/schema";
 import siteSettings from "../../content/site-settings/index.json";
 
+export const prerender = true;
+
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
   return posts.map((post) => ({
