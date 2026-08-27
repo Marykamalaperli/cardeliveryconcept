@@ -21,7 +21,7 @@
   "socialLinks": [
     {
       "platform": "instagram",
-      "url": "https://www.instagram.com/cardeliveryvideoshyderabad/"
+      "url": "https://test"
     },
     {
       "platform": "facebook",
@@ -30,6 +30,10 @@
     {
       "platform": "youtube",
       "url": "https://youtube.com/playlist?list=PLLKJq4W6GdyVdhm4xj8A_2Q7s8NWDNzby&si=58gqg5i08vuHV6Xf"
+    },
+    {
+      "platform": "pinterest",
+      "url": "http://link"
     }
   ]
 }
