@@ -29,10 +29,18 @@ export default config({
         useEffect(() => {
           if (typeof window !== "undefined") {
             const checkRoute = () => {
-              setIsDashboard(
-                window.location.pathname === "/keystatic" ||
-                  window.location.pathname === "/keystatic/",
-              );
+              const path = window.location.pathname;
+              // Matches /keystatic, /keystatic/, or /keystatic/branch/development (excluding deep collection views)
+              const isDash = 
+                path === "/keystatic" || 
+                path === "/keystatic/" || 
+                /^\/keystatic\/branch\/[^\/]+\/?$/.test(path);
+
+              setIsDashboard(isDash);
+              // setIsDashboard(
+              //   window.location.pathname === "/keystatic" ||
+              //     window.location.pathname === "/keystatic/" || ,
+              // );
             };
 
             checkRoute();
