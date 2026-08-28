@@ -8,7 +8,7 @@ on:
     paths-ignore:
       - 'src/content/**'
       - 'public/images/packages/**'
-  workflow_dispatch:git a
+  workflow_dispatch:
     inputs:
       nonce:
         description: 'Correlation ID for publish tracking'

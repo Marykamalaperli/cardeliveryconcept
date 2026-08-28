@@ -11,6 +11,8 @@ export const POST: APIRoute = async ({ request }) => {
 
   const nonce = crypto.randomUUID();
 
+  console.log('Publish: branch', branch, 'nonce', nonce, 'token present:', !!env.GITHUB_ACTIONS_TOKEN);
+
   const res = await fetch(
     `https://api.github.com/repos/cardeliveryvideos/website-astro/actions/workflows/deploy.yml/dispatches`,
     {
@@ -26,6 +28,8 @@ export const POST: APIRoute = async ({ request }) => {
   );
 
   if (!res.ok) {
+    const errorBody = await res.text();
+    console.error('GitHub dispatch failed:', res.status, errorBody);
     return new Response(null, { status: 502 });
   }
 
