@@ -4,7 +4,8 @@ import type { APIRoute } from "astro";
 import type { Env } from "../../lib/leads-types";
 
 export const POST: APIRoute = async ({ request, locals }) => {
-  const env = (locals as { runtime: { env: Env } }).runtime.env;
+//   const env = (locals as { runtime: { env: Env } }).runtime.env;
+const { env } = await import('cloudflare:workers');
   const body = await request.json().catch(() => null);
 
   if (!body || typeof body.name !== "string" || typeof body.email !== "string") {
