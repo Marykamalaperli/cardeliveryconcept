@@ -502,8 +502,12 @@ export default config({
           if (isPublishing) return;
           setIsPublishing(true);
           try {
+            const match = window.location.pathname.match(/\/keystatic\/branch\/([^/]+)/);
+            const branch = match ? match[1] : 'main';
             const res = await fetch("/api/keystatic/publish", {
               method: "POST",
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ branch }),
             });
             if (res.ok) {
               alert("Deploy triggered! Changes will be live in a few minutes.");
