@@ -8,39 +8,34 @@ on:
     paths-ignore:
       - 'src/content/**'
       - 'public/images/packages/**'
-  workflow_dispatch:
+  workflow_dispatch:git a
+    inputs:
+      nonce:
+        description: 'Correlation ID for publish tracking'
+        required: false
+
+run-name: ${{ inputs.nonce && format('Keystatic publish ({0})', inputs.nonce) || format('Push by {0}', github.actor) }}
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
     environment:
       name: ${{ github.ref == 'refs/heads/main' && 'production' || 'development' }}
-
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
         with:
           version: 11.12.0
           run_install: false
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: Install Dependencies
-        run: pnpm install
-
+      - run: pnpm install
       - name: Deploy to Production
         if: github.ref == 'refs/heads/main'
         run: pnpm run deploy:prod
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-
       - name: Deploy to Development
         if: github.ref == 'refs/heads/development'
         run: pnpm run deploy:dev
