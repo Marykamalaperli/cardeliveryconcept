@@ -17,6 +17,13 @@
   "images": {
     "binding": "IMAGES"
   },
+  "d1_databases": [
+    {
+      "binding": "LEADS_DB",
+      "database_name": "cardeliveryvideos-leads-dev",
+      "database_id": "71d59370-17d3-4219-bf2c-6b8cae898496"
+    }
+  ],
   "observability": {
     "enabled": true
   },

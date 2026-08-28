@@ -17,7 +17,17 @@
   "images": {
     "binding": "IMAGES"
   },
+  "d1_databases": [
+    {
+      "binding": "LEADS_DB",
+      "database_name": "cardeliveryvideos-leads-prod",
+      "database_id": "a3e5ec22-2afd-4a6b-9126-1612f31889f3"
+    }
+  ],
   "observability": {
     "enabled": true
+  },
+   "vars": {
+    "PUBLIC_KEYSTATIC_GITHUB_APP_SLUG": "cardeliveryvideos-keystatic-dev"
   }
 }
