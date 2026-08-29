@@ -24,11 +24,19 @@ function findByText(selector: string, needle: string): HTMLElement | undefined {
 
 function hideBlockContaining(needle: string) {
   const el = findByText("h1, h2, h3, p, span, button, label", needle);
-  const block = (el?.closest("div[class]")?.parentElement ?? el?.parentElement) as
-    | HTMLElement
-    | undefined;
-  if (block && block.style.display !== "none") {
-    block.style.display = "none";
+  if (!el) return;
+
+  // Climb to the nearest classed wrapper, but never hide a container that
+  // also contains the Content section — that's the sign we've climbed too
+  // far and would take the real dashboard grid down with it. Fall back to
+  // a tight wrap around just this element instead.
+  let candidate = el.closest("div[class]") as HTMLElement | null;
+  if (candidate?.textContent?.toLowerCase().includes("content")) {
+    candidate = el.parentElement;
+  }
+
+  if (candidate && candidate.style.display !== "none") {
+    candidate.style.display = "none";
   }
 }
 
