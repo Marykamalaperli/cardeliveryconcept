@@ -40,6 +40,23 @@ function hideBlockContaining(needle: string) {
   }
 }
 
+/**
+ * The avatar sits one level further out than the heading's own wrapper (a
+ * sibling in the same row, not inside it), so hideBlockContaining never
+ * reaches it. Scoped narrowly to just the img/svg itself — never hides the
+ * row — so it can't repeat the over-hiding bug from before.
+ */
+function hideAvatarNear(headingNeedle: string) {
+  const heading = findByText("h1, h2, h3", headingNeedle);
+  const row = heading?.parentElement?.parentElement;
+  if (!row || row.textContent?.toLowerCase().includes("content")) return;
+
+  const avatar = row.querySelector("img, svg") as HTMLElement | null;
+  if (avatar && avatar.style.display !== "none") {
+    avatar.style.display = "none";
+  }
+}
+
 function getOrCreateLeadsMount(): HTMLElement | null {
   const existing = document.getElementById("leads-panel-mount");
   if (existing) return existing;
@@ -81,6 +98,7 @@ export function DashboardOverlay() {
       if (!settledRef.current) {
         hideBlockContaining("hello,");
         hideBlockContaining("current branch");
+        hideAvatarNear("hello,");
         const mount = getOrCreateLeadsMount();
         if (mount) {
           setLeadsMount(mount);
