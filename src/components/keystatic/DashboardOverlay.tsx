@@ -1,5 +1,5 @@
 // src/components/keystatic/DashboardOverlay.tsx
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PublishButton } from "./PublishButton";
 import { YouTubeSyncButton } from "./YouTubeSyncButton";
@@ -11,27 +11,32 @@ function isDashboardPath(path: string): boolean {
 }
 
 /**
- * Finds Keystatic's built-in "Hello, X" / "CURRENT BRANCH" block and hides it.
- * Text-matched, not class-matched — Keystatic doesn't expose stable selectors.
- * If this stops finding anything after a Keystatic upgrade, re-check the real
- * DOM in devtools; the hide is a no-op (safe) if nothing matches.
+ * Case-insensitive substring match. Keystatic renders labels in normal case
+ * and uppercases them purely via CSS text-transform — textContent never
+ * reflects that, so exact-case matching silently fails against real markup.
  */
-function hideByLeadingText(needle: string) {
-  const el = Array.from(document.querySelectorAll("h1, span, button")).find((n) =>
-    n.textContent?.trim().startsWith(needle)
+function findByText(selector: string, needle: string): HTMLElement | undefined {
+  const target = needle.toLowerCase();
+  return Array.from(document.querySelectorAll<HTMLElement>(selector)).find((n) =>
+    n.textContent?.trim().toLowerCase().includes(target)
   );
-  const block = el?.closest("div[class]")?.parentElement as HTMLElement | undefined;
-  if (block) block.style.display = "none";
 }
 
-/** Finds (or creates) the mount point for the leads panel, right above the Content grid. */
+function hideBlockContaining(needle: string) {
+  const el = findByText("h1, h2, h3, p, span, button, label", needle);
+  const block = (el?.closest("div[class]")?.parentElement ?? el?.parentElement) as
+    | HTMLElement
+    | undefined;
+  if (block && block.style.display !== "none") {
+    block.style.display = "none";
+  }
+}
+
 function getOrCreateLeadsMount(): HTMLElement | null {
   const existing = document.getElementById("leads-panel-mount");
   if (existing) return existing;
 
-  const contentLabel = Array.from(document.querySelectorAll("*")).find(
-    (n) => n.textContent?.trim() === "CONTENT"
-  );
+  const contentLabel = findByText("h1, h2, h3, span, div", "content");
   if (!contentLabel?.parentElement) return null;
 
   const mount = document.createElement("div");
@@ -43,29 +48,39 @@ function getOrCreateLeadsMount(): HTMLElement | null {
 export function DashboardOverlay() {
   const [isDashboard, setIsDashboard] = useState(false);
   const [leadsMount, setLeadsMount] = useState<HTMLElement | null>(null);
+  const settledRef = useRef(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const checkRoute = () => setIsDashboard(isDashboardPath(window.location.pathname));
-    checkRoute();
+    const checkRoute = () => {
+      const onDashboard = isDashboardPath(window.location.pathname);
+      setIsDashboard(onDashboard);
 
+      if (!onDashboard) {
+        settledRef.current = false;
+        return;
+      }
+
+      // Keystatic renders its dashboard content asynchronously (branch info,
+      // entry counts), so this keeps retrying on every mutation until the
+      // target text actually exists — not just once when the route changes.
+      if (!settledRef.current) {
+        hideBlockContaining("hello,");
+        hideBlockContaining("current branch");
+        const mount = getOrCreateLeadsMount();
+        if (mount) {
+          setLeadsMount(mount);
+          settledRef.current = true;
+        }
+      }
+    };
+
+    checkRoute();
     const observer = new MutationObserver(checkRoute);
     observer.observe(document.body, { childList: true, subtree: true });
     return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    if (!isDashboard) {
-      setLeadsMount(null);
-      return;
-    }
-
-    hideByLeadingText("Hello,");
-    hideByLeadingText("CURRENT BRANCH");
-
-    setLeadsMount(getOrCreateLeadsMount());
-  }, [isDashboard]);
 
   if (!isDashboard) return null;
 
