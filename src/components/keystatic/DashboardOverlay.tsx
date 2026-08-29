@@ -36,7 +36,12 @@ function getOrCreateLeadsMount(): HTMLElement | null {
   const existing = document.getElementById("leads-panel-mount");
   if (existing) return existing;
 
-  const contentLabel = findByText("h1, h2, h3, span, div", "content");
+  // Exact match, not substring — "content" as a substring also matches
+  // "Skip to content" accessibility links, which sit earlier in the DOM
+  // than Keystatic's actual Content section label and were winning the match.
+  const contentLabel = Array.from(
+    document.querySelectorAll<HTMLElement>("h1, h2, h3, span, div")
+  ).find((n) => n.textContent?.trim().toLowerCase() === "content");
   if (!contentLabel?.parentElement) return null;
 
   const mount = document.createElement("div");
