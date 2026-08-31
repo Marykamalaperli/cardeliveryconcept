@@ -99,6 +99,16 @@ import { SITE } from "@consts";
               required
             />
           </div>
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone</label>
+            <input
+              class="form-input"
+              id="phone"
+              type="tel"
+              placeholder="Enter your phone number"
+              required
+            />
+          </div>
           <div class="form-group message-group">
             <label class="form-label" for="message">Message</label>
             <textarea
@@ -408,6 +418,7 @@ import { SITE } from "@consts";
 
       const name = (document.getElementById("name") as HTMLInputElement)?.value ?? "";
       const email = (document.getElementById("email") as HTMLInputElement)?.value ?? "";
+      const phone = (document.getElementById("phone") as HTMLInputElement)?.value ?? "";
       const message = (document.getElementById("message") as HTMLTextAreaElement)?.value ?? "";
       const website = (document.getElementById("website") as HTMLInputElement)?.value ?? "";
 
@@ -415,7 +426,7 @@ import { SITE } from "@consts";
         const res = await fetch("/api/leads", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, email, message, website, page: location.pathname }),
+          body: JSON.stringify({ name, email, phone, message, website, page: location.pathname }),
         });
         if (!res.ok) throw new Error("submit failed");
 
