@@ -36,7 +36,7 @@ export const SITE: Site = {
   DESCRIPTION: 'Professional car and bike delivery videographer in Hyderabad. High-quality event filming, dynamic reveal videos, and cinematic automotive edits. Contact us for stunning delivery videos that capture the excitement and emotion of your special moments.',
   CANONICAL_URL: import.meta.env.DEV
     ? 'http://localhost:4321'
-    : 'https://concept-photography.pages.dev',
+    : 'https://cardeliveryvideos.com',
   LOCALE: 'en',
   TELEPHONE: businessInfo.phone,
   EMAIL: businessInfo.email,
