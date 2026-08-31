@@ -38,7 +38,8 @@ export default defineConfig({
       { protocol: "https", hostname: "placehold.co" },
       { protocol: "https", hostname: "dummyimage.com" },
       { protocol: "https", hostname: "www.cardeliveryvideos.com" },
-      { protocol: "https", hostname: "cardeliveryvideos.com" }
+      { protocol: "https", hostname: "cardeliveryvideos.com" },
+      { protocol: "https", hostname: "concept-photography.pages.dev" },
     ],
   },
 
