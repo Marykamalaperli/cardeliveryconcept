@@ -28,6 +28,6 @@
     "enabled": true
   },
    "vars": {
-    "PUBLIC_KEYSTATIC_GITHUB_APP_SLUG": "cardeliveryvideos-keystatic-dev"
+    "PUBLIC_KEYSTATIC_GITHUB_APP_SLUG": "cardeliveryvideos-keystatic-prod"
   }
 }
