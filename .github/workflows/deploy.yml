@@ -34,7 +34,7 @@ jobs:
 
       - name: Apply D1 migrations (Production)
         if: github.ref == 'refs/heads/main'
-        run: pnpm exec wrangler d1 migrations apply cardeliveryvideos-leads --remote -c wrangler.prod.jsonc
+        run: pnpm exec wrangler d1 migrations apply car-delivery-leads-prod --remote -c wrangler.prod.jsonc
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
@@ -46,7 +46,7 @@ jobs:
 
       - name: Apply D1 migrations (Development)
         if: github.ref == 'refs/heads/development'
-        run: pnpm exec wrangler d1 migrations apply cardeliveryvideos-leads-dev --remote -c wrangler.dev.jsonc
+        run: pnpm exec wrangler d1 migrations apply car-delivery-leads-dev --remote -c wrangler.dev.jsonc
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 

@@ -1,5 +1,5 @@
 {
-  "name": "cardeliveryvideos-dev",
+  "name": "car-delivery-videos-dev",
   "compatibility_date": "2026-08-26",
   "compatibility_flags": ["nodejs_compat"],
   "main": "./dist/server/entry.mjs",
@@ -20,7 +20,7 @@
   "d1_databases": [
     {
       "binding": "LEADS_DB",
-      "database_name": "cardeliveryvideos-leads-dev",
+      "database_name": "car-delivery-leads-dev",
       "database_id": "71d59370-17d3-4219-bf2c-6b8cae898496"
     }
   ],
