@@ -32,13 +32,19 @@ const seo = await getPageSeo("blog-index");
           posts.map((post) => (
             <a href={`/blog/${post.id}`} class="blog-card">
               <div class="blog-card-image">
-                <Image
+                {/* <Image
                   src={post.data.heroImage}
                   alt={post.data.heroImageAlt || post.data.title}
                   width={600}
                   height={375}
                   format="webp"
                   quality="high"
+                  class="image active"
+                  loading="lazy"
+                /> */}
+                <img
+                  src={post.data.heroImage}
+                  alt={post.data.heroImageAlt || post.data.title}
                   class="image active"
                   loading="lazy"
                 />

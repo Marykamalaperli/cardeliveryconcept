@@ -54,7 +54,7 @@ const canonicalUrl = new URL(`/blog/${post.id}`, Astro.site).toString();
       </header>
 
       <div class="article-hero-image">
-        <Image
+        <!-- <Image
           src={post.data.heroImage}
           alt={post.data.heroImageAlt || post.data.title}
           width={1200}
@@ -62,6 +62,12 @@ const canonicalUrl = new URL(`/blog/${post.id}`, Astro.site).toString();
           format="webp"
           quality="high"
           class="hero-img"
+        /> -->
+        <img
+          src={post.data.heroImage}
+          alt={post.data.heroImageAlt || post.data.title}
+          class="hero-img"
+          loading="eager"
         />
       </div>
 
