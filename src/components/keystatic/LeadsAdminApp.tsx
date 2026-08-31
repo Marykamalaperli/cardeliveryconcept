@@ -123,6 +123,21 @@ export function LeadsAdminApp() {
         boxSizing: "border-box",
       }}
     >
+      <a
+        href="/keystatic"
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 6,
+          color: "#9ca3af",
+          fontSize: "0.8rem",
+          textDecoration: "none",
+          marginBottom: 16,
+        }}
+      >
+        ← Back to Dashboard
+      </a>
+
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 24 }}>
         <div>
           <h1 style={{ fontSize: "1.75rem", fontWeight: 600, margin: 0 }}>Leads</h1>
