@@ -1,0 +1,28 @@
+---
+// src/pages/admin/leads.astro
+// Standalone page — deliberately outside /keystatic so it never competes with
+// Keystatic's own catch-all route there. Protect this path (and /api/leads/*)
+// with a Cloudflare Access application, same as the rest of the admin surface.
+import { LeadsAdminApp } from "@components/keystatic/LeadsAdminApp";
+
+export const prerender = false;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Leads — Car Delivery Videos Admin</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #0a0a0a;
+      }
+    </style>
+  </head>
+  <body>
+    <LeadsAdminApp client:load />
+  </body>
+</html>

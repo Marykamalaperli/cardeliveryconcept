@@ -30,10 +30,11 @@
     </h1>
 
     <div class="hero-cta">
-      <!-- WhatsApp CTA — opens wa.me with a predefined booking message -->
+      <!-- WhatsApp CTA — opens wa.me with a predefined booking message.
+           js-whatsapp-cta is used by the tracking script below to log the click as a lead. -->
       <a
         href="https://wa.me/917288877718?text=Hi%21%20I%27d%20like%20to%20book%20a%20Delivery%20Shoot%20with%20Concept%20Photography.%0A%0AI%20came%20across%20your%20work%20and%20would%20love%20to%20capture%20my%20delivery%20day%20cinematically.%20Could%20you%20please%20share%20availability%20and%20pricing%3F%0A%0AThank%20you%21"
-        class="btn btn--primary"
+        class="btn btn--primary js-whatsapp-cta"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Book your slot on WhatsApp"
@@ -66,6 +67,23 @@
 
 <script>
    import '../lib/hero-video.ts';
+</script>
+
+<script>
+  // Fire-and-forget lead tracking for every WhatsApp CTA on the page.
+  // sendBeacon doesn't block or delay the target="_blank" navigation.
+  document.querySelectorAll<HTMLAnchorElement>(".js-whatsapp-cta").forEach((el) => {
+    el.addEventListener("click", () => {
+      try {
+        navigator.sendBeacon(
+          "/api/leads/whatsapp",
+          new Blob([JSON.stringify({ page: location.pathname })], { type: "application/json" })
+        );
+      } catch {
+        // tracking is best-effort — never block the WhatsApp handoff on it
+      }
+    });
+  });
 </script>
 
 <style>

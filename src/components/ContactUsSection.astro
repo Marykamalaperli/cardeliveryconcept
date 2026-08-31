@@ -108,8 +108,16 @@ import { SITE } from "@consts";
               rows="4"
               required></textarea>
           </div>
+          <!-- Honeypot — hidden from real users, bots tend to fill every field -->
+          <input
+            type="text"
+            id="website"
+            name="website"
+            style="display:none"
+            tabindex="-1"
+            autocomplete="off"
+          />
         </div>
-        <input type="text" name="website" id="website" style="display:none" tabindex="-1" autocomplete="off" />
         <div class="form-submit">
           <button type="submit" class="btn btn--primary">Book Your Slot</button>
           <div class="contact-terms">
@@ -201,15 +209,12 @@ import { SITE } from "@consts";
     color: var(--color-text-primary);
     padding: var(--px-16) var(--px-20);
     box-shadow: none;
-    /* border: 1px solid rgba(0, 0, 0, 0.183); */
     border: 1px solid var(--color-secondary);
-    /* transition: all var(--transition-short); */
     font-size: var(--text-sm);
   }
 
   .form-input:focus {
     color: var(--color-primary);
-    /* border-color: rgba(0, 0, 0, 0.7); */
     border-color: var(--color-primary);
     box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
     outline: none;
@@ -336,7 +341,6 @@ import { SITE } from "@consts";
     }
 
     .form-input:hover {
-      /* border-color: rgba(0, 0, 0, 0.38); */
       border-color: var(--color-secondary);
     }
   }
@@ -385,68 +389,49 @@ import { SITE } from "@consts";
 </style>
 
 <script>
-  // document
-  //   .querySelector(".contact-form")
-  //   ?.addEventListener("submit", async (e) => {
-  //     e.preventDefault();
+  document
+    .querySelector(".contact-form")
+    ?.addEventListener("submit", async (e) => {
+      e.preventDefault();
 
-  //     const form = e.target as HTMLFormElement;
-  //     const feedback = document.getElementById("form-feedback");
-  //     const submitButton = form.querySelector(
-  //       'button[type="submit"]',
-  //     ) as HTMLButtonElement;
+      const form = e.target as HTMLFormElement;
+      const feedback = document.getElementById("form-feedback");
+      const submitButton = form.querySelector(
+        'button[type="submit"]',
+      ) as HTMLButtonElement;
 
-  //     if (!feedback || !submitButton) return;
+      if (!feedback || !submitButton) return;
 
-  //     submitButton.disabled = true;
-  //     const originalText = submitButton.textContent;
-  //     submitButton.textContent = "SENDING...";
+      submitButton.disabled = true;
+      const originalText = submitButton.textContent;
+      submitButton.textContent = "SENDING...";
 
-  //     await new Promise((resolve) => setTimeout(resolve, 1500));
+      const name = (document.getElementById("name") as HTMLInputElement)?.value ?? "";
+      const email = (document.getElementById("email") as HTMLInputElement)?.value ?? "";
+      const message = (document.getElementById("message") as HTMLTextAreaElement)?.value ?? "";
+      const website = (document.getElementById("website") as HTMLInputElement)?.value ?? "";
 
-  //     feedback.hidden = false;
+      try {
+        const res = await fetch("/api/leads", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, message, website, page: location.pathname }),
+        });
+        if (!res.ok) throw new Error("submit failed");
 
-  //     form.reset();
-  //     submitButton.textContent = originalText;
-  //     submitButton.disabled = false;
+        feedback.querySelector("p")!.textContent = "Thank you! Your Message has been sent";
+        form.reset();
+      } catch {
+        feedback.querySelector("p")!.textContent =
+          "Something went wrong — please WhatsApp us instead.";
+      } finally {
+        feedback.hidden = false;
+        submitButton.textContent = originalText;
+        submitButton.disabled = false;
 
-  //     setTimeout(() => {
-  //       feedback.hidden = true;
-  //     }, 4000);
-  //   });
-
-  document.querySelector(".contact-form")?.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const form = e.target as HTMLFormElement;
-  const feedback = document.getElementById("form-feedback");
-  const submitButton = form.querySelector('button[type="submit"]') as HTMLButtonElement;
-  if (!feedback || !submitButton) return;
-
-  submitButton.disabled = true;
-  const originalText = submitButton.textContent;
-  submitButton.textContent = "SENDING...";
-
-  const name = (document.getElementById("name") as HTMLInputElement)?.value ?? "";
-  const email = (document.getElementById("email") as HTMLInputElement)?.value ?? "";
-  const message = (document.getElementById("message") as HTMLTextAreaElement)?.value ?? "";
-  const website = (document.getElementById("website") as HTMLInputElement)?.value ?? "";
-
-  try {
-    const res = await fetch("/api/leads", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, message, website, page: location.pathname }),
+        setTimeout(() => {
+          feedback.hidden = true;
+        }, 4000);
+      }
     });
-    if (!res.ok) throw new Error("failed");
-    feedback.textContent = "Thank you! Your Message has been sent";
-    form.reset();
-  } catch {
-    feedback.textContent = "Something went wrong — please WhatsApp us instead.";
-  } finally {
-    feedback.hidden = false;
-    submitButton.textContent = originalText;
-    submitButton.disabled = false;
-    setTimeout(() => (feedback.hidden = true), 4000);
-  }
-});
 </script>

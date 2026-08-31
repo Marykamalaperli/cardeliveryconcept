@@ -1,12 +1,12 @@
 // src/pages/api/leads/[id].ts
-// Admin-only — same Cloudflare Access policy as /api/leads/summary.
+// Admin-only — same Cloudflare Access policy as the other /api/leads/* admin routes.
 import type { APIRoute } from "astro";
-import type { Env, LeadStatus } from "../../../lib/leads-types";
+import type { LeadStatus } from "../../../lib/leads-types";
 
 const VALID_STATUSES: LeadStatus[] = ["new", "contacted", "qualified", "closed"];
 
 export const PATCH: APIRoute = async ({ params, request, locals }) => {
-  const env = (locals as { runtime: { env: Env } }).runtime.env;
+  const { env } = await import("cloudflare:workers");
   const id = Number(params.id);
 
   if (!Number.isInteger(id)) {

@@ -3,11 +3,10 @@
 // No in-app auth check here on purpose: Access blocks unauthenticated
 // requests at the edge before they ever reach this Worker.
 import type { APIRoute } from "astro";
-import type { Env, LeadsSummaryResponse } from "../../../lib/leads-types";
+import type { LeadsSummaryResponse } from "../../../lib/leads-types";
 
 export const GET: APIRoute = async ({ locals }) => {
-  // const env = (locals as { runtime: { env: Env } }).runtime.env;
-  const { env } = await import('cloudflare:workers');
+  const { env } = await import("cloudflare:workers");
 
   const counts = await env.LEADS_DB.prepare(
     `SELECT status, COUNT(*) as count FROM leads GROUP BY status`
