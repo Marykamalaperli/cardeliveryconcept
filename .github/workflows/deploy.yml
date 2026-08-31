@@ -43,6 +43,7 @@ jobs:
         run: pnpm run deploy:prod
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PUBLIC_KEYSTATIC_GITHUB_CLIENT_ID: ${{ vars.PUBLIC_KEYSTATIC_GITHUB_CLIENT_ID }}
 
       - name: Apply D1 migrations (Development)
         if: github.ref == 'refs/heads/development'
@@ -55,3 +56,4 @@ jobs:
         run: pnpm run deploy:dev
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PUBLIC_KEYSTATIC_GITHUB_CLIENT_ID: ${{ vars.PUBLIC_KEYSTATIC_GITHUB_CLIENT_ID }}
