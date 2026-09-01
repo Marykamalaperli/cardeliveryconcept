@@ -40,6 +40,7 @@ export default defineConfig({
       { protocol: "https", hostname: "www.cardeliveryvideos.com" },
       { protocol: "https", hostname: "cardeliveryvideos.com" },
       { protocol: "https", hostname: "concept-photography.pages.dev" },
+      { protocol: "https", hostname: "media.cardeliveryvideos.com" },
     ],
   },
 
