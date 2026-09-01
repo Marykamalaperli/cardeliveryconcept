@@ -19,7 +19,7 @@ flowchart LR
 
 **Publish path:** content edits happen in Keystatic (`admin.cardeliveryvideos.com`), which is git-backed — every save is a commit to the GitHub repo. The dashboard's "Publish changes" button triggers a `workflow_dispatch` event (carrying a correlation `nonce` for tracking), which runs the same GitHub Actions workflow as a normal push: build, apply D1 migrations, and deploy to the Worker via `wrangler`.
 
-**Note:** To see the changes live, Individual pages after edits, save button and then Dashboard mounted `Publish Changes` button. Deploy time approx. 2 - 3 minutes, better go for publishing changes all at once. CI pipelone can be monitored after `Deployed  link`link is visbile(Redirects to Github Actions page with success/failed workflow)  
+**Note** To see the changes live, Individual pages after edits, save button and then Dashboard mounted `Publish Changes` button. Deploy time approx. 2 - 3 minutes, better go for publishing changes all at once. CI pipelone can be monitored after `Deployed  link` is visbile(Redirects to Github Actions page with success/failed workflow)  
 
 ---
 
@@ -109,7 +109,47 @@ For a project this size, (1) + (2) alone (which you're already 90% of the way to
 
 ---
 
-## 7. Open items worth tracking
+## 7. Out of scope (future) — YouTube sync
+
+**Not built yet.** Documented here so the design intent isn't lost, and so it can be picked up later without re-deriving the approach.
+
+### Problem
+
+Portfolio videos are currently added one at a time by hand in Keystatic (`portfolio-videos` collection — paste in the YouTube ID, title, description, etc.). As the channel grows, this becomes repetitive busywork that duplicates data YouTube already has.
+
+### Goal
+
+Sync new videos from the Car Delivery Videos YouTube channel into the existing `portfolio-videos` content automatically — **without introducing a new database or a parallel content system.** The sync should write into the same git-backed content model everything else already uses, so it rides the existing CI/CD pipeline for free.
+
+### Design
+
+```mermaid
+flowchart TB
+    Cron["Cron trigger<br/>Scheduled Worker"] --> Sync["Sync Worker<br/>Cloudflare Worker"]
+    Button["Sync button<br/>Admin dashboard"] --> Sync
+    Sync --> YT["YouTube Data API<br/>channel video list"]
+    Sync --> Repo["GitHub repo<br/>commit new videos"]
+    Repo --> Pipeline["Existing CI/CD pipeline<br/>(see section 3)"]
+```
+
+**Two trigger paths, one Worker:**
+- **Scheduled** — a separate, small Cloudflare Worker on a Cron Trigger (e.g. daily) calls the YouTube Data API's `playlistItems.list` (against the channel's uploads playlist) or `search.list`, diffs the results against what's already committed, and creates a new content file for anything new.
+- **Manual** — a "YouTube Sync" button added to the Keystatic dashboard nav hits the same Worker on demand, for cases where you don't want to wait for the next scheduled run (e.g. right after publishing a new video).
+
+**Why a separate Worker, not folded into the main site Worker:** keeps the sync logic (external API calls, GitHub write access, cron scheduling) isolated from the request-serving Worker — smaller blast radius if the sync logic breaks, and its own independent deploy/rollback.
+
+**Why write to GitHub instead of a database:** the whole point is avoiding new infrastructure. A committed `.json` file under `src/content/portfolio-videos/` is indistinguishable, from the site's perspective, from a file a human added by hand in Keystatic — so no new read path, no new schema, and it shows up in the admin UI for manual edits/corrections afterward just like anything else.
+
+### Open questions to resolve before building
+
+- **GitHub write auth** — the sync Worker needs its own scoped GitHub credential (a fine-grained PAT or GitHub App) to commit files, stored per the secrets guidance in section 6 (`wrangler secret put`, not a repo secret, since this is runtime-only).
+- **Dedup logic** — matching on YouTube video ID to avoid re-creating an entry that already exists (including ones a human has since hand-edited).
+- **Category/type mapping** — `type` (Car Delivery / Bike Delivery) and `brand` currently need a human decision; the sync would need either a naming convention in YouTube titles to infer this, or default to a "needs review" state an editor confirms afterward.
+- **YouTube API quota** — `search.list` is quota-expensive; `playlistItems.list` against the uploads playlist is far cheaper and should be preferred for routine polling.
+
+---
+
+## 8. Open items worth tracking
 
 - `www` → apex redirect and `media.cardeliveryvideos.com` CNAME are Cloudflare-managed DNS/redirect rules, not app config — document them in this file if they ever change, since they're easy to lose track of.
 - Confirm whether Cloudinary (`res.cloudinary.com/dellp9a4z/`, `res.cloudinary.com/dcnymdzis/`, still present in the CSP `img-src`/`media-src`) is still in active use, or a leftover from before R2 was adopted.
