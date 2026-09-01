@@ -1,91 +1,113 @@
-# Concept Photography - Design Template
+# Car Delivery Videos — High-Level Architecture
 
-<img width="1910" height="915" alt="PageSpeed Insights" src="https://github.com/user-attachments/assets/8b3bd9cf-6e91-4624-bda5-aa5cf71e950b" />
+## 1. System overview
 
-**Features**
+The site is an Astro storefront/landing page, server-rendered on Cloudflare Workers, with a git-backed Keystatic admin panel for content editing and a minimal Cloudflare D1 database for capturing marketing leads (contact form submissions and WhatsApp CTA clicks).
 
-- Astro 7.1 Ready:
-  - Native Font Optimization
-  - Pre-configured CSP (Content Security Policy) and security headers (optimized for Cloudflare, easily adaptable for Vercel or Netlify).
-    <img width="1910" height="915" alt="HTTP Observatory" src="https://github.com/user-attachments/assets/4a38f8c3-c851-4239-a0b5-73f80fe8be57" />
-- Responsive: mobile, tablet, and desktop devices.
-- Stack: Astro (HTML, CSS, and JS) with minimal dependencies.
+```mermaid
+flowchart LR
+    Browser["Visitor<br/>Browser"] --> Worker["Cloudflare Worker<br/>Astro app (SSR + prerendered)"]
+    Worker --> D1[("D1 database<br/>leads table")]
+    Worker --> R2[("R2 bucket<br/>optimized media")]
 
-## Deployment
-
-You will find a `_headers `file located in the `/public` folder. This file handles the Content Security Policy (CSP) and XSS protections mainly for Cloudflare.
-
-If you are deploying to Vercel or Netlify, simply move these rules to a `vercel.json` or `netlify.toml` file respectively.
-
-## Media & Image Optimization
-
-### Local Optimization (Default)
-
-By default, the template uses Astro’s built-in `<Image />` component for automatic optimization (WebP/AVIF conversion, resizing).
-
-```astro
-import consultationImage from '/src/assets/images/consultation.jpg';
-
-<div class="process-step-image-wrapper">
-   <Image
-     src={consultationImage}
-     alt="Interior Design Consultation"
-     class="media"
-   />
-</div>
+    Admin["Keystatic Admin<br/>admin.cardeliveryvideos.com"] --> Repo["GitHub Repo<br/>content + code"]
+    Repo --> Actions["GitHub Actions<br/>CI/CD"]
+    Actions -->|"D1 migrations + wrangler deploy"| Worker
 ```
 
-### Cloudinary Integration (Optional)
+**Runtime path:** every visitor request is served by a single Cloudflare Worker running the built Astro app (mix of prerendered static routes and on-demand SSR routes). The Worker reads/writes the `leads` table in D1 and serves already-optimized images directly from the R2 bucket at `media.cardeliveryvideos.com` — no image processing happens at request time.
 
-For top-tier loading speeds and high-resolution assets, you can easily swap to [Astro-Cloudinary](https://docs.astro.build/en/guides/media/cloudinary/).
+**Publish path:** content edits happen in Keystatic (`admin.cardeliveryvideos.com`), which is git-backed — every save is a commit to the GitHub repo. The dashboard's "Publish changes" button triggers a `workflow_dispatch` event (carrying a correlation `nonce` for tracking), which runs the same GitHub Actions workflow as a normal push: build, apply D1 migrations, and deploy to the Worker via `wrangler`.
 
-```
-pnpm add astro-cloudinary
-```
+---
 
-```astro
-import { CldImage } from 'astro-cloudinary';
+## 2. Domains and subdomains
 
-<CldImage
-  src="your-public-id"
-  width="800"
-  height="600"
-  alt="Project Transformation"
-/>
-```
+| Subdomain | Purpose | Notes |
+|---|---|---|
+| `cardeliveryvideos.com` (apex) | Main storefront/landing site | Canonical domain — all app-facing URLs should resolve here |
+| `www.cardeliveryvideos.com` | Legacy/alias entry point | 301 redirect rule → apex, to avoid duplicate content and broken relative asset URLs |
+| `admin.cardeliveryvideos.com` | Keystatic admin panel | Content editing UI, git-backed via GitHub storage |
+| `media.cardeliveryvideos.com` | R2 public bucket | Serves pre-optimized images (blog heroes, portfolio photos, etc.) |
 
-## Fonts
+Nameservers point from GoDaddy (registrar only) to Cloudflare, which is authoritative for all DNS records and redirect rules above.
 
-All local fonts are stored in `src/assets/fonts/`. To add or change fonts:
+---
 
-1. Drop your `.woff2` files into the fonts folder.
-2. Update the `astro.config.mjs` font provider:
+## 3. CI/CD pipeline
 
-```mjs
-fonts: [
-    {
-      provider: fontProviders.local(),
-      name: "YourFontName",
-      cssVariable: "--font-custom",
-      options: {
-        variants: [{
-            src: ["./src/assets/fonts/YourFont.woff2"],
-            weight: "normal",
-            style: "normal",
-          }],
-      },
-    },
-  ],
+```mermaid
+flowchart LR
+    A["Push to main/development<br/>or Keystatic Publish click"] --> B["GitHub Actions<br/>checkout + install"]
+    B --> C{"Branch?"}
+    C -->|main| D["Apply D1 migrations<br/>car-delivery-leads-prod"]
+    C -->|development| E["Apply D1 migrations<br/>car-delivery-leads-dev"]
+    D --> F["wrangler deploy<br/>wrangler.prod.jsonc"]
+    E --> G["wrangler deploy<br/>wrangler.dev.jsonc"]
 ```
 
-3. Update the variable in `src/styles/_reset.css`:
+Two trigger paths feed the same workflow:
+- **Direct push** to `main` or `development` (content-only changes to `src/content/**` and `public/images/packages/**` are excluded via `paths-ignore`, since those are handled by the Keystatic publish flow instead).
+- **`workflow_dispatch`** — fired by the "Publish changes" button in the Keystatic dashboard, carrying a `nonce` for correlating the triggering action with the resulting workflow run (shown in the custom `run-name`).
 
-```css
-font-family: var(--font-custom), system-ui, sans-serif;
+Branch determines the GitHub **Environment** (`production` for `main`, `development` for `development`), which scopes which secrets and environment variables are injected — this is also where the corresponding Cloudflare D1 database and `wrangler.*.jsonc` config are selected.
+
+---
+
+## 4. Environments
+
+| | Development | Production |
+|---|---|---|
+| Branch | `development` | `main` |
+| Cloudflare config | `wrangler.dev.jsonc` | `wrangler.prod.jsonc` |
+| D1 database | `car-delivery-leads-dev` | `car-delivery-leads-prod` |
+| GitHub Environment | `development` | `production` |
+| Domain | (dev subdomain / preview) | `cardeliveryvideos.com` |
+
+Environment variables and secrets are scoped per-GitHub-Environment, so production credentials are never exposed to development workflow runs and vice versa.
+
+---
+
+## 5. Data model
+
+Cloudflare D1 (SQLite) stores only marketing lead capture data — no user accounts, no content (content lives in git via Keystatic).
+
+```mermaid
+erDiagram
+    LEADS {
+        integer id PK
+        text source
+        text name
+        text email
+        text phone
+        text message
+        text page
+        text status
+        integer created_at
+    }
 ```
 
-*For more info on using remote fonts (Google Fonts, etc.), check the [Astro Font Provider Reference](https://docs.astro.build/en/reference/font-provider-reference/).*
+`source` is constrained to `contact_form` or `whatsapp_click`; `status` tracks lead lifecycle (`new` → `contacted` → `qualified` → `closed`). Indexes on `status` and `created_at` support the admin dashboard's lead list/filtering views.
 
-## Technical Details
+---
 
-Carousels: Powered by **Swiper.js.** Initialization logic is in `utils/initSwiper.ts`.
+## 6. Secrets management — recommendation
+
+**Current setup (good, keep it):** `CLOUDFLARE_API_TOKEN` and `PUBLIC_KEYSTATIC_GITHUB_CLIENT_ID` are stored as **GitHub Environment secrets**, scoped separately to the `production` and `development` environments. This is the correct mechanism for CI/CD — encrypted at rest, injected only into the workflow run that needs them, never printed in logs, and access-controlled by GitHub's own environment protection rules (you can require manual approval before a production deploy uses these, if you want that later).
+
+**Do not use Google Drive, Docs, Sheets, or any general file-storage/office tool for credentials.** These aren't built for secret storage: no field-level encryption designed for this purpose, no automatic redaction, easy to accidentally share/export/leave a stale copy in someone's Downloads folder, and no audit trail of who accessed what, when.
+
+**Recommended layering, if you need more than what GitHub Environments already gives you:**
+
+1. **CI/build-time secrets** → keep in GitHub Environment secrets (already correct).
+2. **Worker-runtime-only secrets** (something the deployed Worker needs at request time, not at build time — e.g. a third-party API key for lead notifications) → store via `wrangler secret put <NAME> --env production`, which puts it directly into the Worker's encrypted secret store, separate from your repo/CI entirely.
+3. **Human-facing credential sharing** (the Cloudflare account password, the domain registrar login, anything a person needs to type into a browser rather than a CI job) → use a dedicated secrets manager built for teams: **1Password (Teams/Business)** or **Bitwarden (Organizations)** are the standard picks — encrypted vaults, per-item access control, audit logs, and secure sharing links that expire. If you want secrets manager sharing *into* CI as well (rather than raw GitHub secrets), **Doppler** is a good option that syncs into GitHub Actions.
+
+For a project this size, (1) + (2) alone (which you're already 90% of the way to) is sufficient — a dedicated team vault (3) is worth adding once more than one person needs access to raw account credentials.
+
+---
+
+## 7. Open items worth tracking
+
+- `www` → apex redirect and `media.cardeliveryvideos.com` CNAME are Cloudflare-managed DNS/redirect rules, not app config — document them in this file if they ever change, since they're easy to lose track of.
+- Confirm whether Cloudinary (`res.cloudinary.com/dellp9a4z/`, `res.cloudinary.com/dcnymdzis/`, still present in the CSP `img-src`/`media-src`) is still in active use, or a leftover from before R2 was adopted.
