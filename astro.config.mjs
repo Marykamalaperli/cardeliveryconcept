@@ -62,7 +62,16 @@ export default defineConfig({
     },
   ],
 
-  integrations: [sitemap(), favicons(), react(), keystatic(), mdx()],
+  integrations: [
+  sitemap({
+    filter: (page) =>
+      !page.includes("/503") && !page.includes("/admin"),
+  }),
+  favicons(),
+  react(),
+  keystatic(),
+  mdx(),
+],
 
   // CSP removed from here — Astro auto-injects sha256 hashes which cause
   // unsafe-inline to be silently ignored by browsers (CSP spec §8.2).
