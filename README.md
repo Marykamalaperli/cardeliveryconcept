@@ -19,7 +19,7 @@ flowchart LR
 
 **Publish path:** content edits happen in Keystatic (`admin.cardeliveryvideos.com`), which is git-backed — every save is a commit to the GitHub repo. The dashboard's "Publish changes" button triggers a `workflow_dispatch` event (carrying a correlation `nonce` for tracking), which runs the same GitHub Actions workflow as a normal push: build, apply D1 migrations, and deploy to the Worker via `wrangler`.
 
-**Note** To see the changes live, Individual pages after edits, save button and then Dashboard mounted `Publish Changes` button. Deploy time approx. 2 - 3 minutes, better go for publishing changes all at once. CI pipelone can be monitored after `Deployed  link` is visbile(Redirects to Github Actions page with success/failed workflow)  
+Save edits in Keystatic, then choose **Publish Changes** on the dashboard. Publish related edits together. Once the deployment link appears, open it to check the workflow result in GitHub Actions.
 
 ---
 
