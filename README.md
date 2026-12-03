@@ -152,4 +152,4 @@ flowchart TB
 ## 8. Open items worth tracking
 
 - `www` → apex redirect and `media.cardeliveryvideos.com` CNAME are Cloudflare-managed DNS/redirect rules, not app config — document them in this file if they ever change, since they're easy to lose track of.
-- Confirm whether Cloudinary (`res.cloudinary.com/dellp9a4z/`, `res.cloudinary.com/dcnymdzis/`, still present in the CSP `img-src`/`media-src`) is still in active use, or a leftover from before R2 was adopted.
+- The homepage hero still uses Cloudinary videos from `res.cloudinary.com/dcnymdzis/`. The hero poster and bundled blog cover images are served as local WebP files.

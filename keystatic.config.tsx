@@ -132,8 +132,8 @@ export default config({
         audience: fields.text({ label: "Strategic Focus / Audience" }),
         date: fields.date({ label: "Published Date", defaultValue: { kind: "today" } }),
         heroImage: fields.url({
-          label: "Hero Image URL",
-          description: "Upload/compress the image, host it on R2, then paste the URL here.",
+          label: "Hero Image URL or site path",
+          description: "Use an optimized image from /images/blog/ or enter its media.cardeliveryvideos.com URL.",
         }),
         heroImageAlt: fields.text({ label: "Image Alt Text" }),
         seoTitle: fields.text({ label: "SEO Title Override (optional)" }),
