@@ -14,18 +14,26 @@ export default config({
       name: "Car Delivery Videos Admin",
       mark: DashboardOverlay,
     },
-    navigation: [
-      "blog",
-      "portfolio-photos",
-      "portfolio-videos",
-      "packages",
-      "pageSeo",
-      "siteSettings",
-      "businessInfo",
-    ],
+    navigation: {
+      Content: ["blog", "portfolio-photos", "portfolio-videos", "packages"],
+      Settings: ["pageSeo", "siteSettings", "businessInfo"],
+      Docs: ["architecture"],
+    },
   },
 
   singletons: {
+    architecture: singleton({
+      label: "Architecture / Dev Docs",
+      path: "src/content/architecture/index",
+      entryLayout: "content",
+      format: { contentField: "content" },
+      schema: {
+        title: fields.text({ label: "Title", defaultValue: "Architecture Overview" }),
+        lastUpdated: fields.date({ label: "Last Updated", defaultValue: { kind: "today" } }),
+        content: fields.mdx({ label: "Content" }),
+      },
+    }),
+
     siteSettings: singleton({
       label: "Site Settings (SEO Defaults)",
       path: "src/content/site-settings/index",
@@ -41,7 +49,7 @@ export default config({
         }),
         defaultOgImage: fields.url({
           label: "Default OG/Share Image URL",
-          description: "Upload at /admin-tools/upload-image, then paste the URL here.",
+          description: "Upload/compress the image, host it on R2, then paste the URL here.",
         }),
         twitterHandle: fields.text({
           label: "Twitter/X Handle",
@@ -124,10 +132,8 @@ export default config({
         audience: fields.text({ label: "Strategic Focus / Audience" }),
         date: fields.date({ label: "Published Date", defaultValue: { kind: "today" } }),
         heroImage: fields.url({
-          label: "Hero Image URL",
-          directory: "public/images/blog",
-          publicPath: "/images/blog/",
-          description: "Upload at /admin-tools/upload-image, then paste the URL here.",
+          label: "Hero Image URL or site path",
+          description: "Use an optimized image from /images/blog/ or enter its media.cardeliveryvideos.com URL.",
         }),
         heroImageAlt: fields.text({ label: "Image Alt Text" }),
         seoTitle: fields.text({ label: "SEO Title Override (optional)" }),
@@ -159,7 +165,7 @@ export default config({
         }),
         image: fields.url({
           label: "Photo URL",
-          description: "Upload at /admin-tools/upload-image, then paste the URL here.",
+          description: "Upload/compress the image, host it on R2, then paste the URL here.",
         }),
         altText: fields.text({
           label: "Alt Text / Caption",
