@@ -58,7 +58,8 @@ const businessSchema = localBusinessSchema(businessInfo, canonicalURL);
 <!doctype html>
 <html lang={SITE.LOCALE ?? "en"}>
   <head>
-    <!-- Must be first: sets data-theme before any CSS renders — prevents flash -->
+    <meta charset="UTF-8" />
+    <!-- Set data-theme before CSS renders to prevent a theme flash. -->
     <script is:inline>
       (() => {
         const theme = localStorage.getItem("theme") || "dark";
@@ -66,17 +67,10 @@ const businessSchema = localBusinessSchema(businessInfo, canonicalURL);
       })();
     </script>
 
-    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
-    <link
-      rel="preload"
-      as="image"
-      href="/hero-video-poster.webp"
-      fetchpriority="high"
-    />
 
     <!-- Preload fonts -->
     <Font cssVariable="--font-dm-sans" />
@@ -131,6 +125,7 @@ const businessSchema = localBusinessSchema(businessInfo, canonicalURL);
       <slot />
     </main>
     <Footer />
+    <script is:inline type="module" src="/scripts/analytics.js"></script>
 
     <script>
       function initThemeToggle() {

@@ -1,22 +1,34 @@
 ---
+const imageDirectory = "/images/how-it-works";
+const imageWidths = [384, 768, 1280, 1664];
+const imageSizes = [
+  "(max-width: 42.188rem) calc(100vw - 2.5rem)",
+  "(max-width: 48rem) calc(100vw - 3.5rem)",
+  "(max-width: 64rem) calc((100vw - 5.5rem) / 2)",
+  "min(43rem, calc((100vw - 12rem) / 2))",
+].join(", ");
+
 const processSteps = [
   {
-    id: 1,
     title: "Book & Concept",
     description:
       "Once your car or bike delivery is confirmed, you can book our photography service in advance or even on the same day. We coordinate with you for the timing, location, and delivery details to ensure we don’t miss any important moment.",
+    image: "automotive-shoot-planning",
+    alt: "Illustration of an Indian cinematographer checking a mirrorless camera beside automotive shoot references and lenses",
   },
   {
-    id: 2,
     title: "Direct & Shoot",
     description:
       "Our team arrives at the delivery location and professionally captures the entire experience from vehicle arrival, unveiling, key handover, to the emotional reactions of the customer and family. We focus on natural expressions and real celebration moments.",
+    image: "cinematic-car-delivery-shoot",
+    alt: "Illustration of a cinematographer filming an Indian couple receiving their car key in a showroom",
   },
   {
-    id: 3,
     title: "Edit & Deliver",
     description:
       "After the shoot, we carefully select the best moments and enhance them with cinematic color grading, clean editing, and storytelling style effects. Both photos and videos are edited to look premium and visually engaging for social media and personal memories.\n\nThe final output is delivered in high-quality digital format, ready to use for Instagram, WhatsApp, or marketing purposes. You receive a complete set of photos and cinematic reels that perfectly preserve your delivery memory.",
+    image: "automotive-post-production",
+    alt: "Illustration of a video editor color grading car delivery footage on a widescreen monitor",
   },
 ];
 ---
@@ -36,11 +48,22 @@ const processSteps = [
                 </h3>
                 <p class="process-step-description">{step.description}</p>
               </div>
-              <div class="process-step-number-wrapper" aria-hidden="true">
-                <span class="process-step-number">
-                  {String(step.id).padStart(2, "0")}
-                </span>
-              </div>
+              <img
+                class="process-step-image"
+                src={`${imageDirectory}/${step.image}.webp`}
+                srcset={imageWidths
+                  .map((width) => {
+                    const suffix = width === 1664 ? "" : `-${width}`;
+                    return `${imageDirectory}/${step.image}${suffix}.webp ${width}w`;
+                  })
+                  .join(", ")}
+                sizes={imageSizes}
+                width="1664"
+                height="936"
+                alt={step.alt}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           ))
         }
@@ -58,7 +81,7 @@ const processSteps = [
 
   .process-step {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--px-64);
     align-items: center;
   }
@@ -80,28 +103,15 @@ const processSteps = [
     max-width: 31.25rem;
   }
 
-  .process-step-number-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .process-step-image {
+    display: block;
     width: 100%;
-  }
-
-  .process-step-number {
-    font-size: 12rem;
-    font-weight: 700;
-    line-height: 1;
-    color: transparent;
-    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.35);
+    height: auto;
   }
 
   @media screen and (max-width: 64rem) {
     .process-step {
       gap: var(--px-32);
-    }
-
-    .process-step-number {
-      font-size: 9rem;
     }
   }
 
@@ -119,13 +129,8 @@ const processSteps = [
       direction: ltr;
     }
 
-    .process-step-number-wrapper {
-      justify-content: flex-start;
+    .process-step-image {
       order: -1;
-    }
-
-    .process-step-number {
-      font-size: 5rem;
     }
 
     .process-step-description {
